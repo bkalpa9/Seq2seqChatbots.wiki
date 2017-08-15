@@ -5,4 +5,4 @@ This is analogous to a 2 player minimax game
 Both can be trained together with backpropagation 
 Alternate between k steps of optimizing D and on step of optimizing G 
 This whole function is for optimizing D, the second term is for optimizing G 
-min max V (D, G) = E 
+[minmax](wiki_images/1406.png)
