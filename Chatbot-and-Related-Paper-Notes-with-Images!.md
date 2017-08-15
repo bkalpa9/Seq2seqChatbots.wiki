@@ -9,4 +9,4 @@
 * Alternate between k steps of optimizing D and on step of optimizing G
 * This whole function is for optimizing D, the second term is for optimizing G
 * Optimal: D(x)=0.5 and p_g=p_data
-* <a href="url"><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406.png" align="left" height="45" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406.png" align="left" height="45" ></a>
