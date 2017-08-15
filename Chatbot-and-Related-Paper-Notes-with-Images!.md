@@ -156,3 +156,33 @@
 * Two bi-directional encoders for word level and sentence level, they both have attention, word level attention is affected by sentence level attn. 
 * Additional positional info is embedded in the sentence-level RNN
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1602.png" align="top" height="250" ></a>
+## [Incorporating Copying Mechanism in Sequence-to-Sequence Learning](https://arxiv.org/pdf/1603.06393.pdf) [s2s]
+##### Jiatao Gu, Zhengdong Lu, Hang Li, Victor O.K. Li
+##### 2016.03
+* Seq2seq model incorporating a copying mechanism, with which it can directly copy parts of input sequences 
+* Similar to bahdanau attention model with differences: prediction is based on two modes(generate,copy), where copy-mode picks words from source 
+* In addition to vocab it uses all the words in source sentence (even OOV) when using location based copying. 
+* Mixing probabilities of copy-mode and generate-mode(same as bahdanau) with same normalization term to make them compete through softmax 
+* Selective read from M attention matrix is used, which bears the location of the word in the source. 
+* Both semantics and location of source word encoded into hidden states in M, for attentive and selective read
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1603.png" align="top" height="310" ></a>
+## [A Persona-Based Neural Conversation Model](https://arxiv.org/pdf/1603.06155.pdf) [chat]
+##### Jiwei Li, Michel Galley, Chris Brockett, Georgios P. Spithourakis, Jianfeng Gao, Bill Dolan
+##### [Non-tf implementation](https://github.com/jiweil/Neural-Dialogue-Generation)
+##### 2016.03
+* Capture background information and speaking style which is a persona 
+* Incorporate speaker and addressee vectors into seq2seq 
+* We add the speaker embedding vector to each input of the unrolled decoder LSTM together with the words of response 
+* Speaker embedding vector is learned through normal backprop together with other params (like word embeddings, but separate) 
+* Speaker-adressee model: combine the user vectors -> same speaker will react differently to different adressees 
+* The diversity promoting objective function is used, namely an inverse seq2seq is trained without speaker info to get log(p(S|T)) 
+* They trained on opensubtitles and then adapted the model to friends conversations (also trained another model on twitter (c,m,r) triples) 
+* There are still errors but pretty consistent and diverse answers
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1603_2.png" align="top" height="260" ></a>
+## [How NOT To Evaluate Your Dialogue System: An Empirical Study of Unsupervised Evaluation Metrics for Dialogue Response Generation](https://arxiv.org/pdf/1603.08023.pdf) [chat]
+##### Chia-Wei Liu, Ryan Lowe, Iulian V. Serban, Michael Noseworthy, Laurent Charlin, Joelle Pineau
+##### 2016.03
+* BLEU not good where responses are diverse with no matching words, deltaBLEU is weak and needs human annotation for multiple reference replies 
+* BLEU is based on n-grams, METEOR produces alignment between response and ground truth, ROUGE is based on longest common subsequence 
+* Greedy matching is based on matching words with closest embedding vectors in response and truth, embedding average: sentence level embedding 
+* They all correlate (with human judgment) poorly on twitter dataset and not at all on ubuntu dataset
