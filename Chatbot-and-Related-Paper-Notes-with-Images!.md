@@ -114,8 +114,45 @@
 * Maximum Mutual Information instead of likelihood of output used for objective function 
 * Conventional neural models assign high probability to safe responses 
 * Propose to capture the intuition that likelihood of message for a given response should be taken into account
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1510.png" align="top" height="45" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1510.png" align="top" height="40" ></a>
 * To maximize this N-best lists is used with beam search, then rerank the N-best lists using the second term log(p(S|T)) 
 * Trained maximum likelihood models and used the MMI criterion above only during testing, also a parameter is used that takes into account seq length 
 * Another approach is to use Log(p(T)) for MMI, but this can lead to ungrammatical outputs, solution is to multiply LM by * weights, thus the first words are more diverse and then it gets closer to a LM 
 * Multireference BLUE used (better for dialog evaluation), with references extracted with IR methods
+## [Attention with Intention for a Neural Network Conversation Model](https://arxiv.org/pdf/1510.08565.pdf) [chat]
+##### Kaisheng Yao, Geoffrey Zweig, Baolin Peng
+##### 2015.10
+* Encoder, intention, decoder RNN structure 
+* Similar to HRED, but the output of decoder is also fed directly to the encoder RNN, and encoder RNN output is also directly fed to decoder network 
+* Basically a HRED with bidirectional attention
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1510_2.png" align="top" height="280" ></a>
+## [Neural GPUs Learn Algorithms](https://arxiv.org/pdf/1511.08228.pdf) [n-c]
+##### Łukasz Kaiser, Ilya Sutskever
+##### [Tensorflow implementation](https://github.com/tensorflow/models/tree/master/neural_gpu)
+##### 2015.11
+* Similar to NTM, but it's parallel and shallow 
+* Using convolutional GRUs (architecture described in the paper) 
+* Can do long binary addition and multiplication much better than stack RNN or LSTM with attention 
+* Grid search to train 729 models, curriculum learning to go to longer inputs only if accuracy is good 
+* Gradient noise, hard gate cutoff 
+* Small dropout on recurrent connections helps generalization 
+* 6 identical sets of non-shared parameters are used, at different time stpes, thus it can perform different operations at different time steps 
+* Above thing is called relaxation, as the model converges the 6 sets are forced to unify 
+* This relaxation has the potential to improve any RNN training
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1511.png" align="top" height="200" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1511_2.png" align="top" height="150" ></a>
+## [A Survey of Available Corpora for Building Data-Driven Dialogue Systems](https://arxiv.org/pdf/1512.05742.pdf) [chat]
+##### Iulian Vlad Serban, Ryan Lowe, Peter Henderson, Laurent Charlin, Joelle Pineau
+##### 2015.12
+* This is an article I didn't fully read!
+* Long paper full of useful corpora classified into categories, also discussion of metrics and of data pre-processing techniques!!! 
+* Remove acronyms, slang, misspellings  and stem and lemm (depending on task); also tokenization (defining the smallest unit of input) 
+* Speaker segmentation with small gold corpus, and then iteratively segmenting the rest
+## [Abstractive Text Summarization using Sequence-to-sequence RNNs and Beyond](https://arxiv.org/pdf/1602.06023.pdf) [s2s]
+##### Ramesh Nallapati, Bowen Zhou, Cicero dos Santos, Çaglar Gulçehre, Bing Xiang
+##### 2016.02
+* Applying bahdanau model to summarization, but uses features like POS, TF-IDF together with word embeddings in 1 big vector 
+* Switching decoder/pointer (to source) architecture to handle OOV words, by copying them from document to summary 
+* Two bi-directional encoders for word level and sentence level, they both have attention, word level attention is affected by sentence level attn. 
+* Additional positional info is embedded in the sentence-level RNN
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1602.png" align="top" height="250" ></a>
