@@ -84,3 +84,26 @@
 * They use IR to generate more responses to a (c,m,r) triple based on bag of words 
 * They use a ton of features together with the neural network models to generate likely responses
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1506.png" align="top" height="210" ></a>
+## [Learning to Transduce with Unbounded Memory](https://arxiv.org/pdf/1506.02516.pdf) [n-c]
+##### Edward Grefenstette, Karl Moritz Hermann, Mustafa Suleyman, Phil Blunsom
+##### 2015.06
+* Neural stacks, queues and deques -> effective hierarchical structure for NLP transduction problems 
+* In contrast to LSTM, these can generalize to much longer sequences than seen at training 
+* Continuous push and pop operations, which mean the degree of certainty of pushing or popping 
+* RNN is controlling the stack 
+* Read,pup,push and other vectors are concatenated as the input to the RNN 
+* Shown to work really well for seq copying, inversing and other transduction tasks
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1506_2.png" align="top" height="500" ></a>
+## [Building End-To-End Dialogue Systems Using Generative Hierarchical Neural Network Models](https://arxiv.org/pdf/1507.04808.pdf) [chat]
+##### [Non-tf implementation](https://github.com/julianser/hed-dlg)
+##### Iulian V. Serban, Alessandro Sordoni, Yoshua Bengio, Aaron Courville, Joelle Pineau
+##### 2015.07
+* Non-goal driven dialog systems, incorporating NL understanding, reasoning, decision making and generation 
+* HRED (introduced by Sordonni 2015a) -> encoder RNN encodes tokens appearing in utterance and context RNN takes this context vector as input and encodes the temporal structure of utterances apprearing so far in the dialogue with GRU (good diagram in the paper). The decoder takes the output of the context RNN at the timestep and generates the response with beam search 
+* Speech acts, pause and end of turns included as separate tokens 
+* Bidirectional RNN to summarize the information in forward and backward chain of the tokens 
+* Pretrained word embeddings on huge google corpus are used to capture more info, and pretraining of the HRED model is done on a Q&A dataset. 
+* Training done on movie dialog triples, 10k vocab stripped of person names and numbers 
+* For evaluation perplexity and word error rate is used although not sure how good is it to use it 
+* A lot of generic "i don't know" answers, because there are too many punctuations and pronoun tokens (maybe semantic structure should be separated from syntactic structure). Also usualy metrics don't capture the similar semantic content, thus they do not correlate with the objective
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1507.png" align="top" height="300" ></a>
