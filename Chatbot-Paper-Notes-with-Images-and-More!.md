@@ -1,3 +1,6 @@
+
+<a href="url"><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406.png" align="left" height="48" width="150" ></a>
+  
 1406, generative adversarial networks (has tf github code) 
 Generator and discriminator nets 
 Generator tries to mimic data distribution as closely as possible, so that the discriminator can't decide which sample is from the data and which by the generator 
