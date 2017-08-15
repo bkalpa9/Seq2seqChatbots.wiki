@@ -287,3 +287,31 @@
 * Conditioned on the coarse sequence of higher level tokens the natural language sub-model generates a dialog utterance 
 * 2 types of coarse representations: noun and activity-entitiy (extracting verbs and entities, only used for Ubuntu corpus)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1606_10.png" align="top" height="600" ></a>
+## [Neural Discourse Modeling of Conversations](https://arxiv.org/pdf/1607.04576.pdf) [chat]
+##### John M. Pierre, Mark Butler, Jacob Portnoff, Luis Aguilar
+##### 2016.07
+* More previous conversational turns -> better models 
+* Deixis, anaphora, logical consequence for measuring the relevance of the response to previous utterances
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1607.png" align="top" height="300" ></a>
+## [Neural Contextual Conversation Learning with Labeled Question-Answering Pairs](https://arxiv.org/pdf/1607.05809.pdf) [chat]
+##### Kun Xiong, Anqi Cui, Zefeng Zhang, Ming Li
+##### 2016.07
+* CNN and RNN encoder fed into RNN decoder; CNN: to learn topic distribution from sentence matixes, generates a topic vector 
+* Context-in model: CNN vector is directly fed to decoder 
+* Context-IO model: CNN vector fed to both hidden and output layer of decoder 
+* Context-Attention model: attention computed from context at each decoder input 
+* Trained on QA pairs with categories, and on twitter style chat 
+* Shorter sentences have lower perplexity, but overall results look good
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1607_2.png" align="top" height="290" ></a>
+## [Layer Normalization](https://arxiv.org/pdf/1607.06450.pdf) [n-c]
+##### Jimmy Lei Ba, Jamie Ryan Kiros, Geoffrey E. Hinton
+##### 2016.07
+* Batch norm normalizes the summed inputs at each neuron, leads to faster convergence, and serves as a regularizer as well, but it's hard to apply to RNN 
+* Layer normalization: computes statistics over all hidden units in the same layer, all neurons have same mean and variance terms
+## [Sequence to Backward and Forward Sequences: A Content-Introducing Approach to Generative Short-Text Conversation](https://arxiv.org/pdf/1607.00970.pdf) [chat]
+##### Lili Mou, Yiping Song, Rui Yan, Ge Li, Lu Zhang, Zhi Jin
+##### 2016.07
+* Based on pointwise mutual info, compute a key-word noun, generating reply from this word going backwards and then forwards with 2 different RNNs 
+* When computing point wise mutual info (PMI) we penalize frequent words 
+* In the backwards part words are reversed, and the forward RNN depends on the generated backward part
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1607_3.png" align="top" height="290" ></a>
