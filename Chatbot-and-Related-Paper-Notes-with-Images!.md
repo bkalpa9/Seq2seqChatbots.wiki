@@ -24,4 +24,25 @@
 * Two RNNs for encoding and decoding of sequences, jointly trained
 * Equations in the paper using gated recurrent unit
 * They only looked at rescoring translation phrases, not generating
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406_2.png" align="left" height="100" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406_2.png" align="top" height="200" ></a>
+## [Sequence to Sequence Learning with Neural Networks](https://arxiv.org/pdf/1409.3215.pdf) [s2s]
+##### Ilya Sutskever, Oriol Vinyals, Quoc V. Le
+##### 2014.09
+* Encoder-decoder with LSTM (pretty big architecture)
+* Words are reversed in source sequence for better performance
+* Left to right beam search decoder
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1409.png" align="top" height="100" ></a>
+## [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/pdf/1409.0473.pdf) [s2s]
+##### Kyunghyun Cho, Dzmitry Bahdanau, Yoshua Bengio
+##### [Non-tf implementation](https://github.com/lisa-groundhog/GroundHog/tree/master/experiments/nmt)
+##### 2014.09
+* It's hard to compress all information into the context vector, especially for long sequences
+* To solve this, we use soft search to allow the decoder to peek at the relevant source words, and we don't encode into fixed length vector
+* Distinct context vector for each target word
+* Annotation for each source word with strong focus on parts sorrounding it, then the i-th context vector is the weighted sum of these annotations
+* These weights computed by alignment model which scores how well the inputs around position j and the output at position i match
+* Alignment model as a feedforward network trained jointly with translation model
+* Encoder is bidirectional RNN, thus the hidden states represent words both before and after the source word
+* Target word probability computed with multilayet network with a single maxout
+* Bleu 28.45, probably because it's a shallow network
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1409_2.png" align="top" height="250" ></a>
