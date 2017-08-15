@@ -447,3 +447,63 @@
 * Adversarial evaluation labels dialogs as machine or human generated, model should achieve 50% accuracy if human and machine dialogs are the same 
 * Adversarial success is the fraction of instances in which a model fools the evaluator, the difference between 1 and evaluator accuracy 
 * Achieve higher adversarial success than MMI seq2seq models (MC better than vanilla reinforce)
+## [Hierarchical Recurrent Attention Network for Response Generation](https://arxiv.org/pdf/1701.07149.pdf) [chat]
+##### Chen Xing, Wei Wu, Yu Wu, Ming Zhou, Yalou Huang, Wei-Ying Ma
+##### [Non-tf implementation](https://github.com/LynetteXing1991/HRAN)
+##### 2017.01
+* BiGRU encodes words, and calculates attention over them, then the utterance vector is used as input to utterance level encoder (backward GRU, because more recent utterance is more important), and utterance level attention is calculated over the utterances to form the context vector 
+* Word level attention depends on both the hidden states of the decoder and hidden states of utterance level encoder
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701_3.png" align="top" height="400" ></a>
+## [A Copy-Augmented Sequence-to-Sequence Architecture Gives Good Performance on Task-Oriented Dialogue](https://arxiv.org/pdf/1701.04024.pdf) [chat]
+##### Mihail Eric, Christopher D. Manning
+##### 2017.01
+* Seq2seq with attention and soft copy, only copy from the source entities of the knowledge base 
+* Inputs augmented with entity type features, append one-hot class vectors to word embeddings 
+* Really simple network outperforming more complex architectures
+## [Outrageously Large Neural Networks: The Sparsely-Gates Mixture-of-Experts Layer](https://arxiv.org/pdf/1701.06538.pdf) [n-c]
+##### Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton, Jeff Dean
+##### 2017.01
+* Large models trained on huge datasets cost a lot computationally. Conditional computation increases model capacity with less costs: parts of network are active or inactive on a per-example basis; from thousands of networks chooses only a handful, where gating vector is not zero 
+* MoE consists of many experts, each a feed-forward NN (same architecture) and a trainable gating network that selects a sparce combination of the experts 
+* Apply MoE convolutionally between stacked LSTM layers, different experts become highly specialized based on syntax and semantics 
+* Gating is based on softmax, but with added tunable gaussian noise and only selecting top k values 
+* Problem is that b batch size shrinks to k*b/n if k experts choosen out of n. By distributing model to separate devices with separate batch updates but keeping the expert parameters shared we can factorize the size of the batch while updating the model synchronously 
+* Apply MoE to all time steps of a previous LSTM layer convolutionally -> bigger batch size 
+* Additional "importance" loss added to loss function of the model so that experts are equal -> coefficient of variation of the sum of batchwise gate values 
+* Trained 2 LSTM layers with MoE between them; also tried hierarchical MoE, where each expert is a MoE as well 
+* With same computational budget it achieves lower perplexity than simple LSTM models on language modelling 
+* Also on WMT it achieves new state of the art with billions of parameters but similar training time as GNM
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701_4.png" align="top" height="270" ></a>
+## [Generating High-Quality and Informative Conversation Responses with Sequence-to-Sequence Models](https://arxiv.org/pdf/1701.03185.pdf) [chat]
+##### Louis Shao, Stephan Gouws, Denny Britz, Anna Goldie, Brian Strope, Ray Kurzweil
+##### 2017.01
+* Target-side attention into decoder so it can keep track of what has been output so far, to generate longer coherent responses 
+* This is memory-intensive, trade-off is the glimpse model, which interpolates between source-side-only attention on the encoder and source and target-side attention on the encoder and decoder, done with fixed-length glimpses from target side, and source + part of target seq. before the glimpse on encoder 
+* Rerank beams segment by segment, injecting diversity early, and integrate sampling into beam-search making it stochastic 
+* The model produces longer responses that are also more coherent, but for shorter responses they choose to fall back to the baseline without length norm.
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701_5.png" align="top" height="140" ></a>
+## [A Knowledge-Grounded Neural Conversation Model](https://arxiv.org/pdf/1702.01932.pdf) [chat]
+##### Marjan Ghazvininejad1, Chris Brockett, Ming-Wei Chang, Bill Dolan, Jianfeng Gao, Wen-tau Yih, Michel Galley
+##### 2017.02
+* Condition responses based on conversation history and external facts (amazon, wikipedia) relevant to current context 
+* NER is used for example to make a query to retrieve facts; these are fed into a fact encoder -> this summed with conversation encoder are fed into decoder 
+* Fact encoder is similar to memory network, retrieves and weights facts based on user input and conversation history 
+* Multitask learning: first task is conversational, pure enc-dec model trained; second task exposes the full model to facts as well; third task is similar to autoencoder, it uses facts for both encoders 
+* Twitter dataset with mentions of local business, augmented with facts (foursquare tips): many contextually relevant facts -> filter them with tf-idf, retain 10 tips 
+* They use beam search and N-best lists reranking based on MMI 
+* The results are somewhat more diverse than baseline seq2seq
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702.png" align="top" height="250" ></a>
+## [Batch Policy Gradient Methods for Improving Neural Conversation Models](https://arxiv.org/pdf/1702.03334.pdf) [chat]
+##### Kirthevasan Kandasamy, Yoram Bachrach, Ryota Tomioka, Daniel Tarlow, David Carter
+##### 2017.02
+* Reward only after agent has reached terminal state, aim is to find a policy (with gradient methods) that does well with respect to the data distribution 
+* Value function to get the expected reward if we follow a stochastic policy 
+* Action-value function: for the expected reward of taking an action at a state following a specific policy 
+* Input encoder (state), output decoder (action, and reward triples from costumer service conversations, where reward is a quality score of the conversation 
+* Use the convex combination of re-weighted future rewards for estimating the action-value function 
+* Estimate the value function based on an LSTM parameterization (hidden state of bottom layer in enc-dec) of state representation, but constant estimation of value function gives almost the same results 
+* 2 layer enc-dec, with batch RL; RL only changes top LSTM layer of decoder and softmax 
+* Europarl dataset, bootstrap with more unlabeled data with MLE objective, then train on smaller labeled data with RL (works if RL and MLE have some overlap)
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_3.png" align="top" height="80" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_4.png" align="top" height="22" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_2.png" align="top" height="200" ></a>
