@@ -315,3 +315,36 @@
 * When computing point wise mutual info (PMI) we penalize frequent words 
 * In the backwards part words are reversed, and the forward RNN depends on the generated backward part
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1607_3.png" align="top" height="290" ></a>
+## [Temporal Attention Model for Neural Machine Translation](https://arxiv.org/pdf/1607.00970.pdf) [s2s]
+##### Baskaran Sankaran, Haitao Mi, Yaser Al-Onaizan, Abe Ittycheriah
+##### 2016.08
+* Memorize alignments temporally from previous timesteps to modulate the attention in subsequent timesteps (somewhat similar to memory networks)
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1608.png" align="top" height="320" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1608_2.png" align="top" height="320" ></a>
+## [Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation](https://arxiv.org/pdf/1609.08144.pdf) [s2s]
+##### Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V. Le, Mohammad Norouzi, Wolfgang Macherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, Jeff Klingner, Apurva Shah, Melvin Johnson, Xiaobing Liu, Łukasz Kaiser, Stephan Gouws, Yoshikiyo Kato, Taku Kudo, Hideto Kazawa, Keith Stevens, George Kurian, Nishant Patil, Wei Wang, Cliff Young, Jason Smith, Jason Riesa, Alex Rudnick, Oriol Vinyals, Greg Corrado, Macduff Hughes, Jeffrey Dean
+##### [Tensorflow implementation](https://github.com/shawnxu1318/Google-Neural-Machine-Translation-GNMT)
+##### 2016.09
+* 8 layer deep enc-dec with residual connections and attention from the bottom layer of decoder to top layer of encoder (which is bidirectional) 
+* Low precision arithmetic (quantization at inference using int operations) for faster training+model and data parallelism 
+* Deep LSTM improve performance but only if used with residual connections, input is added to the output of a layer and forms the input to the next layer 
+* Wordpiece model cuts up words with a greedy algorithm, thus it has very few OOV (with 8-32k wordpieces), but it's faster than using only characters 
+* Maximum likelihood is used together with expected reward RL objective function 
+* Length normalization is needed so that beam search doesn't favor shorter results 
+* Coverage penalty to favor results that fully cover the source sentence according to attention 
+* RL refinement of the trained models barely improves human expression of translation quality
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1609.png" align="top" height="330" ></a>
+## [HyperNetworks](https://arxiv.org/pdf/1609.09106.pdf) [n-c]
+##### David Ha, Andrew Dai, Quoc V. Le
+##### 2016.09
+* Smaller network to generate the weigths for a larget network; both of them trained together with gradient descent  
+* Inputs are embedding vectors that describe the entire weights of a given layer (this can also be learned during training) 
+* They generate non-shared weigths for LSTM, meaning that weights can change between timesteps, that work better than standard LSTM 
+* Static hypernetwork for CNN: for each layer input is a layer embedding; hypernetwork is a 2 layer linear network to project embedding to weight matrix 
+* Thus it has to learn the projection weigths and biases and the embeddings which are less than the original CNN parameters 
+* Dynamic hypernetwork for RNN: hypernetwork is an RNN, produces relaxed weight sharing (middle ground between hard and no weight sharing) 
+* A linear network is also used in hyperRNN to project embeddings (the network entails similar theory as layer norm) 
+* They applied it to a resnet, drastically reducing parameters with relaxed weight sharing 
+* They compared hyperLSTM with layer norm LSTM together with recurrent dropout (similar results), and also applied layer norm to the hyper LSTM (best)
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1609_2.png" align="top" height="170" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1609_3.png" align="top" height="170" ></a>
