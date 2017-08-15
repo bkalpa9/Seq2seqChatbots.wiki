@@ -507,3 +507,46 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_3.png" align="top" height="80" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_4.png" align="top" height="22" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_2.png" align="top" height="200" ></a>
+## [Learning Conversational Systems that Interleave Task and Non-Task Content](https://arxiv.org/pdf/1703.00099.pdf) [chat]
+##### Zhou Yu, Alan W Black, Alexander I. Rudnicky
+##### [Non-tf implementation](https://github.com/echoyuzhou/ticktock_text_api)
+##### 2017.03
+* Utterance is fed into and non-task response generator and language understanding module which encodes it for task response generator; then a response selection policy (using RL) chooses between the all of the candidates from the 2 generators, and the response is fed back into the system 
+* Language understanding module: based on simple key-word matching because user responses are usually yes / no
+* Task response generator: 8 pre-defined templates about movie promotion considering the info from language module 
+* Non-task response generator: 3 methods used (no RNN), keyword retrieval, skip-thought vector, statistical templates based conversation strategies 
+* Q-learning used to optimize towards long-term coherence, consistency, variety and continuity 
+* Constraints based on conversational data and expert rules applied to reduce number of states 
+* Reward function based on 4 weighted metrics: turn-level appropriatness, conversation depth, information gain, conversation length
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1703.png" align="top" height="160" ></a>
+## [Learning Discourse-level Diversity for Neural Dialog Models using Conditional Variational Autoencoders](https://arxiv.org/pdf/1703.10960.pdf) [chat]
+##### Tiancheng Zhao, Ran Zhao, Maxine Eskenazi
+##### 2017.03
+* Conversation representation with 3 random variables: dialog context c, response utterance x, latent varaible z, which captures latent distr. over valid responses 
+* Generative process: sample a latent variable z from the prior network -> generate x through response decoder 
+* Training done with stochastic gradient variational bayes that maximizes the variational lower bound of conditional log likelihood of p(x|z,c) 
+* Utterance encoder is BiRNN, context enc. and response dec. is 1-layer GRU; samples of z obtained by the recognition (training) or the prior network (testing) 
+* Easier to train CVAE with explicitly extracted discourse features y (dialog acts ex.) -> this is the knowledge-guided CVAE, x relying on c,z,y; and y relies on c and z. 
+* Tackling vanishing latent variable problem with bag-of-word loss (decoder has to generate a bag of words representation as well through an MLP) 
+* Better than a VHRED baseline, more diverse responses; latent variable is correlated with dialog acts and response length
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1703_2.png" align="top" height="320" ></a>
+## [Emotional Chatting Machine: Emotional Conversation Generation with Internal and External Memory](https://arxiv.org/pdf/1704.01074.pdf) [chat]
+##### Hao Zhou, Minlie Huang, Tianyang Zhang, Xiaoyan Zhu, Bing Liu
+##### 2017.04
+* Seq2seq framework with emotion category embedding, internal implicit emotion memory, and external explicit memory 
+* P(Y|X,e), where e is one of 6 emotion categories, we embed this and feed into decoder 
+* Internal memory: capture emotion dynamics, each emotion is decaying during decoding, because it is read and written (by the GRU) at each step to the memory 
+* External memory: the model can choose between words from a generic or an emotion vocab (separate softmaxes) 
+* Regularization: emotion state in internal memory should decay to zero at the end of decoding; there is another term for constraining the external memory 
+* Emotion category annotation obtained with bi-lstm emotion classifier (62.3% acc.) 
+* ECM model obtains better perplexity (without external memory) and emotional accuracy and better human rating than base seq2seq
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1704.png" align="top" height="250" ></a>
+## [Not All Dialogues are Created Equal: Instance Weighting for Neural Conversational Models](https://arxiv.org/pdf/1704.08966.pdf) [chat]
+##### Pierre Lison, Serge Bibauw
+##### 2017.04
+* Associate each context and response pair with a numerical weight that reflects the quality, then these weights are included in the loss function of a neural model 
+* Weights computed via a neural model learned from dialog data, positive (high quality) and negative examples (quality can be coherent and interesting response) 
+* Weighting model has 2 sub-networks for context and response tokens, then it produces an embedding together with other quality features, and then a score 
+* Tf-idf and dual encoder models are investigated with the new loss (retrieval models), dual encoder with weighting loss produced best results on recall 
+* Open subtitles dataset used, lemmatised and pos-tagged, and names replaced by NER with tokens
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1704_2.png" align="top" height="250" ></a>
