@@ -46,3 +46,17 @@
 * Target word probability computed with multilayet network with a single maxout
 * Bleu 28.45, probably because it's a shallow network
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1409_2.png" align="top" height="250" ></a>
+## [Neural Turing Machines](https://arxiv.org/pdf/1410.5401.pdf) [n-c]
+##### Alex Graves, Greg Wayne, Ivo Danihelka
+##### 2014.10
+* RNNs with memory, differentiable end-to-end->trainable with gradient descent
+* Neural network controller interacts with memory bank (matrix) with read and write heads
+* NxM memory matrix, N adresses with M long vectors at each adress
+* Read and writes are blurry, "focus" determines how specific is the addressing
+* Writing operation composed of erase and add vectors.
+* Weighting vector is also used for reading and writing, constructed by using controller outputs, memory matrix, and previous weighting vector; operations to get new vector: content adressing->interpolation->convolutional shift->sharpening
+* Content- and location based adressing implemented in the above flow chart to get the weighting, which allows to only use previous weighting, to interpolate it with content based adress, or to shift it to next adress. Shift can be blurry so sharpening is needed
+* Copy experiment trained on sequences up to length 20, able to generalize with minor errors up to length 50 (much better than LSTM)
+* Repeated copy can generalize as well to longer sequences and more copy steps
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1410.png" align="top" height="200" ></a><a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1410_3.png" align="right" height="340" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1410_2.png" align="top" height="180" ></a>
