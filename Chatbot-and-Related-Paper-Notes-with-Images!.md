@@ -228,3 +228,27 @@
 * At training this is drawn from the approximate posterior (parameterized by its own one-layer FFN, used to estimate the gradient of variational lower-bound 
 * Similar to Variational Recurrent Autoencoder, but the latent variable is conditioned on all previous sub-sequences (sentences)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1605.png" align="top" height="310" ></a>
+## [Sequence-to-Sequence Learning as Beam-Search Optimization](https://arxiv.org/pdf/1606.02960.pdf) [s2s]
+##### Sam Wiseman, Alecander M. Rush
+##### 2016.06
+* Training loss based on difference from target word is not represented in testing, also locally-normalized scores and exposure bias are bad 
+* Proposing a non-probabilistic score for entire sequence and loss function in terms of errors made during beam search 
+* !!Scheduled sampling!! = At training seq2seq select the target word at first to be the gold, and later to have higher probability to be the predicted word 
+* Beam search is used at training as well to construct sequences, beams are changed when there is a margin violation in the loss of the previous seq 
+* Model pretrained with standard word level cross-entropy, the size of the beam is increased gradually during training and dropout is also used
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1606.png" align="top" height="150" ></a>
+## [Deep Reinforcement Learning for Dialogue Generation](https://arxiv.org/pdf/1606.01541.pdf) [chat]
+##### Jiwei Li, Will Monroe, Alan Ritter, Michel Galley, Jianfeng Gao, Dan Jurafsky
+##### 2016.06
+* Two virtual agents explore the space of possible actions while learning to maximize expected reward with policy gradient methods 
+* An action is a dialog utterance taken according to the policy, a state is the previous two dialog turns, a policy is a enc-dec LSTM 
+* Reward types: 
+  * ease of answering: how unlikely is that the response to the utterance will be a dull one based on mle based seq2seq probabilities 
+  * information flow: penalize semantic similarity between consecutive turns from same agent 
+  * semantic coherence: ensure the mutual information between action and previous turns 
+* Curriculum learning is used such that first couple of tokens generated based on MLE, then switch to RL, and gradually reduce impact of MLE 
+* Longer and more diverse simulated dialogues
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1606_5.png" align="top" height="25" ></a>
+  * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1606_2.png" align="top" height="50" ></a>
+  * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1606_3.png" align="top" height="50" ></a>
+  * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1606_4.png" align="top" height="50" ></a>
