@@ -186,3 +186,16 @@
 * BLEU is based on n-grams, METEOR produces alignment between response and ground truth, ROUGE is based on longest common subsequence 
 * Greedy matching is based on matching words with closest embedding vectors in response and truth, embedding average: sentence level embedding 
 * They all correlate (with human judgment) poorly on twitter dataset and not at all on ubuntu dataset
+## [Latent Predictor Networks for Code Generation](https://arxiv.org/pdf/1603.06744v1.pdf) [s2s]
+##### Wang Ling, Edward Grefenstette, Karl Moritz Hermann, Tomas Kocisky, Andrew Senior, Fumin Wang, Phil Blunsom
+##### 2016.03
+* Attend over structured inputs to generate code implementations of card descriptions (2 types of inputs: text fields and singular fields) 
+* Structured attention implemented with character embeddings, Bi-LSTM, linear and tanh projections, ending with softmax for probabilities 
+* Probability over multiple predictors that can generate multiple segments of arbitrary length at time step t (ex: "copy name", "generate char") 
+* Objective function is marginal log likelihood over a latent variable (representing a sequence of pairs of predictors and generated strings) 
+* 3 types of predictors: char generation (softmax over chars), copy singular field (100% copy), copy text field (pointer network learns probability of copying) 
+* Decoder with beam search takes best predictor and best string corresponding to the predictor at each time step to generate most likely code 
+* Code compression -> replace commonly generated words (public, return) by tokens, to generate less characters 
+* Only model to achieve non-zero accuracy, and better bleu scores than MT or seq2seq models
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1603_3.png" align="top" height="400" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1603_4.png" align="top" height="250" ></a>
