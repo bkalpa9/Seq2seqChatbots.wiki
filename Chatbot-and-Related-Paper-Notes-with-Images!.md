@@ -347,4 +347,38 @@
 * They applied it to a resnet, drastically reducing parameters with relaxed weight sharing 
 * They compared hyperLSTM with layer norm LSTM together with recurrent dropout (similar results), and also applied layer norm to the hyper LSTM (best)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1609_2.png" align="top" height="170" ></a>
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1609_3.png" align="top" height="170" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1609_3.png" align="top" height="190" ></a>
+## [Can Active Memory Replace Attention?](https://arxiv.org/pdf/1610.08613.pdf) [s2s]
+##### Łukasz Kaiser, Samy Bengio
+##### [Tensorflow implementation](https://github.com/tensorflow/models/tree/master/neural_gpu)
+##### 2016.10
+* Active memory can make parallel computations on the whole memory (like neural GPU), doesn't just focus on local stuff like attention 
+* Memory operations with convolutions, and with CGRUs 
+* After n-th CGRU there are the decoder attention CGRUs, which accumulate outputs and allow access to all outputs produced in steps before t.
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1610.png" align="top" height="220" ></a>
+## [Neural Machine Translation in Linear Time](https://arxiv.org/pdf/1610.10099.pdf) [s2s]
+##### Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, Koray Kavukcuoglu 
+##### 2016.10
+* ByteNet is a one-dimensional convolutional enc-dec (with dilation and residual blocks with ReLUs) for character-level language modelling 
+* Stack decoder on top of the representation of the encoder preserving the temporal resolution, instead of passing a context vector 
+* Dynamic unfolding: process different length sentences, with an estimated target length which is usually bigger than acutal target 
+* ByteNet is good because it runs in linear time and preserves source sequence resolution
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1610_2.png" align="top" height="270" ></a>
+## [Two are Better than One: An Ensemble of Retrieval- and Generation-Based Dialog Systems](https://arxiv.org/pdf/1610.07149.pdf) [chat]
+##### Yiping Song, Rui Yan, Xiang Li, Dongyan Zhao, Ming Zhang
+##### 2016.10
+* Retrieve candidate found by IR, feed into generative model (biseq2seq) along with query, then generated reply is post-reranked with the retrieval model 
+* Used crowd-sourcing to find out how relevant a query and a reply are instead of negative sampling approach 
+* Achieves better results than either sub-model; the 2 sub-components are chosen about equal number of times during post-ranking
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1610_3.png" align="top" height="180" ></a>
+## [Neural Architecture search with Reinforcement Learning](https://arxiv.org/pdf/1611.01578.pdf) [n-c]
+##### Barret Zoph, Quoc V. Le
+##### 2016.11
+* Structure of a NN can be specified as a string representing the various parameters, thus a controller RNN could generate such strings 
+* The generated network can be trained, and it's accuracy used as reward to compute the policy gradient to update the controller 
+* RNN generates CNN, layer by layer and parameters one after another, then the CNN is trained until convergence and it's accuracy is used for REINFORCE algorithm, a policy gradient method… CNNs produced achieve state of the art on CIFAR-10 
+* Add anchor points and set-selection attention to the RNN to propose skip connections (what previous layers to use as input to the current layer) 
+* Produce a recurrent cell: as a tree of steps that take x_t and h_t-1 as inputs to produce h_t as output; the nodes can be labeled by functions and methods 
+* The awesome recurrent cell produced is implemented in tensorflow as NASCell
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1611.png" align="top" height="200" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1611_2.png" align="top" height="200" ></a>
