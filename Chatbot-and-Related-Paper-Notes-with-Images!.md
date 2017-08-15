@@ -58,5 +58,29 @@
 * Content- and location based adressing implemented in the above flow chart to get the weighting, which allows to only use previous weighting, to interpolate it with content based adress, or to shift it to next adress. Shift can be blurry so sharpening is needed
 * Copy experiment trained on sequences up to length 20, able to generalize with minor errors up to length 50 (much better than LSTM)
 * Repeated copy can generalize as well to longer sequences and more copy steps
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1410.png" align="top" height="200" ></a><a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1410_3.png" align="right" height="340" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1410.png" align="top" height="180" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1410_2.png" align="top" height="180" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1410_3.png" align="top" height="300" ></a>
+## [Neural Responding Machine for Short-Text Conversation](https://arxiv.org/pdf/1503.02364.pdf) [chat]
+##### Lifeng Shang, Zhengdong Lu, Hang Li
+##### 2015.03
+* Encoder-decoder model applied to twitter style 2-turn conversations, with bahdanau attention and GRU and beam search for decoding 
+* Combines the bahdanau attention model with the original global context vector representation 
+* Evaluation done with human judgment
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1503.png" align="top" height="250" ></a>
+## [A Neural Conversational Model](https://arxiv.org/pdf/1506.05869.pdf) [chat]
+##### Oriol Vinyals, Quoc V. Le
+##### [Tensorflow implementation](https://github.com/Conchylicultor/DeepQA)
+##### 2015.06
+* IT helpdesk dataset and movie subtitles; Big architectures and big vocabs 
+* Input sequence is what has been conversed so far (context), output sequence is the reply 
+* Objective function optimized is not the actual objective achieved through human communication 
+* Problem mentioned is with the inconsistent answers (there is no personality) and with not being able to evaluate correctly :(
+## [A Neural Network Approach to Context-Sensitive Generation of Conversational Responses](https://arxiv.org/pdf/1506.06714.pdf) [chat]
+##### Alessandro Sordoni, Michel Galley, Michael Auli, Chris Brockett, Yangfeng Ji, Margaret Mitchell, Jian-Yun Nie, Jianfeng Gao, Bill Dolan
+##### 2015.06
+* Encode past information, which is then decoded to promote responses 
+* Separate context from last message 
+* They use IR to generate more responses to a (c,m,r) triple based on bag of words 
+* They use a ton of features together with the neural network models to generate likely responses
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1506.png" align="top" height="210" ></a>
