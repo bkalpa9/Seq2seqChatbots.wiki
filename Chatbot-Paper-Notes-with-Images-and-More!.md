@@ -6,5 +6,3 @@ Both can be trained together with backpropagation
 Alternate between k steps of optimizing D and on step of optimizing G 
 This whole function is for optimizing D, the second term is for optimizing G 
 min max V (D, G) = E 
-[log D(x)] + — 
-Optimal: D(x)=0.5 and p_g=p_data 
