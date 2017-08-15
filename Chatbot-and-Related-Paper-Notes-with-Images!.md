@@ -382,3 +382,33 @@
 * The awesome recurrent cell produced is implemented in tensorflow as NASCell
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1611.png" align="top" height="200" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1611_2.png" align="top" height="200" ></a>
+## [Dialogue Learning With Human-In-The-Loop](https://arxiv.org/pdf/1611.09823.pdf) [chat]
+##### Jiwei Li, Alexander H. Miller, Sumit Chopra, Marc’Aurelio Ranzato, Jason Weston
+##### 2016.11
+* Teacher gives feedback through RL to learner (bot trained with SL) in the context of QA 
+* Both reward based numerical feedback (only receives it 50% of time when it's doing good) and forward prediction methods using textual feedback 
+* Memory network: input is last utterance and memories (dialog context and KB); Memories are compared with query vector to select relevant ones 
+* RL: policy is MemN2N model, state is dialog history, action space is set of answers 
+* Reward based imitation (RBI): choose own model with 1-e probability, otherwise a random answer 
+* REINFORCE: maximize expected cumulative reward of the episode 
+* Forward prediction (FP): query and memory mapped to vector representation, and that together with an attention hop over all possible answers is combined to predict teach feedback; In online setting learner needs to update model using teacher textual feedback 
+* RBI and FP work better with random exploration; all methods work a little worse than SL on babi tasks
+## [Unsupervised Pretraining for sequence to sequence learning](https://arxiv.org/pdf/1611.02683.pdf) [s2s]
+##### Prajit Ramachandran, Peter J. Liu, Quoc V. Le
+##### 2016.11
+* Two language models are trained to initialize weights of an enc-dec model on source and target corpus 
+* Only 1 LSTM layer, softmax of decoder and embeddins are pretrained, then the model is initilaized with these plus one more randomly init. LSTM layer 
+* Additional losses added from pretraining objective to regularize the model to avoid overfitting on the small dataset 
+* Residual connections from output of pretrained LSTM directly to softmax 
+* Attention over the top and first layer; attention vector is passed to 2nd layer at each time step 
+* Model gives much better results than baseline on low resource datasets 
+* Only pretrain encoder is more important for summarization and only pretrain decoder is more important for MT tasks
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1611_3.png" align="top" height="200" ></a>
+## [Deep Active Learning for Dialogue Generation](https://arxiv.org/pdf/1612.03929.pdf) [chat]
+##### Nabiha Asghar, Pascal Poupart, Xin Jiang, Hang Li
+##### 2016.12
+* Offline supervised learning of seq2seq model, followed by online active learning 
+* Train sequentially on Cornell then on chatlogs, then comes online AL with real users, and learn incrementally from their feedback at each dialog turn 
+* Model generates K responses uding hamming-diverse beam search -> user selects best one or suggests another response, then it's backpropagated using XENT lostt and one-shot (really high learning rate) learning, to immidiately change the weights significantly 
+* Diverse beam search penalizes similar beams 
+* Trained to mimic differend moods from user training (only needs 100 interactions to train)
