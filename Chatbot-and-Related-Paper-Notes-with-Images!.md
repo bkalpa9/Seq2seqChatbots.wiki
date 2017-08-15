@@ -95,8 +95,8 @@
 * Shown to work really well for seq copying, inversing and other transduction tasks
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1506_2.png" align="top" height="500" ></a>
 ## [Building End-To-End Dialogue Systems Using Generative Hierarchical Neural Network Models](https://arxiv.org/pdf/1507.04808.pdf) [chat]
-##### [Non-tf implementation](https://github.com/julianser/hed-dlg)
 ##### Iulian V. Serban, Alessandro Sordoni, Yoshua Bengio, Aaron Courville, Joelle Pineau
+##### [Non-tf implementation](https://github.com/julianser/hed-dlg)
 ##### 2015.07
 * Non-goal driven dialog systems, incorporating NL understanding, reasoning, decision making and generation 
 * HRED (introduced by Sordonni 2015a) -> encoder RNN encodes tokens appearing in utterance and context RNN takes this context vector as input and encodes the temporal structure of utterances apprearing so far in the dialogue with GRU (good diagram in the paper). The decoder takes the output of the context RNN at the timestep and generates the response with beam search 
@@ -107,3 +107,15 @@
 * For evaluation perplexity and word error rate is used although not sure how good is it to use it 
 * A lot of generic "i don't know" answers, because there are too many punctuations and pronoun tokens (maybe semantic structure should be separated from syntactic structure). Also usualy metrics don't capture the similar semantic content, thus they do not correlate with the objective
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1507.png" align="top" height="300" ></a>
+## [A Diversity-Promoting Objective Function for Neural Conversation Models](https://arxiv.org/pdf/1510.03055.pdf) [chat]
+##### Jiwei Li, Michel Galley, Chris Brockett, Jianfeng Gao, Bill Dolan
+##### [Non-tf implementation](https://github.com/jiweil/Neural-Dialogue-Generation)
+##### 2015.10
+* Maximum Mutual Information instead of likelihood of output used for objective function 
+* Conventional neural models assign high probability to safe responses 
+* Propose to capture the intuition that likelihood of message for a given response should be taken into account
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1510.png" align="top" height="45" ></a>
+* To maximize this N-best lists is used with beam search, then rerank the N-best lists using the second term log(p(S|T)) 
+* Trained maximum likelihood models and used the MMI criterion above only during testing, also a parameter is used that takes into account seq length 
+* Another approach is to use Log(p(T)) for MMI, but this can lead to ungrammatical outputs, solution is to multiply LM by * weights, thus the first words are more diverse and then it gets closer to a LM 
+* Multireference BLUE used (better for dialog evaluation), with references extracted with IR methods
