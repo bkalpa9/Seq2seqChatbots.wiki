@@ -199,3 +199,32 @@
 * Only model to achieve non-zero accuracy, and better bleu scores than MT or seq2seq models
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1603_3.png" align="top" height="400" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1603_4.png" align="top" height="250" ></a>
+## [StalemateBreaker: A Proactive Content-Introducing Approach to Automatic Human-Computer Conversation](https://arxiv.org/pdf/1604.04358.pdf) [chat]
+##### Xiang Li, Lili Mou, Rui Yan, Ming Zhang
+##### 2016.04
+* Computer side should also be initiative and introduce new content when necessary, by stalemate breaking detected with keywords like "…" or "Errr" 
+* When a stalemate is detected backtrack conversation history to find named entities, then search for related entities in knowledge graph 
+* The system is retrieval and ranking based
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1604.png" align="top" height="110" ></a>
+## [A Network-based End-to-End Trainable Task-oriented Dialogue System](https://arxiv.org/pdf/1604.04562.pdf) [chat]
+##### Tsung-Hsien Wen, David Vandyke, Nikola Mrkšic, Milica Gašic, Lina M. Rojas-Barahona, Pei-Hao Su, Stefan Ultes, Steve Young
+##### 2016.04
+* Performs well across several metrics when trained on only a few hundred dialogues 
+* Seq2seq model with dialogue history (belief trackers), and current database search outcome + they use MMI with reward function and beam search 
+* Inputs into two representations: distributed representation by intent network (which can be a CNN), and probability distribution over slot-value pairs called the belief state. Then most probable values from belief state taken to form a query to the DB, and search result together with intent and belief state combined by policy network to form a single vector representing the next system action 
+* Belief tracker keeps track of dialog state, using a smart weight trying strategy. It maintains a s multinomial distr. over values for each informable slot and binary distr. for each requestable slot 
+* Each tracker is a recurrence from output to hidden layer RNN with a CNN feature extractor from user input and machine response 
+* Summary belief vectors for each slot, and truth vector from DB (how much the entities match), and vector from intent network is used as input to policy network, to produce action vector 
+* Generation LSTM uses attentive action vector to generate tokens that are delexicalised with pointers to entities in DB (3 informable, 7 requestable trackers
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1604_2.png" align="top" height="300" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1604_3.png" align="top" height="300" ></a>
+## [A Hierarchical Latent Variable Encoder-Decoder Model for Generating Dialogues](https://arxiv.org/pdf/1605.06069.pdf) [chat]
+##### Iulian V. Serban, Alessandro Sordoni, Ryan Lowe, Laurent Charlin, Joelle Pineau, Aaron Courville, Yoshua Bengio
+##### [Non-tf implementation](https://github.com/julianser/hed-dlg-truncated)
+##### 2016.05
+* Not enough variation in the models, only source of variation is through the conditional output distribution 
+* HRED with latent variable (based on prior and posterior parametrization) at the decoder trained by maximizing variational lower-bound on the MLE 
+* At test a sample latent variable is drawn from the prior for each sub-sequence, and concatenated with output of context RNN 
+* At training this is drawn from the approximate posterior (parameterized by its own one-layer FFN, used to estimate the gradient of variational lower-bound 
+* Similar to Variational Recurrent Autoencoder, but the latent variable is conditioned on all previous sub-sequences (sentences)
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1605.png" align="top" height="310" ></a>
