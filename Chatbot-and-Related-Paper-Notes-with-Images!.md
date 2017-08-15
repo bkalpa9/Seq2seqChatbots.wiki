@@ -412,3 +412,38 @@
 * Model generates K responses uding hamming-diverse beam search -> user selects best one or suggests another response, then it's backpropagated using XENT lostt and one-shot (really high learning rate) learning, to immidiately change the weights significantly 
 * Diverse beam search penalizes similar beams 
 * Trained to mimic differend moods from user training (only needs 100 interactions to train)
+## [RUBER: An Unsupervised Method for Automatic Evaluation of Open-Domain Dialog Systems](https://arxiv.org/pdf/1701.03079.pdf) [chat]
+##### Chongyang Tao, Lili Mou, Dongyan Zhao, Rui Yan
+##### 2017.01
+* Unsupervised, thus easy to use; referenced metric comparing embedding similarity of ground truth and generated reply combined with unreferenced metric that uses a neural network scorer to measure the relatedness between generated reply and its query 
+* Cosine distance between ground truth and reply using max and min word embeddings 
+* Query and reply vector computed with BiGRU, and a score assigned to them by a NN which is trained with negative sampling, by showing it bad responses 
+* 2 scores combined in differently: choosing the maximum does not work, but choosing the minimum or averaging the scores gives near human correlation
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701.png" align="top" height="200" ></a>
+## [Towards an Automatic Turing Test: Learning to Evaluate Dialogue Responses](https://openreview.net/pdf?id=HJ5PIaseg) [chat]
+##### Ryan Lowe, Michael Noseworthy, Iulian V. Serban, Nicolas Angelard-Gontier, Yoshua Bengio, Joelle Pineau
+##### 2017.01
+* Train a hierarchical RNN with a dataset of dialogues and corresponding human scores 
+* Several models used to generate varied responses for this dataset 
+* Encoder that learns vector representations of context, model response, reference response, then it computes dot product, * with learnt matrices 
+* Model is trained to minimize squared error between prediction and human score 
+* Model is pre-trained as a dialogue model (VHRED), sub-words and layer normalization used in encoder 
+* ADEM (name of the model) correlates somewhat better with human judgment both at response and system levels 
+* It can also generalize to new models, even if it was trained on only retrieval based models it can test a generative model
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701_2.png" align="top" height="200" ></a>
+## [Adversarial Learning for Neural Dialogue Generation](https://arxiv.org/pdf/1701.06547.pdf) [chat]
+##### Jiwei Li, Will Monroe, Tianlin Shi, Sebastien Jean, Alan Ritter, Dan Jurafsky
+##### [Non-tf implementation](https://github.com/jiweil/Neural-Dialogue-Generation)
+##### 2017.01
+* Generator seq2seq model, and discriminator labels dialogs as human or machine generated 
+* Quality of machine generated utterances measured by its ability to fool the discriminator 
+* Output of discriminator used as reward to the generator using REINFORCE algorithm 
+* Discriminative model is a binary classifier: input is dialog encoded into a vector using a HRED 
+* Discriminator updated together with generator, using human generated dialog as positive example, and machine-generated dialog as negative example 
+* Improve model with reward for every generation step: in order to distinguish word level rewards 
+* Monte Carlo search: A partially decoded seq. is finished (sampled) 5 times and fed to discriminator->average score used as reward for the partially dec. seq. 
+* Some fraction of responses generated are human so that the generator doesn't get lost, and gets positive rewards sometimes to go the right way 
+* Remove short training examples, weighted learning rate based on tf-idf, penalizing word types that have already been generated 
+* Adversarial evaluation labels dialogs as machine or human generated, model should achieve 50% accuracy if human and machine dialogs are the same 
+* Adversarial success is the fraction of instances in which a model fools the evaluator, the difference between 1 and evaluator accuracy 
+* Achieve higher adversarial success than MMI seq2seq models (MC better than vanilla reinforce)
