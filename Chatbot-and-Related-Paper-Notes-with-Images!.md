@@ -229,7 +229,7 @@
 * Similar to Variational Recurrent Autoencoder, but the latent variable is conditioned on all previous sub-sequences (sentences)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1605.png" align="top" height="310" ></a>
 ## [Sequence-to-Sequence Learning as Beam-Search Optimization](https://arxiv.org/pdf/1606.02960.pdf) [s2s]
-##### Sam Wiseman, Alecander M. Rush
+##### Sam Wiseman, Alexander M. Rush
 ##### 2016.06
 * Training loss based on difference from target word is not represented in testing, also locally-normalized scores and exposure bias are bad 
 * Proposing a non-probabilistic score for entire sequence and loss function in terms of errors made during beam search 
