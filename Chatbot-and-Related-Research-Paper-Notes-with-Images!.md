@@ -507,6 +507,13 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_3.png" align="top" height="80" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_4.png" align="top" height="22" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_2.png" align="top" height="200" ></a>
+## [Hybrid Code Networks: practical and efficient end-to-end dialog control with supervised and reinforcement learning](https://arxiv.org/pdf/1702.03274.pdf) [chat]
+##### Jason D. Williams, Kavosh Asadi, Geoffrey Zweig
+##### 2017.02
+* RNN; domain-specific software and action templates (text or API call) and a conventional entity extraction module
+* Utterance is featurized in 1.bag of words, 2.embedding, 3.entity extraction and these are passed to RNN, output is action template
+* Best results on babi dialog tasks 5 and 6, and other toy examples…
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_5.png" align="top" height="300" ></a>
 ## [Learning Conversational Systems that Interleave Task and Non-Task Content](https://arxiv.org/pdf/1703.00099.pdf) [chat]
 ##### Zhou Yu, Alan W Black, Alexander I. Rudnicky
 ##### [Non-tf implementation](https://github.com/echoyuzhou/ticktock_text_api)
@@ -550,3 +557,15 @@
 * Tf-idf and dual encoder models are investigated with the new loss (retrieval models), dual encoder with weighting loss produced best results on recall 
 * Open subtitles dataset used, lemmatised and pos-tagged, and names replaced by NER with tokens
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1704_2.png" align="top" height="250" ></a>
+## [Chat Detection in an Intelligent Assistant: Combining Task-oriented and Non-task-oriented Spoken Dialogue Systems](https://arxiv.org/pdf/1705.00746.pdf) [chat]
+##### Satoshi Akasaki, Nobuhiro Kaji
+##### 2017.05
+* Decide whether a dialog act is chat or non-chat (task) in order to better integrate chat generators like seq2seq into intelligent assistants
+* They constructed a dataset from yahoo voice with 15k utterances labeled as chat or non-chat (many sentences can be both)
+* Two binary classifiers used
+  * SVM using character and word n-gram features and skip-gram word embeddings
+  * CNN with word embeddings pre-training
+  * Character-based tweet and query GRU enchances these 2 classifiers by training on twitter and yahoo search queries (concatenated as vector)
+* SVM+embed+tweet+queryGRU performs the best, 87.5% F1 score.
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705.png" align="top" height="250" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_2.png" align="top" height="220" ></a>
