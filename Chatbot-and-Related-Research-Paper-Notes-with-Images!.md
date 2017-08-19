@@ -606,3 +606,12 @@
 * For evaluation of GANs the likelihood of the sample under the true data distribution is used. Datasets are toy CFG, PCFG and Chinese poetry and Penn treebank
 * Conditional generation is also explored with question and positive/negative sentiment attributes added as feature vectors to each conv layer (no LSTM)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_5.png" align="top" height="400" ></a>
+## [ParlAI: A Dialog Research Software Platform](https://arxiv.org/pdf/1705.06476.pdf) [chat]
+##### Alexander H. Miller, Will Feng, Adam Fisch, Jiasen Lu, Dhruv Batra, Antoine Bordes, Devi Parikh, Jason Weston
+##### [Non-tf implementation](https://github.com/facebookresearch/ParlAI)
+##### 2017.05
+* [Software platform](http://parl.ai/) that provides a unified framework for training and testing dialog models with over 20 tasks (datasets) supported and example models
+* World, agent and teacher classes in python to handle the training of a dialog model in some environment
+* 5 Task categories: QA, Sentence Completion, Goal-Oriented Dialog, Chit-Chat, Visual Dialog
+* Models: HRED, IR, Memory NN, seq2seq
+* Seamless integration with mechanical turk for data collection, training and evaluation
