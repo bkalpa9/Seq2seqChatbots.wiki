@@ -594,3 +594,15 @@
 * VAE produces the latent variable for the HRED and the posterior distribution of latent variable approximated based on context and class label
 * Dataset used is ubuntu dialog corpus, gradually more and more focus on latent variable as the training goes on; results are similar to VHRED
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_4.png" align="top" height="150" ></a>
+## [Adversarial Generation of Natural Language](https://arxiv.org/pdf/1705.10929.pdf) [n-c]
+##### Sai Rajeswar, Sandeep Subramanian, Francis Dutil, Christopher Pal, Aaron Courville
+##### 2017.05
+* With GANs sequence-level training objective can be incorporated together with curriculum learning on the length of the sequence using a generator (G) and discriminator (D) network
+* Regular GAN objective function is hard to train(unstable/vanishing gradients), which wassterstein GANs (WGAN) alleviate -> better at assuring that the (D) objective won't only exploit the difference between the sparsity of 1-hot vectors, and continuous output predictions
+* (G) is provided with a noise matrix at each time step, transforming it into a sequence of probability distributions over the vocab
+* (G) and (D) model variants:
+  * (G) LSTM with peephole connection between output and previous hidden state; (D) LSTM uses binary logistic regression on last hidden state
+  * Same 1-D convolutional residual blocks for both (G) and (D)
+* For evaluation of GANs the likelihood of the sample under the true data distribution is used. Datasets are toy CFG, PCFG and Chinese poetry and Penn treebank
+* Conditional generation is also explored with question and positive/negative sentiment attributes added as feature vectors to each conv layer (no LSTM)
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_5.png" align="top" height="400" ></a>
