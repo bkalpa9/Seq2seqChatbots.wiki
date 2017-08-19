@@ -584,3 +584,13 @@
 * Datasets are WMT translation -> better BLEU results than GNMT
 * Grid search over kernel width and encoder/decoder layer depth shows that a narrow kernel and a deep network is the best
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_3.png" align="top" height="410" ></a>
+## [A Conditional Variational Framework for Dialog Generation](https://arxiv.org/pdf/1705.00316.pdf) [chat]
+##### Xiaoyu Shen, Hui Su, Yanran Li, Wenjie Li, Shuzi Niu, Yang Zhao, Akiko Aizawa, Guoping Long
+##### 2017.05
+* Generate next response based on dialog context(modeled separately for both speakers), stochastical latent variable and an external label
+* The model is HRED with separated context models: encoder RNN for tokens, and 2 status RNN for each speaker utterance
+* Variational auto-encoders used conditioned on context concatenation provided by SPHRED and an additional class label (ex: generic or non-generic response)
+* The class label can be unkown in which case a classifier is implemented to first predict it from the context vector
+* VAE produces the latent variable for the HRED and the posterior distribution of latent variable approximated based on context and class label
+* Dataset used is ubuntu dialog corpus, gradually more and more focus on latent variable as the training goes on; results are similar to VHRED
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_4.png" align="top" height="150" ></a>
