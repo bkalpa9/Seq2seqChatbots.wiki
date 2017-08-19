@@ -569,3 +569,18 @@
 * SVM+embed+tweet+queryGRU performs the best, 87.5% F1 score.
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705.png" align="top" height="250" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_2.png" align="top" height="220" ></a>
+## [Convolutional Sequence to Sequence Learning](https://arxiv.org/pdf/1705.03122.pdf) [s2s]
+##### Jonas Gehring, Michael Auli, David Grangier, Denis Yarats, Yann N. Dauphin
+##### [Non-tf implementation](https://github.com/facebookresearch/fairseq)
+##### 2017.05
+* Convolutions can be well parallelized, and conv layers create hierarchical representations
+* Embed inputs into matrix, and concatenate them with a position embedding to maintain order; proceed similarly with outputs
+* Convolutional block structure: each layer contains 1D conv and a non-linearity; 6 blocks with kernel width 5 mean that the input field consists of 25 elements
+* Output is twice the size of input, but gate linear units are used to reduce it back to same size
+* Residual connections from input of each convolution to the output of the block; also pad the input at each layer in encoder network
+* Multi-step attention: for each decoder layer combine the current decoder state with an embedding of previous target element, and then compute dot product between this and each output of the last encoder block
+* Conditional input to current decoder layer is an attention weighted sum of the encoder outputs and input element embeddings; this is added to output of corresponding decoder layer to get final predictions; this considers which words we previously attended to and can be seen as attention with multiple hops
+* Normalization by scaling conditional inputs by the number of vectors, and scale gradient for the encoder layers by the number of attention mechanisms, and apply dropout to embedding, decoder outputs and to the input of the convolutional blocks
+* Datasets are WMT translation -> better BLEU results than GNMT
+* Grid search over kernel width and encoder/decoder layer depth shows that a narrow kernel and a deep network is the best
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_3.png" align="top" height="410" ></a>
