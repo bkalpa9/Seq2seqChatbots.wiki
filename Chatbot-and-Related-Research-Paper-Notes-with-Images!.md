@@ -156,7 +156,7 @@
 * Two bi-directional encoders for word level and sentence level, they both have attention, word level attention is affected by sentence level attn. 
 * Additional positional info is embedded in the sentence-level RNN
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1602.png" align="top" height="250" ></a>
-## [Incorporating Copying Mechanism in Sequence-to-Sequence Learning](https://arxiv.org/pdf/1603.06393.pdf) [s2s]
+## [Incorporating Copying Mechanism in Sequence-to-Sequence Learning](https://arxiv.org/pdf/1603.06393.pdf) [chat]
 ##### Jiatao Gu, Zhengdong Lu, Hang Li, Victor O.K. Li
 ##### 2016.03
 * Seq2seq model incorporating a copying mechanism, with which it can directly copy parts of input sequences 
