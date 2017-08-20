@@ -650,3 +650,15 @@
 * Task oriented dialog dataset augmented by inserting utterance-response pairs from chit-chat style dataset; system first answers the chit-chat style question and then repeats it's previous task oriented question
 * System tested on bus schedule dataset, achieves aroun 70-80% success rate for finding a good bus schedule between locations
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_2.png" align="top" height="300" ></a>
+## [Personalization in Goal-Oriented Dialog](https://arxiv.org/ftp/arxiv/papers/1706/1706.07503.pdf) [chat]
+##### Chaitanya K. Joshi​, Fei Mi​, Boi Faltings
+##### [Tensorflow implementation](https://github.com/chaitjo/personalized-dialog)
+##### 2017.06
+* Make a restaurant reservation that is personalized to the user's attributes / preferences with memory networks
+* Simulated dialogs made on restaurant reservation task with api calls, but with added personalization attribute values before first dialog turn
+* Augment bAbI tasks with personalization of the bot's language style based on user's gender and age, adding 6 patterns of same dialog for different styles
+* Other personalization is based on vegetarian / non-vegetarian, adding that to restaurant types KB
+* Rule-based (which should perform 100%), supervised embedding and memory network models investigated in retrieval style dialog
+* Supervised embeddings were very bad, while memory networks were almost 100% for first two tasks, but only 60% for KB tasks
+* first 5 original bAbI tasks:
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_3.png" align="top" height="400" ></a>
