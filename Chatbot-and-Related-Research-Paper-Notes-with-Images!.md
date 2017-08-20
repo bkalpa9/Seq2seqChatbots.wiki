@@ -2,7 +2,7 @@
 ##### For each paper I provided a link, the names of the authors, and a github implementation of the paper if I happened to find one. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures. At the end of the paper list I provided another list with github repositories that were not implementing any paper but are related to chatbot models.
 ##### I also divided the papers into 3 categories described earlier, placing them after the paper title. 
 * [n-c] means this is a paper that is neither related to chatbots nor to nmt
-* [s2s] means that this paper is not specifically about chatbots but it is related to the seq2seq architecture
+* [s2s] means that this paper is not specifically about chatbots but it is related to the seq2seq architecture or to other sequence to sequence NLP transduction tasks (like nmt)
 * [chat] means that this paper is concerned with some aspect of chatbots
 # Enjoy!
 ## [Generative Adversarial Nets](https://arxiv.org/pdf/1406.2661.pdf) [n-c]
@@ -662,3 +662,31 @@
 * Supervised embeddings were very bad, while memory networks were almost 100% for first two tasks, but only 60% for KB tasks
 * first 5 original bAbI tasks:
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_3.png" align="top" height="400" ></a>
+## [Attention Is All You Need](https://arxiv.org/pdf/1706.03762.pdf) [s2s]
+##### Ashish Vaswan, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin
+##### [Tensorflow implementation](https://github.com/tensorflow/tensor2tensor)
+##### 2017.06
+* Encoder makes a continuous representation on symbols, then autoregressive decoder takes these and generates one output at a time, consuming previously generated outputs as inputs for the next one
+* Transformer is based on this using stacked self-attention and position-wise, fully connected layers for both enc and dec
+* Encoder:
+  * 6 identical layers, each made up of two sub-layers
+  * First is a multi-head self-attention mechanism and second is a feed-forward network
+  * Residual connection around each sub-layer followed by layer norm.
+* Decoder:
+  * 6 identical layers, with same sub-layers as encoder plus a third one
+  * Third sub-layer performs multi-head attention over the output of the encoder stack
+  * Self-attention is masked compared to encoder to prevent positions from attending to subsequent positions
+* Scaled (to counteract large vector dimensions) dot-product attention is used over set of queries, keys and values
+* Multi-head attention is used by applying scaled dot-product attention to different linear mappings of queries, keys and values; the outputs from the attention layers are concatenated and once again projected
+* Transformer attention:
+  * In enc-dec attention layers (middle) the queries come from previous decoder layer, and the memory keys and values from output of encoder
+  * In encoder self-attention layers keys, values and queries all come from output of previous layer in the enc
+  * Decoder self-attention layers allow each position in the dec to attend to all positions in the dec up to and including that position
+* Position wise feed forward layers are similar to two convolutions with kernel size 1, parameters are shared between positions, but are different between layers
+* Positional encodings:
+  * Added to the input and output embeddings at the bottom of encoder and decoder stacks
+  * Sine and cosine functions of different frequencies based on position
+* Trained on WMT english to german and english to french, using word-piece vocab; outperforms previous state-of-the-art ensemble models
+* Dropout is applied to the output of each sub-layer and do the sums of the embeddings and the positional encodings, and dropping out attention weights
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_5.png" align="top" height="280" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_4.png" align="top" height="450" ></a>
