@@ -615,3 +615,15 @@
 * 5 Task categories: QA, Sentence Completion, Goal-Oriented Dialog, Chit-Chat, Visual Dialog
 * Models: HRED, IR, Memory NN, seq2seq
 * Seamless integration with mechanical turk for data collection, training and evaluation
+## [Emergence of Language with Multi-agent Games: Learning to Communicate with Sequences of Symbols](https://arxiv.org/pdf/1705.11192.pdf) [chat]
+##### Serhii Havrylov, Ivan Titov
+##### 2017.05
+* There is a sampled image and some distracting images -> sender agent has to formulate NL message such that it helps the receiver to choose the sampled image
+* Sender (LSTM) only sees sampled image, while receiver (LSTM) sees all images and the message which is a sequence of symbols (strings)
+* Learning by using straight-through Gumbel-softmax estimators which is more efficient than RL methods
+* Sender's inputs are features extracted by a CNN from the target image; it has to sample one token at a time from the categorical distribution
+* The sampling sender agent is non-differentiable thus RL has to be used like the REINFORCE algorithm upgraded with a categorical distribution with continuous relaxation obtained from the Gumbel-softmax distribution; as time goes on samples from the distribution are becoming more one-hot encoded
+* In the forward pass the relaxation is discretized so that it resembles NL, and in the backward pass we use the gradient of continuous relaxation
+* Images from MS COCO dataset, output of the relu7 layer of VGG used; REINFORCE achieves 87% success, while GS-ST achieves 97%
+* Inspecting message symbols shows that a hierarchical language emerged by describing categories, but forcing a language model with KL halves the success rate
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_6.png" align="top" height="300" ></a>
