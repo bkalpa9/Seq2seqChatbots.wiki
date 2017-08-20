@@ -641,3 +641,12 @@
 * Attending is performed by adding a timing signal to the targets (encoding positional info) then doing 2 conv-steps and then attending to source by computing feature vector similarities between source and target
 * Beats GNMT in WMT english to german by 0.1 BLEU
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706.png" align="top" height="300" ></a>
+## [Generative Encoder-Decoder Models for Task-Oriented Spoken Dialog Systems with Chatting Capability](https://arxiv.org/pdf/1706.08476.pdf) [chat]
+##### Tiancheng Zhao, Allen Lu, Kyusong Lee, Maxine Eskenazi
+##### 2017.06
+* Framework: 1. entity indexing, 2. slot-value independent enc-dec, 3. utterance lexicalization by replacing special tokens with NL
+* NER is used to detect entities and convert them to indexes, then enc-dec predicts next utterance using KB query
+* Each utterance encoded by a CNN, then enc LSTM reads the utterances, and dec LSTM generates output based on attention over enc LSTM states as well
+* Task oriented dialog dataset augmented by inserting utterance-response pairs from chit-chat style dataset; system first answers the chit-chat style question and then repeats it's previous task oriented question
+* System tested on bus schedule dataset, achieves aroun 70-80% success rate for finding a good bus schedule between locations
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_2.png" align="top" height="300" ></a>
