@@ -690,3 +690,28 @@
 * Dropout is applied to the output of each sub-layer and do the sums of the embeddings and the positional encodings, and dropping out attention weights
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_5.png" align="top" height="250" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_4.png" align="top" height="450" ></a>
+## [One Model To Learn Them All](https://arxiv.org/pdf/1706.05137.pdf) [s2s]
+##### Łukasz Kaiser, Aidan N. Gomez, Noam Shazeer, Ashish Vaswani, Niki Parmar, Llion Jones, Jakob Uszkoreit
+##### [Tensorflow implementation](https://github.com/tensorflow/tensor2tensor)
+##### 2017.06
+* MultiModel trained simultaneously on WMT, ImageNet, WSJ speech and parsing corpus and COCO image captioning dataset
+* Modality nets convert images, speech, text and categorical data into joint representation space which is variable size
+* 3 basic types of blocks for encoder and decoder:
+  * Convolutional blocks: 4 x (ReLU over inputs -> depthwise separable CNN -> layer norm.) with residual connections and droput at the end of block
+  * Attention blocks: multi-head dot product mechanism with source and target inputs
+    * Target (composed with timing signal from sine and cosine curves and mixed using 2 conv blocks) is self-attended
+    * Source passed through 2 pointwise convolutions to generate memory keys and values
+    * Finally the query keys, memory keys and values are used to apply attention between self-attended target and source
+  * Mixture-of-Experts blocks: feed-forward networks (experts) and a trainable gating network selecting a sparse combination of experts
+* Encoder encodes inputs to encoded inputs, which together with previously computed outputs are passed to I/O mixer which computes encoded outputs, which together with encoded inputs are passed to autoregressive (left-padded) decoder to generate outputs
+* Modality nets:
+  * Different tasks from same domain share modality nets; a special token embedding is learnt for differentiating between tasks
+  * Language mod net: tokenized using same vocab of 8k sub-word units
+  * Image mod net: number of residual convolutional steps applied
+  * Category mod net: output modality by applying conv steps to get the 1D category
+  * Audio mod net: 1D waveform or 2D spectogram transformed with 8 residual convolution blocks
+* MultiModel achieves 10-20% percent lower performance from state-of-the-art on WMT and ImageNet
+* Accuracy increases slightly for all tasks when trained jointly on 8 tasks compared to training separately on each task
+* Excluding any of the 3 types of blocks reduces performance on all tasks
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_7.png" align="top" height="250" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_6.png" align="top" height="200" ></a>
