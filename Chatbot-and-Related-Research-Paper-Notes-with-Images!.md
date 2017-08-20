@@ -688,5 +688,5 @@
   * Sine and cosine functions of different frequencies based on position
 * Trained on WMT english to german and english to french, using word-piece vocab; outperforms previous state-of-the-art ensemble models
 * Dropout is applied to the output of each sub-layer and do the sums of the embeddings and the positional encodings, and dropping out attention weights
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_5.png" align="top" height="280" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_5.png" align="top" height="250" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_4.png" align="top" height="450" ></a>
