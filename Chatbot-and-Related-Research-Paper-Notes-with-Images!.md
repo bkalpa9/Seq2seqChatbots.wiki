@@ -357,7 +357,8 @@
 * After n-th CGRU there are the decoder attention CGRUs, which accumulate outputs and allow access to all outputs produced in steps before t.
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1610.png" align="top" height="220" ></a>
 ## [Neural Machine Translation in Linear Time](https://arxiv.org/pdf/1610.10099.pdf) [s2s]
-##### Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, Koray Kavukcuoglu 
+##### Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, Koray Kavukcuoglu
+##### [Tensorflow implementation](https://github.com/tensorflow/tensor2tensor)
 ##### 2016.10
 * ByteNet is a one-dimensional convolutional enc-dec (with dilation and residual blocks with ReLUs) for character-level language modelling 
 * Stack decoder on top of the representation of the encoder preserving the temporal resolution, instead of passing a context vector 
