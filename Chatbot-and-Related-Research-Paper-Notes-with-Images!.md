@@ -628,3 +628,16 @@
 * Images from MS COCO dataset, output of the relu7 layer of VGG used; REINFORCE achieves 87% success, while GS-ST achieves 97%
 * Inspecting message symbols shows that a hierarchical language emerged by describing categories, but forcing a language model with KL halves the success rate
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_6.png" align="top" height="300" ></a>
+## [Depthwise Separable Convolutions for Neural Machine Translation](https://arxiv.org/pdf/1706.03059.pdf) [s2s]
+##### Łukasz Kaiser, Aidan N. Gomez, François Chollet
+##### [Tensorflow implementation](https://github.com/tensorflow/tensor2tensor)
+##### 2017.06
+* SliceNet inspired by Xception network based on depthwise separable convolution layers with residual connections applied to MT tasks
+* Depthwise conv is a spacial conv performed independently over every input channel followed by pointwise conv projecting to a new channel space
+* DSCNN uses much less parameters than regular CNN, super-SC uses even less parameters by splitting the input into groups along the depth then apply separable conv to each group separately, and then concatenate the results along the depth
+* With DSCNN we can use larger filter windows, thus we don't have to use filter dilation
+* Autoregressive decoder produces new output prediction given encoded input and encoding of all existing predicted outputs (not just previous!)
+* Both encoders and decoder use convolutional modules composed of stacking conv steps with residual connection; one conv-step consists of a ReLU->SepConv->layer norm.
+* Attending is performed by adding a timing signal to the targets (encoding positional info) then doing 2 conv-steps and then attending to source by computing feature vector similarities between source and target
+* Beats GNMT in WMT english to german by 0.1 BLEU
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706.png" align="top" height="300" ></a>
