@@ -715,3 +715,18 @@
 * Excluding any of the 3 types of blocks reduces performance on all tasks
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_7.png" align="top" height="250" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_6.png" align="top" height="200" ></a>
+## [Natural Language Does Not Emerge ‘Naturally’ in Multi-Agent Dialog](https://arxiv.org/pdf/1706.08502.pdf) [chat]
+##### Satwik Kottur, José M.F. Moura, Stefan Lee, Dhruv Batra
+##### [Non-tf implementation](https://github.com/batra-mlp-lab/lang-emerge)
+##### 2017.06
+* Task & talk game: between Q-bot and A-bot in a world with 64 unique objects
+* A-bot sees an object that Q-bot doesn't and Q-bot has to discover two attributes of this object through dialog, then Q-bot guesses the attributes and both bots receive reward on how good the guess was (RL)
+* Model Q-bot and A-bot as operating under stochastic policies which are LSTM-based models
+* Q-bot has a listener LSTM encoder, a speaker fully connected layer and a prediction LSTM network
+* Dialog is done through speaker networks and listener LSTMs of Q-bot and A-bot, the final prediction LSTM is based on previous state and the task encoding
+* REINFORCE algorithm used, estimate reward expectation by sample averages (environment, dialog)
+* Agents usually invent a language to solve the game near perfectly, but this language is not compositional, interpretable or natural
+  * Overcomplete vocabularies: A-bot learns to convey each attribute with separate symbol, generalizes very badly
+  * Attribute-value vocabulary: limiting the vocab leads to better generalization but still doesn't yield compositionality
+  * Memoryless A-bot: resetting the state of A-bot at each dialog round and further reducing it's vocab leads to a consistent and compositional language
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_8.png" align="top" height="180" ></a>
