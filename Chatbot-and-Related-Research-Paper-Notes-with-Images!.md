@@ -1,5 +1,5 @@
 ##### I gathered here a good number of useful papers related to chatbot models in chronological order spanning about 3 years from 2014. There are a couple of papers in deep learning that are not related to conversational agents at all, but I deemed them useful as they may provide insights into creating new and different conversation models. Some papers are concerned with neural machine translation, but I added these because the techniques described can usually be adapted to chatbot models. The rest of the papers are either focused on chatbots or more generally on the seq2seq model. 
-##### For each paper I provided a link, the names of the authors, and a github implementation of the paper if I happened to find one. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures. At the end of the paper list I provided another list with github repositories that were not implementing any paper but are related to chatbot models.
+##### For each paper I provided a link, the names of the authors, and a github implementation of the paper if I happened to find one. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures. (Under construction->) At the end of the paper list I provided another list with github repositories that were not implementing any paper but are related to chatbot models.
 ##### I also divided the papers into 3 categories described earlier, placing them after the paper title. 
 * [n-c] means this is a paper that is neither related to chatbots nor to nmt
 * [s2s] means that this paper is not specifically about chatbots but it is related to the seq2seq architecture or to other sequence to sequence NLP transduction tasks (like nmt)
@@ -730,3 +730,39 @@
   * Attribute-value vocabulary: limiting the vocab leads to better generalization but still doesn't yield compositionality
   * Memoryless A-bot: resetting the state of A-bot at each dialog round and further reducing it's vocab leads to a consistent and compositional language
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_8.png" align="top" height="180" ></a>
+## [DeepProbe: Information Directed Sequence Understanding and Chatbot Design via Recurrent Neural Networks](https://arxiv.org/pdf/1707.05470.pdf) [chat]
+##### Zi Yin, Keng-hao Chang, Ruofei Zhang
+##### 2017.07
+* Apply seq2seq model to rewrite user question into one that a reccomendation system understands and use seq2seq model to score and pick best candidates
+* Bidirectional encoder LSTM, and attention at top layer of decoder LSTM (we attend to top layer of encoder)
+* Entropy to measure the confidence of an agent in whether it should reccommend an item based on the previous dialog
+* They propose a greedy uncertainty-reduction algorithm to maximize expected information gain at each step based on mutual information and a set of questions that the chatbot can ask the user
+* By estimating the posterior distribution the model can rank returned items by the IR in order of relevance to the query
+* The chatbot either asks a sampled question or makes a reccommendation based on confidence from entropy value
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1707.png" align="top" height="260" ></a>
+## [Enterprise to Computer: Star Trek chatbot](https://arxiv.org/pdf/1708.00818.pdf) [chat]
+##### Grishma Jena, Mansi Vashisht, Abheek Basu, Lyle Ungar, Joao Sedoc
+##### [Non-tf implementation](https://github.com/GJena/CIS-700-7_Chatbot-Project)
+##### 2017.08
+* The bot consists of two seq2seq models to handle star trek style (trained on star trek dataset) input and everyday conversations (trained on cornell dataset)
+* When confidence in a response is low rule-based outputs are used
+* Trained on twitter dataset to binary classify to choose which seq2seq model to use
+* Word graph algorithm is used to insert star trek specific words into responses -> this could cause ungrammatical sentences so consequently a bigram LM is used to select between candidate sentences
+* It's compared to the pandora rule-based bot, and achieves better coherence and star trek style scores
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1708.png" align="top" height="130" ></a>
+## [Domain Aware Neural Dialog System](https://arxiv.org/pdf/1708.00897.pdf) [chat]
+##### Sajal Choudhary, Prerna Srivastava, Lyle Ungar, Joao Sedoc
+##### 2017.08
+* Domain specific seq2seq followed by a re-ranker to predict the most likely response and domain combination (which is fed back into domain classifier)
+* Utterance is fed into domain classifier as well as into multiple separately trained domain specific seq2seq (with attention)
+* Domain classifier is composed of an SVM with logistic regression or an RNN with one-hot input vector representing subsequent domains in the conversation
+* Reddit dataset with 3 domain categories, and another model trained on twitter dataset for out of domain queries
+* Logistic regression over previous domain categories coupled with SVM performed the best, beating a simple seq2seq model
+## [A Continuous Relaxation of Beam Search for End-to-end Training of Neural Sequence Models](https://arxiv.org/pdf/1708.00111.pdf) [s2s]
+##### Kartik Goyal, Graham Neubig, Chris Dyer, Taylor Berg-Kirkpatrick
+##### 2017.08
+* Models trained with max likelihood objective can't take into account the benefits from beam search, they yield better performance with greedy decoding
+* Hamming loss evaluated on output of beam search, but to make it continuous we approximate the beam search decoding
+* The approximation is achieved by relaxing the objective function with a parameter to become more and more like actual loss function based on beam decoding
+* Make decoding soft by approximating argmax by a temperature controlled softmax
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1708_2.png" align="top" height="350" ></a>
