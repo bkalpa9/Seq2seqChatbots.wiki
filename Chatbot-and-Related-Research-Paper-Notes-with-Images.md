@@ -1,5 +1,5 @@
 ##### I gathered here a good number of useful papers related to chatbot models in chronological order spanning about 3 years from 2014. There are a couple of papers in deep learning that are not related to conversational agents at all, but I deemed them useful as they may provide insights into creating new and different conversation models. Some papers are concerned with neural machine translation, but I added these because the techniques described can usually be adapted to chatbot models. The rest of the papers are either focused on chatbots or more generally on the seq2seq model. 
-##### For each paper I provided a link, the names of the authors, and a github implementation of the paper if I happened to find one. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures. (Under construction->) At the end of the paper list I provided another list with github repositories that were not implementing any paper but are related to chatbot models.
+##### For each paper I provided a link, the names of the authors, and github implementations of the paper (noting the deep learning framework) if I happened to find any. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures. (Under construction->) At the end of the paper list I provided another list with github repositories that were not implementing any paper but are related to chatbot models.
 ##### I also divided the papers into 3 categories described earlier, placing them after the paper title. 
 * [n-c] means this is a paper that is neither related to chatbots nor to nmt
 * [s2s] means that this paper is not specifically about chatbots but it is related to the seq2seq architecture or to other sequence to sequence NLP transduction tasks (like nmt)
@@ -7,7 +7,7 @@
 # Enjoy!
 ## [Generative Adversarial Nets](https://arxiv.org/pdf/1406.2661.pdf) [n-c]
 ##### Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, Yoshua Bengio
-##### [Tensorflow implementation](https://github.com/255BITS/HyperGAN) 
+##### [Tensorflow](https://github.com/255BITS/HyperGAN), [Tensorflow](https://github.com/wiseodd/generative-models), [Pytorch](https://github.com/wiseodd/generative-models), [Theano](https://github.com/goodfeli/adversarial), [Keras](https://github.com/osh/KerasGAN)
 ##### 2014.06
 * Generator and discriminator networks
 * Generator tries to mimic data distribution as closely as possible, so that the discriminator can't decide which sample is from the data and which by the generator
