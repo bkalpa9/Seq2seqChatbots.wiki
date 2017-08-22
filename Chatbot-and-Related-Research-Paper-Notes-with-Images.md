@@ -28,7 +28,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406_2.png" align="top" height="200" ></a>
 ## [Sequence to Sequence Learning with Neural Networks](https://arxiv.org/pdf/1409.3215.pdf) [s2s]
 ##### Ilya Sutskever, Oriol Vinyals, Quoc V. Le
-##### [Keras](https://github.com/farizrahman4u/seq2seq), [Numpy](https://github.com/ma2rten/seq2seq), [Tensorflow](https://github.com/google/seq2seq), [Numpy](https://github.com/yoosan/mxnet-seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq)
+##### [Keras](https://github.com/farizrahman4u/seq2seq), [Numpy](https://github.com/ma2rten/seq2seq), [Tensorflow](https://github.com/google/seq2seq), [Numpy](https://github.com/yoosan/mxnet-seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq), [Tensorflow](https://github.com/suriyadeepan/practical_seq2seq)
 ##### 2014.09
 * Encoder-decoder with LSTM (pretty big architecture)
 * Words are reversed in source sequence for better performance
@@ -73,7 +73,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1503.png" align="top" height="250" ></a>
 ## [A Neural Conversational Model](https://arxiv.org/pdf/1506.05869.pdf) [chat]
 ##### Oriol Vinyals, Quoc V. Le
-##### [Tensorflow](https://github.com/Conchylicultor/DeepQA), [Torch](https://github.com/macournoyer/neuralconvo), [Tensorflow](https://github.com/pbhatia243/Neural_Conversation_Models), [Tensorflow](https://github.com/nicolas-ivanov/tf_seq2seq_chatbot), [Tensorflow](https://github.com/hashbangCoder/Neural-Conversational-Model), [Torch](https://github.com/tigerneil/neuralconvo-cl), [Keras](https://github.com/saurabhmathur96/Neural-Chatbot), [Theano](https://github.com/saltypaul/Seq2Seq-Chatbot)
+##### [Tensorflow](https://github.com/Conchylicultor/DeepQA), [Torch](https://github.com/macournoyer/neuralconvo), [Tensorflow](https://github.com/pbhatia243/Neural_Conversation_Models), [Tensorflow](https://github.com/nicolas-ivanov/tf_seq2seq_chatbot), [Tensorflow](https://github.com/hashbangCoder/Neural-Conversational-Model), [Torch](https://github.com/tigerneil/neuralconvo-cl), [Keras](https://github.com/saurabhmathur96/Neural-Chatbot), [Theano](https://github.com/saltypaul/Seq2Seq-Chatbot), [Tensorflow](https://github.com/suriyadeepan/practical_seq2seq)
 ##### 2015.06
 * IT helpdesk dataset and movie subtitles; Big architectures and big vocabs 
 * Input sequence is what has been conversed so far (context), output sequence is the reply 
@@ -100,7 +100,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1506_2.png" align="top" height="500" ></a>
 ## [Building End-To-End Dialogue Systems Using Generative Hierarchical Neural Network Models](https://arxiv.org/pdf/1507.04808.pdf) [chat]
 ##### Iulian V. Serban, Alessandro Sordoni, Yoshua Bengio, Aaron Courville, Joelle Pineau
-##### [Non-tf implementation](https://github.com/julianser/hed-dlg)
+##### [Theano](https://github.com/julianser/hed-dlg), [Theano](https://github.com/julianser/hed-dlg-truncated), [Theano](https://github.com/sordonia/hred-qs), [Tensorflow](https://github.com/Lextal/hred-tf), [Tensorflow](https://github.com/tscheepers/hred-attention-tensorflow)
 ##### 2015.07
 * Non-goal driven dialog systems, incorporating NL understanding, reasoning, decision making and generation 
 * HRED (introduced by Sordonni 2015a) -> encoder RNN encodes tokens appearing in utterance and context RNN takes this context vector as input and encodes the temporal structure of utterances apprearing so far in the dialogue with GRU (good diagram in the paper). The decoder takes the output of the context RNN at the timestep and generates the response with beam search 
@@ -113,7 +113,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1507.png" align="top" height="300" ></a>
 ## [A Diversity-Promoting Objective Function for Neural Conversation Models](https://arxiv.org/pdf/1510.03055.pdf) [chat]
 ##### Jiwei Li, Michel Galley, Chris Brockett, Jianfeng Gao, Bill Dolan
-##### [Non-tf implementation](https://github.com/jiweil/Neural-Dialogue-Generation)
+##### [Torch](https://github.com/jiweil/Neural-Dialogue-Generation)
 ##### 2015.10
 * Maximum Mutual Information instead of likelihood of output used for objective function 
 * Conventional neural models assign high probability to safe responses 
