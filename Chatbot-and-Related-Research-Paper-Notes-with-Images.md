@@ -113,7 +113,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1507.png" align="top" height="300" ></a>
 ## [A Diversity-Promoting Objective Function for Neural Conversation Models](https://arxiv.org/pdf/1510.03055.pdf) [chat]
 ##### Jiwei Li, Michel Galley, Chris Brockett, Jianfeng Gao, Bill Dolan
-##### [Torch](https://github.com/jiweil/Neural-Dialogue-Generation)
+##### [Torch (official)](https://github.com/jiweil/Neural-Dialogue-Generation)
 ##### 2015.10
 * Maximum Mutual Information instead of likelihood of output used for objective function 
 * Conventional neural models assign high probability to safe responses 
@@ -267,7 +267,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1606_6.png" align="top" height="350" ></a>
 ## [Topic Aware Neural Response Generation](https://arxiv.org/pdf/1606.08340.pdf) [chat]
 ##### Chen Xing, Wei Wu, Yu Wu, Jie Liu, Yalou Huang, Ming Zhou, Wei-Ying Ma
-##### [Non-tf implementation](https://github.com/LynetteXing1991/TAJA-Seq2Seq)
+##### [Theano (official)](https://github.com/LynetteXing1991/TAJA-Seq2Seq)
 ##### 2016.06
 * Represent people's prior knowledge about the topic, and embed this into reply of seq2seq model with attention 
 * Two encoders with separate attention modules, one is bidirectional RNN, other is for topic words, then their attention is jointly fed into decoder 
@@ -311,6 +311,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1607_2.png" align="top" height="290" ></a>
 ## [Layer Normalization](https://arxiv.org/pdf/1607.06450.pdf) [n-c]
 ##### Jimmy Lei Ba, Jamie Ryan Kiros, Geoffrey E. Hinton
+##### [Tensorflow](https://github.com/pbhatia243/tf-layer-norm), [Tensorflow](https://github.com/NickShahML/tensorflow_with_latest_papers)
 ##### 2016.07
 * Batch norm normalizes the summed inputs at each neuron, leads to faster convergence, and serves as a regularizer as well, but it's hard to apply to RNN 
 * Layer normalization: computes statistics over all hidden units in the same layer, all neurons have same mean and variance terms
@@ -323,13 +324,14 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1607_3.png" align="top" height="290" ></a>
 ## [Temporal Attention Model for Neural Machine Translation](https://arxiv.org/pdf/1607.00970.pdf) [s2s]
 ##### Baskaran Sankaran, Haitao Mi, Yaser Al-Onaizan, Abe Ittycheriah
+##### [Keras](https://github.com/dosht/temporal-attention)
 ##### 2016.08
 * Memorize alignments temporally from previous timesteps to modulate the attention in subsequent timesteps (somewhat similar to memory networks)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1608.png" align="top" height="320" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1608_2.png" align="top" height="320" ></a>
 ## [Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation](https://arxiv.org/pdf/1609.08144.pdf) [s2s]
 ##### Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V. Le, Mohammad Norouzi, Wolfgang Macherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, Jeff Klingner, Apurva Shah, Melvin Johnson, Xiaobing Liu, Łukasz Kaiser, Stephan Gouws, Yoshikiyo Kato, Taku Kudo, Hideto Kazawa, Keith Stevens, George Kurian, Nishant Patil, Wei Wang, Cliff Young, Jason Smith, Jason Riesa, Alex Rudnick, Oriol Vinyals, Greg Corrado, Macduff Hughes, Jeffrey Dean
-##### [Tensorflow implementation](https://github.com/shawnxu1318/Google-Neural-Machine-Translation-GNMT)
+##### [Tensorflow](https://github.com/shawnxu1318/Google-Neural-Machine-Translation-GNMT)
 ##### 2016.09
 * 8 layer deep enc-dec with residual connections and attention from the bottom layer of decoder to top layer of encoder (which is bidirectional) 
 * Low precision arithmetic (quantization at inference using int operations) for faster training+model and data parallelism 
@@ -342,6 +344,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1609.png" align="top" height="330" ></a>
 ## [HyperNetworks](https://arxiv.org/pdf/1609.09106.pdf) [n-c]
 ##### David Ha, Andrew Dai, Quoc V. Le
+##### [Tensorflow](https://github.com/pbhatia243/tf-layer-norm)
 ##### 2016.09
 * Smaller network to generate the weigths for a larget network; both of them trained together with gradient descent  
 * Inputs are embedding vectors that describe the entire weights of a given layer (this can also be learned during training) 
@@ -356,7 +359,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1609_3.png" align="top" height="190" ></a>
 ## [Can Active Memory Replace Attention?](https://arxiv.org/pdf/1610.08613.pdf) [s2s]
 ##### Łukasz Kaiser, Samy Bengio
-##### [Tensorflow implementation](https://github.com/tensorflow/models/tree/master/neural_gpu)
+##### [Tensorflow (official)](https://github.com/tensorflow/models/tree/master/neural_gpu)
 ##### 2016.10
 * Active memory can make parallel computations on the whole memory (like neural GPU), doesn't just focus on local stuff like attention 
 * Memory operations with convolutions, and with CGRUs 
@@ -364,7 +367,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1610.png" align="top" height="220" ></a>
 ## [Neural Machine Translation in Linear Time](https://arxiv.org/pdf/1610.10099.pdf) [s2s]
 ##### Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, Koray Kavukcuoglu
-##### [Tensorflow implementation](https://github.com/tensorflow/tensor2tensor)
+##### [Tensorflow (official)](https://github.com/tensorflow/tensor2tensor), [Tensorflow](https://github.com/paarthneekhara/byteNet-tensorflow), [Tensorflow](https://github.com/Kyubyong/bytenet_translation), [Tensorflow](https://github.com/buriburisuri/ByteNet)
 ##### 2016.10
 * ByteNet is a one-dimensional convolutional enc-dec (with dilation and residual blocks with ReLUs) for character-level language modelling 
 * Stack decoder on top of the representation of the encoder preserving the temporal resolution, instead of passing a context vector 
@@ -391,6 +394,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1611_2.png" align="top" height="200" ></a>
 ## [Dialogue Learning With Human-In-The-Loop](https://arxiv.org/pdf/1611.09823.pdf) [chat]
 ##### Jiwei Li, Alexander H. Miller, Sumit Chopra, Marc’Aurelio Ranzato, Jason Weston
+##### [Torch (official)](https://github.com/facebook/MemNN/tree/master/HITL)
 ##### 2016.11
 * Teacher gives feedback through RL to learner (bot trained with SL) in the context of QA 
 * Both reward based numerical feedback (only receives it 50% of time when it's doing good) and forward prediction methods using textual feedback 
@@ -421,6 +425,7 @@
 * Trained to mimic differend moods from user training (only needs 100 interactions to train)
 ## [RUBER: An Unsupervised Method for Automatic Evaluation of Open-Domain Dialog Systems](https://arxiv.org/pdf/1701.03079.pdf) [chat]
 ##### Chongyang Tao, Lili Mou, Dongyan Zhao, Rui Yan
+##### [Tensorflow](https://github.com/liming-vie/RUBER)
 ##### 2017.01
 * Unsupervised, thus easy to use; referenced metric comparing embedding similarity of ground truth and generated reply combined with unreferenced metric that uses a neural network scorer to measure the relatedness between generated reply and its query 
 * Cosine distance between ground truth and reply using max and min word embeddings 
@@ -429,6 +434,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701.png" align="top" height="200" ></a>
 ## [Towards an Automatic Turing Test: Learning to Evaluate Dialogue Responses](https://openreview.net/pdf?id=HJ5PIaseg) [chat]
 ##### Ryan Lowe, Michael Noseworthy, Iulian V. Serban, Nicolas Angelard-Gontier, Yoshua Bengio, Joelle Pineau
+##### [Tensorflow](https://github.com/Yoctol/ADEM)
 ##### 2017.01
 * Train a hierarchical RNN with a dataset of dialogues and corresponding human scores 
 * Several models used to generate varied responses for this dataset 
@@ -440,7 +446,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701_2.png" align="top" height="200" ></a>
 ## [Adversarial Learning for Neural Dialogue Generation](https://arxiv.org/pdf/1701.06547.pdf) [chat]
 ##### Jiwei Li, Will Monroe, Tianlin Shi, Sebastien Jean, Alan Ritter, Dan Jurafsky
-##### [Non-tf implementation](https://github.com/jiweil/Neural-Dialogue-Generation)
+##### [Torch (official)](https://github.com/jiweil/Neural-Dialogue-Generation), [Tensorflow](https://github.com/liuyuemaicha/Adversarial-Learning-for-Neural-Dialogue-Generation-in-Tensorflow)
 ##### 2017.01
 * Generator seq2seq model, and discriminator labels dialogs as human or machine generated 
 * Quality of machine generated utterances measured by its ability to fool the discriminator 
@@ -456,7 +462,7 @@
 * Achieve higher adversarial success than MMI seq2seq models (MC better than vanilla reinforce)
 ## [Hierarchical Recurrent Attention Network for Response Generation](https://arxiv.org/pdf/1701.07149.pdf) [chat]
 ##### Chen Xing, Wei Wu, Yu Wu, Ming Zhou, Yalou Huang, Wei-Ying Ma
-##### [Non-tf implementation](https://github.com/LynetteXing1991/HRAN)
+##### [Theano (official)](https://github.com/LynetteXing1991/HRAN)
 ##### 2017.01
 * BiGRU encodes words, and calculates attention over them, then the utterance vector is used as input to utterance level encoder (backward GRU, because more recent utterance is more important), and utterance level attention is calculated over the utterances to form the context vector 
 * Word level attention depends on both the hidden states of the decoder and hidden states of utterance level encoder
@@ -516,6 +522,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_2.png" align="top" height="200" ></a>
 ## [Hybrid Code Networks: practical and efficient end-to-end dialog control with supervised and reinforcement learning](https://arxiv.org/pdf/1702.03274.pdf) [chat]
 ##### Jason D. Williams, Kavosh Asadi, Geoffrey Zweig
+##### [Tensorflow (official)](https://github.com/voicy-ai/DialogStateTracking/tree/master/src/hcn)
 ##### 2017.02
 * RNN; domain-specific software and action templates (text or API call) and a conventional entity extraction module
 * Utterance is featurized in 1.bag of words, 2.embedding, 3.entity extraction and these are passed to RNN, output is action template
@@ -523,7 +530,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1702_5.png" align="top" height="300" ></a>
 ## [Learning Conversational Systems that Interleave Task and Non-Task Content](https://arxiv.org/pdf/1703.00099.pdf) [chat]
 ##### Zhou Yu, Alan W Black, Alexander I. Rudnicky
-##### [Non-tf implementation](https://github.com/echoyuzhou/ticktock_text_api)
+##### [Python (official)](https://github.com/echoyuzhou/ticktock_text_api)
 ##### 2017.03
 * Utterance is fed into and non-task response generator and language understanding module which encodes it for task response generator; then a response selection policy (using RL) chooses between the all of the candidates from the 2 generators, and the response is fed back into the system 
 * Language understanding module: based on simple key-word matching because user responses are usually yes / no
@@ -535,6 +542,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1703.png" align="top" height="160" ></a>
 ## [Learning Discourse-level Diversity for Neural Dialog Models using Conditional Variational Autoencoders](https://arxiv.org/pdf/1703.10960.pdf) [chat]
 ##### Tiancheng Zhao, Ran Zhao, Maxine Eskenazi
+##### [Tensorflow (official)](https://github.com/snakeztc/NeuralDialog-CVAE)
 ##### 2017.03
 * Conversation representation with 3 random variables: dialog context c, response utterance x, latent varaible z, which captures latent distr. over valid responses 
 * Generative process: sample a latent variable z from the prior network -> generate x through response decoder 
@@ -578,7 +586,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_2.png" align="top" height="220" ></a>
 ## [Convolutional Sequence to Sequence Learning](https://arxiv.org/pdf/1705.03122.pdf) [s2s]
 ##### Jonas Gehring, Michael Auli, David Grangier, Denis Yarats, Yann N. Dauphin
-##### [Non-tf implementation](https://github.com/facebookresearch/fairseq)
+##### [Torch (official)](https://github.com/facebookresearch/fairseq), [Tensorflow](https://github.com/tobyyouup/conv_seq2seq), [Chainer](https://github.com/soskek/convolutional_seq2seq)
 ##### 2017.05
 * Convolutions can be well parallelized, and conv layers create hierarchical representations
 * Embed inputs into matrix, and concatenate them with a position embedding to maintain order; proceed similarly with outputs
@@ -615,7 +623,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_5.png" align="top" height="400" ></a>
 ## [ParlAI: A Dialog Research Software Platform](https://arxiv.org/pdf/1705.06476.pdf) [chat]
 ##### Alexander H. Miller, Will Feng, Adam Fisch, Jiasen Lu, Dhruv Batra, Antoine Bordes, Devi Parikh, Jason Weston
-##### [Non-tf implementation](https://github.com/facebookresearch/ParlAI)
+##### [Torch](https://github.com/facebookresearch/ParlAI)
 ##### 2017.05
 * [Software platform](http://parl.ai/) that provides a unified framework for training and testing dialog models with over 20 tasks (datasets) supported and example models
 * World, agent and teacher classes in python to handle the training of a dialog model in some environment
@@ -636,7 +644,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_6.png" align="top" height="300" ></a>
 ## [Depthwise Separable Convolutions for Neural Machine Translation](https://arxiv.org/pdf/1706.03059.pdf) [s2s]
 ##### Łukasz Kaiser, Aidan N. Gomez, François Chollet
-##### [Tensorflow implementation](https://github.com/tensorflow/tensor2tensor)
+##### [Tensorflow (official)](https://github.com/tensorflow/tensor2tensor)
 ##### 2017.06
 * SliceNet inspired by Xception network based on depthwise separable convolution layers with residual connections applied to MT tasks
 * Depthwise conv is a spacial conv performed independently over every input channel followed by pointwise conv projecting to a new channel space
@@ -658,7 +666,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_2.png" align="top" height="300" ></a>
 ## [Personalization in Goal-Oriented Dialog](https://arxiv.org/ftp/arxiv/papers/1706/1706.07503.pdf) [chat]
 ##### Chaitanya K. Joshi​, Fei Mi​, Boi Faltings
-##### [Tensorflow implementation](https://github.com/chaitjo/personalized-dialog)
+##### [Tensorflow (official)](https://github.com/chaitjo/personalized-dialog)
 ##### 2017.06
 * Make a restaurant reservation that is personalized to the user's attributes / preferences with memory networks
 * Simulated dialogs made on restaurant reservation task with api calls, but with added personalization attribute values before first dialog turn
@@ -670,7 +678,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_3.png" align="top" height="400" ></a>
 ## [Attention Is All You Need](https://arxiv.org/pdf/1706.03762.pdf) [s2s]
 ##### Ashish Vaswan, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin
-##### [Tensorflow implementation](https://github.com/tensorflow/tensor2tensor)
+##### [Tensorflow (official)](https://github.com/tensorflow/tensor2tensor), [Tensorflow](https://github.com/Kyubyong/transformer), [Pytorch](https://github.com/jadore801120/attention-is-all-you-need-pytorch), [Chainer](https://github.com/soskek/attention_is_all_you_need)
 ##### 2017.06
 * Encoder makes a continuous representation on symbols, then autoregressive decoder takes these and generates one output at a time, consuming previously generated outputs as inputs for the next one
 * Transformer is based on this using stacked self-attention and position-wise, fully connected layers for both enc and dec
@@ -698,7 +706,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_4.png" align="top" height="450" ></a>
 ## [One Model To Learn Them All](https://arxiv.org/pdf/1706.05137.pdf) [s2s]
 ##### Łukasz Kaiser, Aidan N. Gomez, Noam Shazeer, Ashish Vaswani, Niki Parmar, Llion Jones, Jakob Uszkoreit
-##### [Tensorflow implementation](https://github.com/tensorflow/tensor2tensor)
+##### [Tensorflow (official)](https://github.com/tensorflow/tensor2tensor)
 ##### 2017.06
 * MultiModel trained simultaneously on WMT, ImageNet, WSJ speech and parsing corpus and COCO image captioning dataset
 * Modality nets convert images, speech, text and categorical data into joint representation space which is variable size
@@ -723,7 +731,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_6.png" align="top" height="200" ></a>
 ## [Natural Language Does Not Emerge ‘Naturally’ in Multi-Agent Dialog](https://arxiv.org/pdf/1706.08502.pdf) [chat]
 ##### Satwik Kottur, José M.F. Moura, Stefan Lee, Dhruv Batra
-##### [Non-tf implementation](https://github.com/batra-mlp-lab/lang-emerge)
+##### [Pytorch (official)](https://github.com/batra-mlp-lab/lang-emerge)
 ##### 2017.06
 * Task & talk game: between Q-bot and A-bot in a world with 64 unique objects
 * A-bot sees an object that Q-bot doesn't and Q-bot has to discover two attributes of this object through dialog, then Q-bot guesses the attributes and both bots receive reward on how good the guess was (RL)
@@ -748,7 +756,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1707.png" align="top" height="260" ></a>
 ## [Enterprise to Computer: Star Trek chatbot](https://arxiv.org/pdf/1708.00818.pdf) [chat]
 ##### Grishma Jena, Mansi Vashisht, Abheek Basu, Lyle Ungar, Joao Sedoc
-##### [Non-tf implementation](https://github.com/GJena/CIS-700-7_Chatbot-Project)
+##### [Python](https://github.com/GJena/CIS-700-7_Chatbot-Project)
 ##### 2017.08
 * The bot consists of two seq2seq models to handle star trek style (trained on star trek dataset) input and everyday conversations (trained on cornell dataset)
 * When confidence in a response is low rule-based outputs are used
