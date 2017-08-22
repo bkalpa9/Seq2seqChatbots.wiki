@@ -1,5 +1,6 @@
 ##### I gathered here a good number of useful papers related to chatbot models in chronological order spanning about 3 years from 2014. There are a couple of papers in deep learning that are not related to conversational agents at all, but I deemed them useful as they may provide insights into creating new and different conversation models. Some papers are concerned with neural machine translation, but I added these because the techniques described can usually be adapted to chatbot models. The rest of the papers are either focused on chatbots or more generally on the seq2seq model. 
-##### For each paper I provided a link, the names of the authors, and github implementations of the paper (noting the deep learning framework) if I happened to find any. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures. (Under construction->) At the end of the paper list I provided another list with github repositories that were not implementing any paper but are related to chatbot models.
+##### For each paper I provided a link, the names of the authors, and github implementations of the paper (noting the deep learning framework) if I happened to find any. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures.
+##### Check [this](https://github.com/nicolas-ivanov/seq2seq_chatbot_links) github readme post for several neural chatbot implementations.
 ##### I also divided the papers into 3 categories described earlier, placing them after the paper title. 
 * [n-c] means this is a paper that is neither related to chatbots nor to nmt
 * [s2s] means that this paper is not specifically about chatbots but it is related to the seq2seq architecture or to other sequence to sequence NLP transduction tasks (like nmt)
@@ -49,6 +50,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1409_2.png" align="top" height="250" ></a>
 ## [Neural Turing Machines](https://arxiv.org/pdf/1410.5401.pdf) [n-c]
 ##### Alex Graves, Greg Wayne, Ivo Danihelka
+##### [Tensorflow](https://github.com/carpedm20/NTM-tensorflow), [Theano](https://github.com/snipsco/ntm-lasagne), [Torch](https://github.com/kaishengtai/torch-ntm), [Tensorflow](https://github.com/camigord/Neural-Turing-Machine), [Theano](https://github.com/chiggum/Neural-Turing-Machines), [Tensorflow](https://github.com/LukaszObara/NTM-tensorflow), [Keras](https://github.com/SigmaQuan/NTM-Keras)
 ##### 2014.10
 * RNNs with memory, differentiable end-to-end->trainable with gradient descent
 * Neural network controller interacts with memory bank (matrix) with read and write heads
@@ -71,7 +73,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1503.png" align="top" height="250" ></a>
 ## [A Neural Conversational Model](https://arxiv.org/pdf/1506.05869.pdf) [chat]
 ##### Oriol Vinyals, Quoc V. Le
-##### [Tensorflow implementation](https://github.com/Conchylicultor/DeepQA)
+##### [Tensorflow](https://github.com/Conchylicultor/DeepQA), [Torch](https://github.com/macournoyer/neuralconvo), [Tensorflow](https://github.com/pbhatia243/Neural_Conversation_Models), [Tensorflow](https://github.com/nicolas-ivanov/tf_seq2seq_chatbot), [Tensorflow](https://github.com/hashbangCoder/Neural-Conversational-Model), [Torch](https://github.com/tigerneil/neuralconvo-cl), [Keras](https://github.com/saurabhmathur96/Neural-Chatbot), [Theano](https://github.com/saltypaul/Seq2Seq-Chatbot)
 ##### 2015.06
 * IT helpdesk dataset and movie subtitles; Big architectures and big vocabs 
 * Input sequence is what has been conversed so far (context), output sequence is the reply 
@@ -87,6 +89,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1506.png" align="top" height="210" ></a>
 ## [Learning to Transduce with Unbounded Memory](https://arxiv.org/pdf/1506.02516.pdf) [n-c]
 ##### Edward Grefenstette, Karl Moritz Hermann, Mustafa Suleyman, Phil Blunsom
+##### [Torch](https://github.com/PrajitR/NeuralStacksQueues), [Theano](https://github.com/shawntan/neural-transducers)
 ##### 2015.06
 * Neural stacks, queues and deques -> effective hierarchical structure for NLP transduction problems 
 * In contrast to LSTM, these can generalize to much longer sequences than seen at training 
