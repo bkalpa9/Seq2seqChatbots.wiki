@@ -19,7 +19,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406.png" align="left" height="45" ></a>
 ## [Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation](https://arxiv.org/pdf/1406.1078.pdf) [s2s]
 ##### Kyunghyun Cho, Dzmitry Bahdanau, Fethi Bougares, Holger Schwenk, Yoshua Bengio
-##### [Non-tf implementation](https://github.com/lisa-groundhog/GroundHog/tree/master/experiments/nmt)
+##### [Theano](https://github.com/lisa-groundhog/GroundHog/tree/master/experiments/nmt), [Pytorch](https://github.com/ShubhangDesai/rnn-encoder-decoder), [Tensorflow](https://github.com/keon/encdec)
 ##### 2014.06
 * Two RNNs for encoding and decoding of sequences, jointly trained
 * Equations in the paper using gated recurrent unit
@@ -27,6 +27,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406_2.png" align="top" height="200" ></a>
 ## [Sequence to Sequence Learning with Neural Networks](https://arxiv.org/pdf/1409.3215.pdf) [s2s]
 ##### Ilya Sutskever, Oriol Vinyals, Quoc V. Le
+##### [Keras](https://github.com/farizrahman4u/seq2seq), [Numpy](https://github.com/ma2rten/seq2seq), [Tensorflow](https://github.com/google/seq2seq), [Numpy](https://github.com/yoosan/mxnet-seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq)
 ##### 2014.09
 * Encoder-decoder with LSTM (pretty big architecture)
 * Words are reversed in source sequence for better performance
@@ -34,7 +35,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1409.png" align="top" height="100" ></a>
 ## [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/pdf/1409.0473.pdf) [s2s]
 ##### Kyunghyun Cho, Dzmitry Bahdanau, Yoshua Bengio
-##### [Non-tf implementation](https://github.com/lisa-groundhog/GroundHog/tree/master/experiments/nmt)
+##### [Theano](https://github.com/lisa-groundhog/GroundHog/tree/master/experiments/nmt), [Keras](https://github.com/farizrahman4u/seq2seq), [Tensorflow](https://github.com/google/seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq)
 ##### 2014.09
 * It's hard to compress all information into the context vector, especially for long sequences
 * To solve this, we use soft search to allow the decoder to peek at the relevant source words, and we don't encode into fixed length vector
