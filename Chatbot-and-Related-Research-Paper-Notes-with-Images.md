@@ -8,7 +8,7 @@
 # Enjoy!
 ## [Generative Adversarial Nets](https://arxiv.org/pdf/1406.2661.pdf) [n-c]
 ##### Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, Yoshua Bengio
-##### [Tensorflow](https://github.com/255BITS/HyperGAN), [Tensorflow](https://github.com/wiseodd/generative-models), [Pytorch](https://github.com/wiseodd/generative-models), [Theano](https://github.com/goodfeli/adversarial), [Keras](https://github.com/osh/KerasGAN)
+##### [Tensorflow](https://github.com/255BITS/HyperGAN), [Tensorflow](https://github.com/wiseodd/generative-models), [Pytorch](https://github.com/wiseodd/generative-models), [Theano (official)](https://github.com/goodfeli/adversarial), [Keras](https://github.com/osh/KerasGAN)
 ##### 2014.06
 * Generator and discriminator networks
 * Generator tries to mimic data distribution as closely as possible, so that the discriminator can't decide which sample is from the data and which by the generator
@@ -20,7 +20,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406.png" align="left" height="45" ></a>
 ## [Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation](https://arxiv.org/pdf/1406.1078.pdf) [s2s]
 ##### Kyunghyun Cho, Dzmitry Bahdanau, Fethi Bougares, Holger Schwenk, Yoshua Bengio
-##### [Theano](https://github.com/lisa-groundhog/GroundHog/tree/master/experiments/nmt), [Pytorch](https://github.com/ShubhangDesai/rnn-encoder-decoder), [Tensorflow](https://github.com/keon/encdec)
+##### [Theano (official)](https://github.com/lisa-groundhog/GroundHog/tree/master/experiments/nmt), [Pytorch](https://github.com/ShubhangDesai/rnn-encoder-decoder), [Tensorflow](https://github.com/keon/encdec)
 ##### 2014.06
 * Two RNNs for encoding and decoding of sequences, jointly trained
 * Equations in the paper using gated recurrent unit
@@ -28,7 +28,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406_2.png" align="top" height="200" ></a>
 ## [Sequence to Sequence Learning with Neural Networks](https://arxiv.org/pdf/1409.3215.pdf) [s2s]
 ##### Ilya Sutskever, Oriol Vinyals, Quoc V. Le
-##### [Keras](https://github.com/farizrahman4u/seq2seq), [Numpy](https://github.com/ma2rten/seq2seq), [Tensorflow](https://github.com/google/seq2seq), [Numpy](https://github.com/yoosan/mxnet-seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq), [Tensorflow](https://github.com/suriyadeepan/practical_seq2seq)
+##### [Keras](https://github.com/farizrahman4u/seq2seq), [Numpy](https://github.com/ma2rten/seq2seq), [Tensorflow (official)](https://github.com/google/seq2seq), [Numpy](https://github.com/yoosan/mxnet-seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq), [Tensorflow](https://github.com/suriyadeepan/practical_seq2seq)
 ##### 2014.09
 * Encoder-decoder with LSTM (pretty big architecture)
 * Words are reversed in source sequence for better performance
@@ -36,7 +36,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1409.png" align="top" height="100" ></a>
 ## [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/pdf/1409.0473.pdf) [s2s]
 ##### Kyunghyun Cho, Dzmitry Bahdanau, Yoshua Bengio
-##### [Theano](https://github.com/lisa-groundhog/GroundHog/tree/master/experiments/nmt), [Keras](https://github.com/farizrahman4u/seq2seq), [Tensorflow](https://github.com/google/seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq)
+##### [Theano (official)](https://github.com/lisa-groundhog/GroundHog/tree/master/experiments/nmt), [Keras](https://github.com/farizrahman4u/seq2seq), [Tensorflow](https://github.com/google/seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq)
 ##### 2014.09
 * It's hard to compress all information into the context vector, especially for long sequences
 * To solve this, we use soft search to allow the decoder to peek at the relevant source words, and we don't encode into fixed length vector
@@ -100,7 +100,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1506_2.png" align="top" height="500" ></a>
 ## [Building End-To-End Dialogue Systems Using Generative Hierarchical Neural Network Models](https://arxiv.org/pdf/1507.04808.pdf) [chat]
 ##### Iulian V. Serban, Alessandro Sordoni, Yoshua Bengio, Aaron Courville, Joelle Pineau
-##### [Theano](https://github.com/julianser/hed-dlg), [Theano](https://github.com/julianser/hed-dlg-truncated), [Theano](https://github.com/sordonia/hred-qs), [Tensorflow](https://github.com/Lextal/hred-tf), [Tensorflow](https://github.com/tscheepers/hred-attention-tensorflow)
+##### [Theano (official)](https://github.com/julianser/hed-dlg), [Theano](https://github.com/julianser/hed-dlg-truncated), [Theano](https://github.com/sordonia/hred-qs), [Tensorflow](https://github.com/Lextal/hred-tf), [Tensorflow](https://github.com/tscheepers/hred-attention-tensorflow)
 ##### 2015.07
 * Non-goal driven dialog systems, incorporating NL understanding, reasoning, decision making and generation 
 * HRED (introduced by Sordonni 2015a) -> encoder RNN encodes tokens appearing in utterance and context RNN takes this context vector as input and encodes the temporal structure of utterances apprearing so far in the dialogue with GRU (good diagram in the paper). The decoder takes the output of the context RNN at the timestep and generates the response with beam search 
@@ -132,7 +132,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1510_2.png" align="top" height="280" ></a>
 ## [Neural GPUs Learn Algorithms](https://arxiv.org/pdf/1511.08228.pdf) [n-c]
 ##### Łukasz Kaiser, Ilya Sutskever
-##### [Tensorflow implementation](https://github.com/tensorflow/models/tree/master/neural_gpu)
+##### [Tensorflow (official)](https://github.com/tensorflow/models/tree/master/neural_gpu), [Tensorflow](https://github.com/openai/neural-gpu), [Theano](https://github.com/tristandeleu/neural-gpu), [Torch](https://github.com/ikostrikov/torch-neural-gpu)
 ##### 2015.11
 * Similar to NTM, but it's parallel and shallow 
 * Using convolutional GRUs (architecture described in the paper) 
@@ -154,6 +154,7 @@
 * Speaker segmentation with small gold corpus, and then iteratively segmenting the rest
 ## [Abstractive Text Summarization using Sequence-to-sequence RNNs and Beyond](https://arxiv.org/pdf/1602.06023.pdf) [s2s]
 ##### Ramesh Nallapati, Bowen Zhou, Cicero dos Santos, Çaglar Gulçehre, Bing Xiang
+##### [Tensorflow](https://github.com/tensorflow/models/tree/master/textsum)
 ##### 2016.02
 * Applying bahdanau model to summarization, but uses features like POS, TF-IDF together with word embeddings in 1 big vector 
 * Switching decoder/pointer (to source) architecture to handle OOV words, by copying them from document to summary 
@@ -162,6 +163,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1602.png" align="top" height="250" ></a>
 ## [Incorporating Copying Mechanism in Sequence-to-Sequence Learning](https://arxiv.org/pdf/1603.06393.pdf) [chat]
 ##### Jiatao Gu, Zhengdong Lu, Hang Li, Victor O.K. Li
+##### [Theano (official)](https://github.com/MultiPath/CopyNet)
 ##### 2016.03
 * Seq2seq model incorporating a copying mechanism, with which it can directly copy parts of input sequences 
 * Similar to bahdanau attention model with differences: prediction is based on two modes(generate,copy), where copy-mode picks words from source 
@@ -172,7 +174,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1603.png" align="top" height="310" ></a>
 ## [A Persona-Based Neural Conversation Model](https://arxiv.org/pdf/1603.06155.pdf) [chat]
 ##### Jiwei Li, Michel Galley, Chris Brockett, Georgios P. Spithourakis, Jianfeng Gao, Bill Dolan
-##### [Non-tf implementation](https://github.com/jiweil/Neural-Dialogue-Generation)
+##### [Torch (official)](https://github.com/jiweil/Neural-Dialogue-Generation)
 ##### 2016.03
 * Capture background information and speaking style which is a persona 
 * Incorporate speaker and addressee vectors into seq2seq 
@@ -224,7 +226,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1604_3.png" align="top" height="300" ></a>
 ## [A Hierarchical Latent Variable Encoder-Decoder Model for Generating Dialogues](https://arxiv.org/pdf/1605.06069.pdf) [chat]
 ##### Iulian V. Serban, Alessandro Sordoni, Ryan Lowe, Laurent Charlin, Joelle Pineau, Aaron Courville, Yoshua Bengio
-##### [Non-tf implementation](https://github.com/julianser/hed-dlg-truncated)
+##### [Theano (official)](https://github.com/julianser/hed-dlg-truncated), [Tensorflow](https://github.com/lethienhoa/Variational-AutoEncoder-for-Dialogue-Generation-in-Tensorflow)
 ##### 2016.05
 * Not enough variation in the models, only source of variation is through the conditional output distribution 
 * HRED with latent variable (based on prior and posterior parametrization) at the decoder trained by maximizing variational lower-bound on the MLE 
