@@ -54,10 +54,10 @@ With all the previously mentioned neural architectures we can craft a lot of dif
 Other architectures that are different from the traditional encoder-decoder model [15,19] have been successfully applied to neural machine translation tasks to achieve state-of-the-art results, but as of yet lack implementations in the conversational agent domain. Since all of the current chatbot architectures emerged thanks to advances in NMT models it’s important to try these out as well. In addition, generative adversarial networks [26] have been applied before to the chatbot domain [27], but this was only one attempt and I think that further ways of implementations should be explored.
 
 ## References
-[1] Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation  
-[2] Abstractive Text Summarization using Sequence-to-sequence RNNs and Beyond  
-[3] A Diversity-Promoting Objective Function for Neural Conversation Models  
-[4] A Neural Conversational Model  
+[1] Kyunghyun Cho, Dzmitry Bahdanau, Fethi Bougares, Holger Schwenk, Yoshua Bengio. 2014. Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation. [arXiv: 1406.1078](https://arxiv.org/pdf/1406.1078.pdf) [cs.CL]  
+[2] Ramesh Nallapati, Bowen Zhou, Cicero dos Santos, Çaglar Gulçehre, Bing Xiang. 2016. Abstractive Text Summarization using Sequence-to-sequence RNNs and Beyond. [arXiv: 1602.06023](https://arxiv.org/pdf/1602.06023.pdf) [cs.CL]   
+[3] Jiwei Li, Michel Galley, Chris Brockett, Jianfeng Gao, Bill Dolan. A Diversity-Promoting Objective Function for Neural Conversation Models. 2015. [arXiv: 1510.03055](https://arxiv.org/pdf/1510.03055.pdf) [cs.CL]  
+[4] Oriol Vinyals, Quoc V. Le. 2015. A Neural Conversational Model. [arXiv: 1506.05869](https://arxiv.org/pdf/1506.05869.pdf) [cs.CL]  
 [5] RUBER: An Unsupervised Method for Automatic Evaluation of Open-Domain Dialog Systems  
 [6] How NOT To Evaluate Your Dialogue System: An Empirical Study of Unsupervised Evaluation Metrics for Dialogue Response Generation  
 [7] A Persona-Based Neural Conversation Model  
