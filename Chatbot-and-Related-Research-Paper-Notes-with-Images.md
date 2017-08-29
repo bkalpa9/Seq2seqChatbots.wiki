@@ -473,7 +473,7 @@
 * Seq2seq with attention and soft copy, only copy from the source entities of the knowledge base 
 * Inputs augmented with entity type features, append one-hot class vectors to word embeddings 
 * Really simple network outperforming more complex architectures
-## [Outrageously Large Neural Networks: The Sparsely-Gates Mixture-of-Experts Layer](https://arxiv.org/pdf/1701.06538.pdf) [n-c]
+## [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](https://arxiv.org/pdf/1701.06538.pdf) [n-c]
 ##### Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton, Jeff Dean
 ##### 2017.01
 * Large models trained on huge datasets cost a lot computationally. Conditional computation increases model capacity with less costs: parts of network are active or inactive on a per-example basis; from thousands of networks chooses only a handful, where gating vector is not zero 
