@@ -52,3 +52,33 @@ We could use different objective functions that better capture the nature of con
 With all the previously mentioned neural architectures we can craft a lot of different models, but we don’t know which one will perform the best. Neural architecture search [25] has been successfully applied before to create a completely new CNN model. We could inject into this model all the different blocks, modules and techniques that it can use to come up with the best possible architecture.
 #### New and untried architectures
 Other architectures that are different from the traditional encoder-decoder model [15,19] have been successfully applied to neural machine translation tasks to achieve state-of-the-art results, but as of yet lack implementations in the conversational agent domain. Since all of the current chatbot architectures emerged thanks to advances in NMT models it’s important to try these out as well. In addition, generative adversarial networks [26] have been applied before to the chatbot domain [27], but this was only one attempt and I think that further ways of implementations should be explored.
+
+## References
+[1] Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation  
+[2] Abstractive Text Summarization using Sequence-to-sequence RNNs and Beyond  
+[3] A Diversity-Promoting Objective Function for Neural Conversation Models  
+[4] A Neural Conversational Model  
+[5] RUBER: An Unsupervised Method for Automatic Evaluation of Open-Domain Dialog Systems  
+[6] How NOT To Evaluate Your Dialogue System: An Empirical Study of Unsupervised Evaluation Metrics for Dialogue Response Generation  
+[7] A Persona-Based Neural Conversation Model  
+[8] Topic Aware Neural Response Generation  
+[9] Emotional Chatting Machine: Emotional Conversation Generation with Internal and External Memory  
+[10] Neural Machine Translation by Jointly Learning to Align and Translate  
+[11] Building End-To-End Dialogue Systems Using Generative Hierarchical Neural Network Models  
+[12] Convolutional Sequence to Sequence Learning  
+[13] Multiresolution Recurrent Neural Networks: An Application to Dialogue Response Generation  
+[14] Hierarchical Recurrent Attention Network for Response Generation  
+[15] Attention Is All You Need  
+[16] Generating High-Quality and Informative Conversation Responses with Sequence-to-Sequence Models  
+[17] Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation  
+[18] Deep Recurrent Models with Fast-Forward Connections for Neural Machine Translation  
+[19] Depthwise Separable Convolutions for Neural Machine Translation  
+[20] Neural Machine Translation in Linear Time  
+[21] Outrageously Large Neural Networks: The Sparsely-Gates Mixture-of-Experts Layer  
+[22] Domain Aware Neural Dialog System  
+[23] https://www.tensorflow.org/tutorials/seq2seq#bucketing_and_padding  
+[24] Deep Reinforcement Learning for Dialogue Generation  
+[25] Neural Architecture search with Reinforcement Learning  
+[26] Generative Adversarial Nets  
+[27] Adversarial Learning for Neural Dialogue Generation  
+[28] Emergence of Language with Multi-agent Games: Learning to Communicate with Sequences of Symbols  
