@@ -56,19 +56,19 @@ Other architectures that are different from the traditional encoder-decoder mode
 ## References
 [1] Kyunghyun Cho, Dzmitry Bahdanau, Fethi Bougares, Holger Schwenk, Yoshua Bengio. 2014. Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation. [arXiv: 1406.1078](https://arxiv.org/pdf/1406.1078.pdf) [cs.CL]  
 [2] Ramesh Nallapati, Bowen Zhou, Cicero dos Santos, Çaglar Gulçehre, Bing Xiang. 2016. Abstractive Text Summarization using Sequence-to-sequence RNNs and Beyond. [arXiv: 1602.06023](https://arxiv.org/pdf/1602.06023.pdf) [cs.CL]   
-[3] Jiwei Li, Michel Galley, Chris Brockett, Jianfeng Gao, Bill Dolan. A Diversity-Promoting Objective Function for Neural Conversation Models. 2015. [arXiv: 1510.03055](https://arxiv.org/pdf/1510.03055.pdf) [cs.CL]  
+[3] Jiwei Li, Michel Galley, Chris Brockett, Jianfeng Gao, Bill Dolan. 2015. A Diversity-Promoting Objective Function for Neural Conversation Models. [arXiv: 1510.03055](https://arxiv.org/pdf/1510.03055.pdf) [cs.CL]  
 [4] Oriol Vinyals, Quoc V. Le. 2015. A Neural Conversational Model. [arXiv: 1506.05869](https://arxiv.org/pdf/1506.05869.pdf) [cs.CL]  
-[5] RUBER: An Unsupervised Method for Automatic Evaluation of Open-Domain Dialog Systems  
-[6] How NOT To Evaluate Your Dialogue System: An Empirical Study of Unsupervised Evaluation Metrics for Dialogue Response Generation  
-[7] A Persona-Based Neural Conversation Model  
-[8] Topic Aware Neural Response Generation  
-[9] Emotional Chatting Machine: Emotional Conversation Generation with Internal and External Memory  
-[10] Neural Machine Translation by Jointly Learning to Align and Translate  
-[11] Building End-To-End Dialogue Systems Using Generative Hierarchical Neural Network Models  
-[12] Convolutional Sequence to Sequence Learning  
-[13] Multiresolution Recurrent Neural Networks: An Application to Dialogue Response Generation  
-[14] Hierarchical Recurrent Attention Network for Response Generation  
-[15] Attention Is All You Need  
+[5] Chongyang Tao, Lili Mou, Dongyan Zhao, Rui Yan. 2017. RUBER: An Unsupervised Method for Automatic Evaluation of Open-Domain Dialog Systems. [arXiv: 1701.03079](https://arxiv.org/pdf/1701.03079.pdf) [cs.CL]  
+[6] Chia-Wei Liu, Ryan Lowe, Iulian V. Serban, Michael Noseworthy, Laurent Charlin, Joelle Pineau. 2016. How NOT To Evaluate Your Dialogue System: An Empirical Study of Unsupervised Evaluation Metrics for Dialogue Response Generation. [arXiv: 1603.08023](https://arxiv.org/pdf/1603.08023.pdf) [cs.CL]  
+[7] Jiwei Li, Michel Galley, Chris Brockett, Georgios P. Spithourakis, Jianfeng Gao, Bill Dolan. 2016. A Persona-Based Neural Conversation Model. [arXiv: 1603.06155](https://arxiv.org/pdf/1603.06155.pdf) [cs.CL]  
+[8] Chen Xing, Wei Wu, Yu Wu, Jie Liu, Yalou Huang, Ming Zhou, Wei-Ying Ma. 2016. Topic Aware Neural Response Generation. [arXiv: 1606.08340](https://arxiv.org/pdf/1606.08340.pdf) [cs.CL]  
+[9] Hao Zhou, Minlie Huang, Tianyang Zhang, Xiaoyan Zhu, Bing Liu. 2017. Emotional Chatting Machine: Emotional Conversation Generation with Internal and External Memory. [arXiv: 1704.01074](https://arxiv.org/pdf/1704.01074.pdf) [cs.CL]  
+[10] Kyunghyun Cho, Dzmitry Bahdanau, Yoshua Bengio. 2014. Neural Machine Translation by Jointly Learning to Align and Translate. [arXiv: 1409.0473](https://arxiv.org/pdf/1409.0473.pdf) [cs.CL]  
+[11] Iulian V. Serban, Alessandro Sordoni, Yoshua Bengio, Aaron Courville, Joelle Pineau. 2015. Building End-To-End Dialogue Systems Using Generative Hierarchical Neural Network Models. [arXiv: 1507.04808](https://arxiv.org/pdf/1507.04808.pdf) [cs.CL]  
+[12] Jonas Gehring, Michael Auli, David Grangier, Denis Yarats, Yann N. Dauphin. 2017. Convolutional Sequence to Sequence Learning. [arXiv: 1705.03122](https://arxiv.org/pdf/1705.03122.pdf) [cs.CL]  
+[13] Iulian Vlad Serban, Tim Klinger, Gerald Tesauro, Kartik Talamadupula, Bowen Zhou, Yoshua Bengio, Aaron Courville. 2016. Multiresolution Recurrent Neural Networks: An Application to Dialogue Response Generation. [arXiv: 1606.00776](https://arxiv.org/pdf/1606.00776.pdf) [cs.CL]  
+[14] Chen Xing, Wei Wu, Yu Wu, Ming Zhou, Yalou Huang, Wei-Ying Ma. 2017. Hierarchical Recurrent Attention Network for Response Generation [arXiv: 1701.07149](https://arxiv.org/pdf/1701.07149.pdf) [cs.CL]  
+[15] Ashish Vaswan, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin. 2017. Attention Is All You Need. [arXiv: 1706.03762](https://arxiv.org/pdf/1706.03762.pdf) [cs.CL]  
 [16] Generating High-Quality and Informative Conversation Responses with Sequence-to-Sequence Models  
 [17] Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation  
 [18] Deep Recurrent Models with Fast-Forward Connections for Neural Machine Translation  
