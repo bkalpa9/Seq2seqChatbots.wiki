@@ -69,16 +69,16 @@ Other architectures that are different from the traditional encoder-decoder mode
 [13] Iulian Vlad Serban, Tim Klinger, Gerald Tesauro, Kartik Talamadupula, Bowen Zhou, Yoshua Bengio, Aaron Courville. 2016. Multiresolution Recurrent Neural Networks: An Application to Dialogue Response Generation. [arXiv: 1606.00776](https://arxiv.org/pdf/1606.00776.pdf) [cs.CL]  
 [14] Chen Xing, Wei Wu, Yu Wu, Ming Zhou, Yalou Huang, Wei-Ying Ma. 2017. Hierarchical Recurrent Attention Network for Response Generation [arXiv: 1701.07149](https://arxiv.org/pdf/1701.07149.pdf) [cs.CL]  
 [15] Ashish Vaswan, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin. 2017. Attention Is All You Need. [arXiv: 1706.03762](https://arxiv.org/pdf/1706.03762.pdf) [cs.CL]  
-[16] Generating High-Quality and Informative Conversation Responses with Sequence-to-Sequence Models  
-[17] Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation  
-[18] Deep Recurrent Models with Fast-Forward Connections for Neural Machine Translation  
-[19] Depthwise Separable Convolutions for Neural Machine Translation  
-[20] Neural Machine Translation in Linear Time  
-[21] Outrageously Large Neural Networks: The Sparsely-Gates Mixture-of-Experts Layer  
-[22] Domain Aware Neural Dialog System  
-[23] https://www.tensorflow.org/tutorials/seq2seq#bucketing_and_padding  
-[24] Deep Reinforcement Learning for Dialogue Generation  
-[25] Neural Architecture search with Reinforcement Learning  
-[26] Generative Adversarial Nets  
-[27] Adversarial Learning for Neural Dialogue Generation  
-[28] Emergence of Language with Multi-agent Games: Learning to Communicate with Sequences of Symbols  
+[16] Louis Shao, Stephan Gouws, Denny Britz, Anna Goldie, Brian Strope, Ray Kurzweil. 2017. Generating High-Quality and Informative Conversation Responses with Sequence-to-Sequence Models. [arXiv: 1701.03185](https://arxiv.org/pdf/1701.03185.pdf) [cs.CL]  
+[17] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V. Le, Mohammad Norouzi. 2016. Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation. [arXiv: 1609.08144](https://arxiv.org/pdf/1609.08144.pdf) [cs.CL]  
+[18] Jie Zhou, Ying Cao, Xuguang Wang, Peng Li, Wei Xu. 2016. Deep Recurrent Models with Fast-Forward Connections for Neural Machine Translation. [arXiv: 1606.04199](https://arxiv.org/pdf/1606.04199.pdf) [cs.CL]  
+[19] Łukasz Kaiser, Aidan N. Gomez, François Chollet. 2017. Depthwise Separable Convolutions for Neural Machine Translation. [arXiv: 1706.03059](https://arxiv.org/pdf/1706.03059.pdf) [cs.CL]  
+[20] Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, Koray Kavukcuoglu. 2016. Neural Machine Translation in Linear Time. [arXiv: 1610.10099](https://arxiv.org/pdf/1610.10099.pdf) [cs.CL]  
+[21] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton, Jeff Dean. 2017. Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer. [arXiv: 1701.06538](https://arxiv.org/pdf/1701.06538.pdf) [cs.LG]  
+[22] Sajal Choudhary, Prerna Srivastava, Lyle Ungar, Joao Sedoc. 2017. Domain Aware Neural Dialog System. [arXiv: 1708.00897](https://arxiv.org/pdf/1708.00897.pdf) [cs.CL]  
+[23] [Tensorflow seq2seq tutorial](https://www.tensorflow.org/tutorials/seq2seq#bucketing_and_padding)  
+[24] Jiwei Li, Will Monroe, Alan Ritter, Michel Galley, Jianfeng Gao, Dan Jurafsky. 2016. Deep Reinforcement Learning for Dialogue Generation. [arXiv: 1606.01541](https://arxiv.org/pdf/1606.01541.pdf) [cs.CL]  
+[25] Barret Zoph, Quoc V. Le. 2016. Neural Architecture search with Reinforcement Learning. [arXiv: 1611.01578](https://arxiv.org/pdf/1611.01578.pdf) [cs.LG]  
+[26] Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, Yoshua Bengio. 2014. Generative Adversarial Nets. [arXiv: 1406.2661](https://arxiv.org/pdf/1406.2661.pdf) [stat.ML]  
+[27] Jiwei Li, Will Monroe, Tianlin Shi, Sebastien Jean, Alan Ritter, Dan Jurafsky. 2017. Adversarial Learning for Neural Dialogue Generation. [arXiv: 1701.06547](https://arxiv.org/pdf/1701.06547.pdf) [cs.CL]  
+[28] Serhii Havrylov, Ivan Titov. 2017. Emergence of Language with Multi-agent Games: Learning to Communicate with Sequences of Symbols. [arXiv: 1705.11192](https://arxiv.org/pdf/1705.11192.pdf) [cs.LG]  
