@@ -432,18 +432,6 @@
 * Query and reply vector computed with BiGRU, and a score assigned to them by a NN which is trained with negative sampling, by showing it bad responses 
 * 2 scores combined in differently: choosing the maximum does not work, but choosing the minimum or averaging the scores gives near human correlation
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701.png" align="top" height="200" ></a>
-## [Towards an Automatic Turing Test: Learning to Evaluate Dialogue Responses](https://openreview.net/pdf?id=HJ5PIaseg) [chat]
-##### Ryan Lowe, Michael Noseworthy, Iulian V. Serban, Nicolas Angelard-Gontier, Yoshua Bengio, Joelle Pineau
-##### [Tensorflow](https://github.com/Yoctol/ADEM)
-##### 2017.01
-* Train a hierarchical RNN with a dataset of dialogues and corresponding human scores 
-* Several models used to generate varied responses for this dataset 
-* Encoder that learns vector representations of context, model response, reference response, then it computes dot product, * with learnt matrices 
-* Model is trained to minimize squared error between prediction and human score 
-* Model is pre-trained as a dialogue model (VHRED), sub-words and layer normalization used in encoder 
-* ADEM (name of the model) correlates somewhat better with human judgment both at response and system levels 
-* It can also generalize to new models, even if it was trained on only retrieval based models it can test a generative model
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701_2.png" align="top" height="200" ></a>
 ## [Adversarial Learning for Neural Dialogue Generation](https://arxiv.org/pdf/1701.06547.pdf) [chat]
 ##### Jiwei Li, Will Monroe, Tianlin Shi, Sebastien Jean, Alan Ritter, Dan Jurafsky
 ##### [Torch (official)](https://github.com/jiweil/Neural-Dialogue-Generation), [Tensorflow](https://github.com/liuyuemaicha/Adversarial-Learning-for-Neural-Dialogue-Generation-in-Tensorflow)
@@ -780,3 +768,15 @@
 * The approximation is achieved by relaxing the objective function with a parameter to become more and more like actual loss function based on beam decoding
 * Make decoding soft by approximating argmax by a temperature controlled softmax
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1708_2.png" align="top" height="350" ></a>
+## [Towards an Automatic Turing Test: Learning to Evaluate Dialogue Responses](https://arxiv.org/pdf/1708.09217.pdf) [chat]
+##### Ryan Lowe, Michael Noseworthy, Iulian V. Serban, Nicolas Angelard-Gontier, Yoshua Bengio, Joelle Pineau
+##### [Tensorflow](https://github.com/Yoctol/ADEM)
+##### 2017.08
+* Train a hierarchical RNN with a dataset of dialogues and corresponding human scores 
+* Several models used to generate varied responses for this dataset 
+* Encoder that learns vector representations of context, model response, reference response, then it computes dot product, * with learnt matrices 
+* Model is trained to minimize squared error between prediction and human score 
+* Model is pre-trained as a dialogue model (VHRED), sub-words and layer normalization used in encoder 
+* ADEM (name of the model) correlates somewhat better with human judgment both at response and system levels 
+* It can also generalize to new models, even if it was trained on only retrieval based models it can test a generative model
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701_2.png" align="top" height="200" ></a>
