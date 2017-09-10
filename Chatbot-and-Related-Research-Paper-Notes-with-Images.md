@@ -780,3 +780,12 @@
 * ADEM (name of the model) correlates somewhat better with human judgment both at response and system levels 
 * It can also generalize to new models, even if it was trained on only retrieval based models it can test a generative model
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701_2.png" align="top" height="200" ></a>
+## [Cold Fusion: Training Seq2Seq Models Together with Language Models](https://arxiv.org/pdf/1708.06426.pdf) [s2s]
+##### Anuroop Sriram, Heewoo Jun, Sanjeev Satheesh, Adam Coates
+##### 2017.08
+* Previously a similar model, deep fusion used the combination of seq2seq and LM hidden states to form output, but these were trained separately, thus the decoder of the seq2seq also had to learn a language model specific to the training data, which makes it hard to transfer to other tasks
+* In cold fusion seq2seq model is trained together with a fixed pre-trained LM
+* A gating mechanism (neural network) chooses how to combine the LM logits and the seq2seq states to get the final prediction
+* They experimented on speech recognition task, and the LM was an RNN
+* Trained on search query database, achieved 12% word error rate, and then applied to movie subtitles achieved 28% world error rate, better than basic seq2seq
+* Further fine tuning / training on 10% of the movie subtitles gets the word error rate close to a basic seq2seq trained on 100% of movie subtitles dataset
