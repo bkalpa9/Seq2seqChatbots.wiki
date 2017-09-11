@@ -28,7 +28,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1406_2.png" align="top" height="200" ></a>
 ## [Sequence to Sequence Learning with Neural Networks](https://arxiv.org/pdf/1409.3215.pdf) [s2s]
 ##### Ilya Sutskever, Oriol Vinyals, Quoc V. Le
-##### [Keras](https://github.com/farizrahman4u/seq2seq), [Numpy](https://github.com/ma2rten/seq2seq), [Tensorflow (official)](https://github.com/google/seq2seq), [Numpy](https://github.com/yoosan/mxnet-seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq), [Tensorflow](https://github.com/suriyadeepan/practical_seq2seq)
+##### [Keras](https://github.com/farizrahman4u/seq2seq), [Numpy](https://github.com/ma2rten/seq2seq), [Tensorflow (official)](https://github.com/google/seq2seq), [Numpy](https://github.com/yoosan/mxnet-seq2seq), [Tensorflow](https://github.com/JayParks/tf-seq2seq), [Tensorflow](https://github.com/suriyadeepan/practical_seq2seq), [Tensorflow](https://github.com/NVIDIA/OpenSeq2Seq)
 ##### 2014.09
 * Encoder-decoder with LSTM (pretty big architecture)
 * Words are reversed in source sequence for better performance
