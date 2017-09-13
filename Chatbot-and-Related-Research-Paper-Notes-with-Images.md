@@ -719,7 +719,7 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_6.png" align="top" height="200" ></a>
 ## [Natural Language Does Not Emerge ‘Naturally’ in Multi-Agent Dialog](https://arxiv.org/pdf/1706.08502.pdf) [chat]
 ##### Satwik Kottur, José M.F. Moura, Stefan Lee, Dhruv Batra
-##### [Pytorch (official)](https://github.com/batra-mlp-lab/lang-emerge)
+##### [PyTorch (official)](https://github.com/batra-mlp-lab/lang-emerge)
 ##### 2017.06
 * Task & talk game: between Q-bot and A-bot in a world with 64 unique objects
 * A-bot sees an object that Q-bot doesn't and Q-bot has to discover two attributes of this object through dialog, then Q-bot guesses the attributes and both bots receive reward on how good the guess was (RL)
@@ -789,3 +789,12 @@
 * They experimented on speech recognition task, and the LM was an RNN
 * Trained on search query database, achieved 12% word error rate, and then applied to movie subtitles achieved 28% world error rate, better than basic seq2seq
 * Further fine tuning / training on 10% of the movie subtitles gets the word error rate close to a basic seq2seq trained on 100% of movie subtitles dataset
+## [Training RNNs as Fast as CNNs](https://arxiv.org/pdf/1709.02755.pdf) [n-c]
+##### Tao Lei, Yu Zhang
+##### [PyTorch (official)](https://github.com/taolei87/sru)
+##### 2017.09
+* Simple Recurrent Unit that is 10x faster (same speed as CNN) than LSTM 
+* They use skip-connections for computing the final output of an RNN, and dropout on the inputs
+* To make it less recurrent: drop connection between previous state and neural gates at current step (to compute current state we still use previous state, but this is only an element-wise computation)
+* Validated on question answering, language modelling and machine translation achieving similar accuracy as LSTM, but trained much faster
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709.png" align="top" height="100" ></a>
