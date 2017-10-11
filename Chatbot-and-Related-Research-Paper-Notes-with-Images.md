@@ -768,7 +768,7 @@
 * The approximation is achieved by relaxing the objective function with a parameter to become more and more like actual loss function based on beam decoding
 * Make decoding soft by approximating argmax by a temperature controlled softmax
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1708_2.png" align="top" height="350" ></a>
-## [Towards an Automatic Turing Test: Learning to Evaluate Dialogue Responses](https://arxiv.org/pdf/1708.09217.pdf) [chat]
+## [Towards an Automatic Turing Test: Learning to Evaluate Dialogue Responses](https://arxiv.org/pdf/1708.07149.pdf) [chat]
 ##### Ryan Lowe, Michael Noseworthy, Iulian V. Serban, Nicolas Angelard-Gontier, Yoshua Bengio, Joelle Pineau
 ##### [Tensorflow](https://github.com/Yoctol/ADEM)
 ##### 2017.08
