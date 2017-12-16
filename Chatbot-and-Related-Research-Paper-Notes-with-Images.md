@@ -798,3 +798,51 @@
 * To make it less recurrent: drop connection between previous state and neural gates at current step (to compute current state we still use previous state, but this is only an element-wise computation)
 * Validated on question answering, language modelling and machine translation achieving similar accuracy as LSTM, but trained much faster
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709.png" align="top" height="100" ></a>
+## [A Deep Reinforcement Learning Chatbot](https://arxiv.org/pdf/1709.02349.pdf) [chat]
+##### Iulian V. Serban, Chinnadhurai Sankar, Mathieu Germain, Saizheng Zhang, Zhouhan Lin, Sandeep Subramanian, Taesup Kim, Michael Pieper, Sarath Chandar, Nan Rosemary Ke, Sai Rajeshwar, Alexandre de Brebisson, Jose M. R. Sotelo, Dendi Suhubdy, Vincent Michalski, Alexandre Nguyen, Joelle Pineau, Yoshua Bengio
+##### 2017.09
+* An ensemble model that uses several machine learning models (trained separately on datasets, then jointly with reinforcement learning with user interactions) and few hand-crafted rules
+* Takes as input the dialogue history, and each model outputs a response from which the priority is choosen or if none, all models scored to select the best
+* Template-based models:
+  * Alicebot (string-matching)
+  * Elizabot (engaging using more questions)
+  * Initiatorbot (asks hand-written starting questions)
+  * Storybot (triggered by user, returns a story; non-conversational)
+* Knowledge-base based QA:
+  * Evibot: forward question to amazon QA
+  * BoWMovies: handles questions in the movie domain by recognizing entities and tags via string matching or word embeddings
+* Retrieval-based neural networks:
+  * VHRED: candidate responses retrieved based on cosine similarity, then likelihood of each one is computed by VHREDs (trained on separate datasets)
+  * SkipThought vector models: handles trigger phrases (with keywords); ensures that the bot follows the alexa prize rules (bot shouldn't state its opinion)
+  * Dual encoder models: encoding dialog history and candidate responses and selecting the best
+  * BoW: retrieve response with highest cosine similarity from several reddit and twitter topics
+* Retrieval-based logistic regression:
+  * BoWEscapePlan: returns from a set of 35 generic responses based on a logistic classifier
+* Search Engine-based neural networks:
+  * LSTM classifier: chooses responses from a set of search engine results (trained as binary classifier to choose relevant search snippets)
+* Generation-based neural networks:
+  * GRUQuestionGenerator: generates question conditioned on dialog history (start of question is template-based)
+* Model selection policy:
+  * Sequential decision making problem to satisfy long-term dialog with reinforcement learning (reward for each response)
+  * Action-value function estimates expected return for a candidate response
+  * Stochastic policy is a discrete distribution over actions based on a scoring function
+  * A lot of input features to the scoring network: word embeddings, similarity metrics, PoS, dialog acts, bigram, generic response, etc…
+* Scoring model architectures:
+  * Scoring model (policy) is a simple feed-forward neural network
+  * Supervised pre-training with AMT labelers labeling dialogs spit out from the chatbot
+* Supervised learned reward: Predict the alexa user score with linear regression model for a dialog history and response, based on hand selected features
+* Learn the policy with off-policy REINFORCE: reward shaping, by giving 0 reward when a negative user response is detected, and RL reward otherwise
+  * Also combine this RL with the learned reward model for automatic rewards
+* Off-policy reinforce has higher variance and lower bias, and supervised learned reward is the opposite
+  * New method: trade-off between variance and bias with Q-learning an abstract discourse MDP (second figure below)
+  * At each step there is a hierachical structure, with a discrete random variable at top, based on the sets of dialog act, user sentiment and genericness
+  * Given this sample, the MDP samples a dialog history from a set, then the agent chooses an action accordint to its policy, after which there's a reward
+  * Finally a variable representing the AMT score is sampled, and new discrete state is sampled according to the current one, and the action
+* Off-policy reinforce q-learning and supervised amt offer best alexa user score
+  * q-learning selects responses from much riskier models (bowfact, reddit), than supervised amt (alicebot,elizabot)
+  * Off-policy reinforce can hold the longest dialog, and offers best user score for long dialogs
+  * Based on final alexa user scores only q-learning achieve a higher score than the base evibot+alicebot heuristic
+* Q-learning has the highest topical coherency and topic specifity
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_2.png" align="top" height="200" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_3.png" align="top" height="200" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_4.png" align="top" height="200" ></a>
