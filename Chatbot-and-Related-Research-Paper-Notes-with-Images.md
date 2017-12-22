@@ -846,3 +846,13 @@
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_2.png" align="top" height="200" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_3.png" align="top" height="200" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_4.png" align="top" height="200" ></a>
+## [Challenging Neural Dialogue Models with Natural Data: Memory Networks Fail on Incremental Phenomena](https://arxiv.org/pdf/1709.07840.pdf) [chat]
+##### Igor Shalyminov, Arash Eshghi, Oliver Lemon
+##### 2017.09
+* Augmenting the babi task 1 with incremental dialog phenomena (hesitations, restarts and corrections)
+* Training memn2n on babi and testing it on augmented babi gives very bad performance
+  * Training and testing on augmented babi gives better performance, especially with more data
+  * Training on augmented babi and testing on normal babi gives 99% accuracy
+* Dynymic syntax and type theory with records framework used by the authors (rule-based)
+  * To build word-by-word semantic representations
+* Gives 100% semantic accuracy on both babi and augmented babi
