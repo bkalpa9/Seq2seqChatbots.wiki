@@ -915,6 +915,25 @@
 * Dataset is DTSC2 with added API calls and corresponding KB results
 * Training iteratively the agent and the user simulator
 * RL training improves the task success rate significantly compared to supervised learning
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_6.png" align="top" height="300" ></a>
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_7.png" align="top" height="300" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_6.png" align="top" height="350" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_7.png" align="top" height="350" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_8.png" align="top" height="300" ></a>
+## [Augmenting End-to-End Dialog Systems with Commonsense Knowledge](https://arxiv.org/pdf/1709.05453v1.pdf) [chat]
+##### Tom Young, Erik Cambria, Iti Chaturvedi, Minlie Huang, Hao Zhou, Subham Biswas
+##### 2017.09
+* Integrate commonsense knowledge into retrieval-based models
+* Dual LSTM used to encode context and response
+  * In classical retrieval, compatibility is computed between the created vector representations with a learned weight matrix
+* Commonsense:
+  * Made up of assertions, that contain a triplet <c1, r, c2>, where r is a relation between two concepts
+  * Concepts are retrieved as n-grams from the message, and all corresponding assertions are searched
+  * An LSTM is used to encode all the retrieved assertions
+  * Match score between each encoded assertion and response is computed with a learned weight matrix
+    * The score of the assertion with biggest score is added to the original compatibility function
+    * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_9.png" align="top" height="30" ></a>
+* Comparison with memory networks and a baseline using comparison based on supervised word embeddings instead of LSTM representations
+* Dataset is 2M twitter status response pairs
+  * 1M positive responses (ground truths)
+  * For each status a negative response is sampled as a random different response from the training set
+* recall@k metric is somewhat better for tri-lstm than dual-lstm without commonsense
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_10.png" align="top" height="450" ></a>
