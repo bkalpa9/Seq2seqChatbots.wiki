@@ -950,3 +950,47 @@
 * Adaptation of hidden units is not direct but rather we adapt a matrix that is multiplied with the hidden units to get the new hidden units -> less parameters to adapt (achieves a little bit lower performance)
 * Achieves better perplexities for word and character level language modelling than state-of-the-art models
 * The longer the sequence the lower perplexity the model achieves
+## [Neural Optimizer Search with Reinforcement Learning](https://arxiv.org/pdf/1709.07417.pdf) [n-c]
+##### Irwan Bello, Barret Zoph, Vijay Vasudevan, Quoc V. Le
+##### 2017.09
+* Domain specific language for optimizer
+  * The two unary functions applied to two operands and the binary function applied to them
+  * A lot of operands, unary and binary functions are accessible to the controller
+  * Each operand can be further used until we get to the optimizer equation
+* The policy is an RNN, that selects the operands and operations sequentially
+* Since as the sequence unrolls new operands are created that can be subsequently selected, the softmax weights at each step are different
+* RNN trained to maximize validation performance of the update rules on a specified model
+* For speed increase the child network is a small convnet, and it is trained only for 5 epochs on CIFAR-10
+* PowerSign (discovered update rule)
+  * The sign of the gradient and the moving average is multiplied together and a number is raised to this power and then multiplied with the gradient
+* AddSign (discovered update rule)
+  * The sign of the gradient and the moving average is multiplied and added to a number, and then multiplied with the gradient
+* The found update rules offer a small perforamce advantage for larger networks as well
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_11.png" align="top" height="200" ></a>
+## [Multi-Task Learning for Speaker-Role Adaptation in Neural Conversation Models](https://arxiv.org/pdf/1710.07388.pdf) [chat]
+##### Yi Luan, Chris Brockett, Bill Dolan, Jianfeng Gao, Michel Galley
+##### 2017.10
+* The aim is to use non-conversational data to make a seq2seq model learn speaker roles (doctor, technician, etc.)
+* Multi-task learning approach:
+  * Seq2seq learns conversational model based on large general population of speakers
+  * Autoencoder utilizes large non-conversational personal data from target speakers
+  * The decoder part of the two models are shared and jointly trained, so that the language model for generation is adepted to the target speaker
+  * However one model can only be trained with 1 type of target speaker
+    * So persona based model is tried as well which learns multiple speaker embeddings
+* Twitter data is used, and for the autoencoder 20 twitter users are selected and their posts without replies used as training data
+* Little bit better correlation of output responses with target speaker style than baseline
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1710.png" align="top" height="250" ></a>
+## [Emergent Translation in Multi-Agent Communication](https://arxiv.org/pdf/1710.06922.pdf) [s2s]
+##### Jason Lee, Kyunghyun Cho, Jason Weston, Douwe Kiela
+##### 2017.10
+* One agent sees an image and describes it in its language
+  * Goal is to produce a description close to ground truth and to help other agent identify the target image
+* The other agent has to choose the correct image from several
+* Game played in both directions and agents trained jointly
+* Each agent has an image encoder, a native speaker module and a foreign language encoder
+  * Image encoder is a CNN
+  * Speaker module is an RNN taking image representation as initial state
+  * Foreign language encoder is another RNN
+* The model achieves better performance if image encoder or native language encoder is pretrained and fixed during translation training
+* In conclusion, the achieve bleu scores are promising but far away from NMT baselines
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1710_2.png" align="top" height="300" ></a>
