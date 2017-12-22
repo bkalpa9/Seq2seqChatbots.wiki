@@ -887,3 +887,34 @@
 * Preprocessing with NER and user-modeling (user preferences caught by rules)
 * Confidence rating is important to know when not to select matchin score outputs for example
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_5.png" align="top" height="300" ></a>
+## [Interactive Policy Learning In End-to-End Trainable Task-Oriented Neural Dialog Models](https://arxiv.org/pdf/1709.06136.pdf) [chat]
+##### Bing Liu, Ian Lane
+##### 2017.09
+* Jointly optimize a dialog agent policy and the user simulator policy used to train it
+* Bootstrapping both agents with supervised learning on task-oriented corpora
+  * Then further training them with a collaborative task-oriented goal
+  * User simulator is given a goal to complete
+  * Dialog agent attempts to estimate this goal and fulfill requests
+  * Both receive a reward on the level of task completion
+* Dialog agent
+  * Bi-directional LSTM to encode the utterance, previous agent output, and retrieved KB result encoding
+  * Dialog acts as system actions based on LSTM state, and action sample with an MLP from this state
+  * Belief tracker maintains and updates a probability distribution over candidate values for each goal slot
+  * Dialog agent has KB component, and can issue API calls
+    * API call with slot-type tokens can be replaced by corresponding values from belief tracker
+  * Template-based NLG module to convert system action, slot values and KB entities to NL response
+* User simulator
+  * State maintained in an LSTM, takes as input a sampled goal encoding, the previous user output, and current agent input
+  * Informable (price range) and requestable slots (address)
+* RL policy gradient optimization
+  * States are the LSTM user and agent states
+  * Action space is finite and discrete for both the dialog agent and user simulator
+    * Actions are not words themselves, but rather higher level
+  * Turn-level reward based on the progress that the agent and user made in completing the task in that turn
+  * Softmax policy is applied during training, and during evaluation only for the user to generate more diverse utterances
+* Dataset is DTSC2 with added API calls and corresponding KB results
+* Training iteratively the agent and the user simulator
+* RL training improves the task success rate significantly compared to supervised learning
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_6.png" align="top" height="300" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_7.png" align="top" height="300" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_8.png" align="top" height="300" ></a>
