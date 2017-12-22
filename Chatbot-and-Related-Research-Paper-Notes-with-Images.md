@@ -937,3 +937,16 @@
   * For each status a negative response is sampled as a random different response from the training set
 * recall@k metric is somewhat better for tri-lstm than dual-lstm without commonsense
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_10.png" align="top" height="450" ></a>
+## [Dynamic Evaluation of Neural Sequence Models](https://arxiv.org/pdf/1709.07432.pdf) [s2s]
+##### Ben Krause, Emmanuel Kahembwe, Iain Murray, Steve Renals
+##### 2017.09
+* Adapting the parameters of a model during the generation of a sequence at test time
+  * To better capture the slightly different probability distribution
+* A long sequence is divided into a sequence of shorter sequences
+  * After each short sequence segment a backpropagation step is carried out
+  * The next sequence element is evaluated with the new parameters
+  * This can be applied to sequence generation as well
+  * Previous adaptation updates decay exponentially over time
+* Adaptation of hidden units is not direct but rather we adapt a matrix that is multiplied with the hidden units to get the new hidden units -> less parameters to adapt (achieves a little bit lower performance)
+* Achieves better perplexities for word and character level language modelling than state-of-the-art models
+* The longer the sequence the lower perplexity the model achieves
