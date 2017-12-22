@@ -856,3 +856,34 @@
 * Dynymic syntax and type theory with records framework used by the authors (rule-based)
   * To build word-by-word semantic representations
 * Gives 100% semantic accuracy on both babi and augmented babi
+## [Flexible End-to-End Dialogue System for Knowledge Grounded Conversation](https://arxiv.org/pdf/1709.04264.pdf) [chat]
+##### Wenya Zhu, Kaixiang Mo, Yu Zhang, Zhangbin Zhu, Xuezheng Peng, Qiang Yang
+##### 2017.09
+* KB for music domain conversations, containing triplets of {subject, predicate, object}
+* GenDS:
+  * Candidate retriever detects entities and retrieves a set of facts from KB
+  * Message encoder encodes input message (transforms entities to their general types)
+  * Reply decoder decodes this together with the retrieved facts
+  * Knowledge gate is used to determine whether to generate common or knowledge words at each time step
+* Dynamic knowledge enquirer:
+  * Generates knowledge words based on 3 scores (computed by MLPs)
+    * Message matching score
+    * Entity update score
+    * Entity type update score
+  * They depend on last generated words
+* GenDS achieves significantly better entity accuracy than baseline seq2seq
+## [Edina: Building an Open Domain Socialbot with Self-dialogues](https://arxiv.org/pdf/1709.09816.pdf) [chat]
+##### Ben Krause, Marco Damonte, Mihai Dobre, Daniel Duma, Joachim Fainberg, Federico Fancellu, Emmanuel Kahembwe, Jianpeng Cheng, Bonnie Webber
+##### 2017.09
+* Data is collected as self-dialogues written by AMT workers
+* Edina converses on 3 topics (movies, music, sports), combining rule-based and machine learning methods
+  * Rule-based component with templates (backs off to matching score) (16%)
+  * Matching score retrieves an answer (with confidence score) (46%)
+    * Using the current utterance, and candidate contexts and responses from AMT dialogs
+    * Based on bag-of-words with IDF
+  * Neural network, is the last option, if the other two fail (20%)
+    * Pretrained on opensubtitles and finetuned on AMT self-dialogs (they let it overfit a bit)
+  * Proactive component which steers the conversation with questions related to entities (16%)
+* Preprocessing with NER and user-modeling (user preferences caught by rules)
+* Confidence rating is important to know when not to select matchin score outputs for example
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_5.png" align="top" height="300" ></a>
