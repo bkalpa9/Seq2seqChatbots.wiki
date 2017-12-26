@@ -994,3 +994,43 @@
 * The model achieves better performance if image encoder or native language encoder is pretrained and fixed during translation training
 * In conclusion, the achieve bleu scores are promising but far away from NMT baselines
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1710_2.png" align="top" height="300" ></a>
+## [DailyDialog: A Manually Labelled Multi-turn Dialogue Dataset](https://arxiv.org/pdf/1710.03957.pdf) [chat]
+##### Yanran Li, Hui Su, Xiaoyu Shen, Wenjie Li, Ziqiang Cao, Shuzi Niu
+##### 2017.10
+* [Dialog dataset available](http://yanran.li/dailydialog)
+* Dialogs from english learning examples
+* Short dialogs on specific topics (average dialog is 8 turns)
+* Each utterance is labeled as one of four dialog acts: {inform, questions, directives, commisive}
+* Each utterance is labeled as one of 7 emotion categories: {anger, disgust, fear, happiness, sadness, surprise, other}
+* Dialogs usually follow some pattern along the four dialog acts, like question-inform bi-turn dialog flow
+* 83% of dialogs falls into the "other" emotion category
+* Some baseline dialog models, including retrieval and seq2seq based are evaluated (with emotion and dialog act included)
+## [A Dual Encoder Sequence to Sequence Model for Open-Domain Dialogue Modeling](https://arxiv.org/pdf/1710.10520.pdf)
+[chat]
+##### Sharath T. S., Shubhangi Tandon, Ryan Bauer
+##### 2017.10
+* Use a history of dialog acts to get a global context for a seq2seq model
+* They also realize the problem of the loss function and try to tackle the incorporation of previous dialog turns
+* Conv-net pre-trained to predict dialog acts given input utterances, and the context encoder's hidden state is fed additionally to the decoder
+* Context encoder CNN pretrained on switchboard corpus
+* The seq2seq part is trained on cornell movie corpus
+* Seq2seq baseline where previous turns are simply concatenated performs worse than single-turn seq2seq
+* Proposed model outperforms baselines on qualitative analysis
+  * Automatic evaluation is also given, based on dialog length, diversity and specifity
+* Choosing one among the least probable beams contributed to diversity of responses.
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1710_3.png" align="top" height="300" ></a>
+## [Adversarial Advantage Actor-Critic Model For Task-Completion Dialogue Policy Learning](https://arxiv.org/pdf/1710.11277.pdf)
+[chat]
+##### Baolin Peng, Xiujun Li, Jianfeng Gao, Jingjing Liu, Yun-Nung Chen, Kam-Fai Wong
+##### 2017.10
+* Train a discriminator to differentiate the dialog agent responses from human ones
+  * Use output of discriminator as intrinsic reward (another critic in A2C framework)
+  * Similar to Li et al. Adversarial neural dialog generation
+* Applied to movie ticket booking dialog system
+  * Binary reward at the end of each dialog
+* As in other RL tasks, the gradients have high variance, so a baseline function is used
+* Alternating optimization is used between the discriminator reward and the A2C reward
+* User simulator is used, that has a goal, and informable and requestable slots
+* Both generator and discriminator are single layer neural networks
+* Adversarial A2C performs better than simple A2C
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1710_4.png" align="top" height="300" ></a>
