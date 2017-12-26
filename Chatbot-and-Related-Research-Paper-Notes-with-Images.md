@@ -1005,8 +1005,7 @@
 * Dialogs usually follow some pattern along the four dialog acts, like question-inform bi-turn dialog flow
 * 83% of dialogs falls into the "other" emotion category
 * Some baseline dialog models, including retrieval and seq2seq based are evaluated (with emotion and dialog act included)
-## [A Dual Encoder Sequence to Sequence Model for Open-Domain Dialogue Modeling](https://arxiv.org/pdf/1710.10520.pdf)
-[chat]
+## [A Dual Encoder Sequence to Sequence Model for Open-Domain Dialogue Modeling](https://arxiv.org/pdf/1710.10520.pdf) [chat]
 ##### Sharath T. S., Shubhangi Tandon, Ryan Bauer
 ##### 2017.10
 * Use a history of dialog acts to get a global context for a seq2seq model
@@ -1019,8 +1018,7 @@
   * Automatic evaluation is also given, based on dialog length, diversity and specifity
 * Choosing one among the least probable beams contributed to diversity of responses.
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1710_3.png" align="top" height="300" ></a>
-## [Adversarial Advantage Actor-Critic Model For Task-Completion Dialogue Policy Learning](https://arxiv.org/pdf/1710.11277.pdf)
-[chat]
+## [Adversarial Advantage Actor-Critic Model For Task-Completion Dialogue Policy Learning](https://arxiv.org/pdf/1710.11277.pdf) [chat]
 ##### Baolin Peng, Xiujun Li, Jianfeng Gao, Jingjing Liu, Yun-Nung Chen, Kam-Fai Wong
 ##### 2017.10
 * Train a discriminator to differentiate the dialog agent responses from human ones
