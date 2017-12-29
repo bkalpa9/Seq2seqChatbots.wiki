@@ -1087,3 +1087,73 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Better than a baseline seq2seq with attention on the task of finding eulerian circuits of graphs
   * And converges faster on QA and Char-level NMT
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_2.png" align="top" height="350" ></a>
+## [Unsupervised Machine Translation Using Monolingual Corpora Only](https://arxiv.org/pdf/1711.00043.pdf) [s2s]
+##### Guillaume Lample, Ludovic Denoyer, Marc’Aurelio Ranzato
+##### 2017.11
+* Build a common latent space between two languages with a single autoencoder seq2seq (with different vocab)
+* For translation the encoded sentence is decoded from the latent representation with the other language's decoder
+* Pretrain with unsupervised word-by-word monolingual translation
+* Constrain latent representations to have same distribution using an adversarial regularization term
+  * Discriminator trained to identify the language of a given latent representation
+  * Encoder trained to fool the discriminator
+* Train encoder and decoder by reconstructing a sentence given a (random) noisy version in the same language
+  * Or by translating it to the other language (which is a noisy version by itself), and translating it back
+* Final loss function is a weighted sum of auto-encoding, cross-domain and adversarial loss
+* Evaluation done by translating from a language to another and then back to the original, and computing bleu score over original inputs and their reconstruction
+* Proposed model outperforms word-by-word unsupervised baseline
+  * Performs on-par with supervised model trained on less parallel sentences
+  * If trained on same amount of data supervised model far outperforms it however
+* Ablation study shows that the pretraining together with the cross-domain loss is the most important
+  * After that comes the noising of sentences, since without noise the model merely learns to copy the input sentence
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_3.png" align="top" height="110" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_4.png" align="top" height="300" ></a>
+## [Classical Structured Prediction Losses for Sequence to Sequence Learning](https://arxiv.org/pdf/1711.04956.pdf) [s2s]
+##### Sergey Edunov, Myle Ott, Michael Auli, David Grangier, Marc’Aurelio Ranzato
+##### 2017.11
+* Seq2seq models used are 1D convolutional and recurrent as well (with attention)
+* Token-level loss functions:
+  * Token negative log likelihood (NLL)
+  * Token NLL with label smoothing
+* Sequence-level loss functions:
+  * Directly optimize sequence metrics, by computing a set of outputs and scoring them (Each word has the same loss)
+    * One approach is to compute this set with beam search
+    * Second strategy is sampling over model's output distribution
+  * Sequence NLL: sum of token log probabilities, normalized by number of tokens
+  * Risk: Minimize a cost function based on Bleu or Rogue
+  * MultiMargin: difference between cost of pseudo-reference and candidate response, based on pre-softmax score
+  * SoftmaxMargin: sequence NLL augmented with a cost inside the exponent
+* Combined objectives:
+  * Weighted combination of a token and sequence level loss
+  * Constrained combination, in which one of the two losses is used at any one time
+    * If token loss is better than a baseline model, then train on the sequence loss
+* On NMT task, they achieve the best results with weighted combination of losses
+* Regenerating the candidate set for each input is much slower than pre-computing a set of candidates for each input, but achieves better overall BLEU
+* Beam search performs better than sampling
+* Increasing the candidate set size up to 16 increases the performance (after that it the performance decreases)
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_5.png" align="top" height="350" ></a>
+## [End-to-end Adversarial Learning for Generative Conversational Agents](https://arxiv.org/pdf/1711.10122.pdf) [chat]
+##### Oswaldo Ludwig
+##### [Keras (official)](https://github.com/oswaldoludwig/Seq2seq-Chatbot-for-Keras) [Keras (official)](https://github.com/oswaldoludwig/Adversarial-Learning-for-Generative-Conversational-Agents)
+##### 2017.11
+* The work is closely related to Li et al.-s adversarial dialog agent
+* Context vector is used as input in the decoder at each time-step
+  * This is made up of the entire LSTM encoded dialog history
+  * A different LSTM is used to encode the so-far generated response
+  * Decoder is a dense layer, predicting the likelihood of current token
+  * Greedy decoding is used to generate token
+* Discriminator performs token-level binary classification
+  * Whether current token is machine or human generated
+  * Takes as input the token, the previous dialog utterances and the incomplete answer
+    * These are processed by two different LSTMs from the encoder, and then fed into a dense layer
+  * This way backpropagation can be used instead of reinforcement learning
+* Adversarial training starts with a pre-traind model using teacher forcing
+* Since whole dialogs are fed into the model, machine generated dialogs are also generated in each epoch by the model
+* Discriminator and generator are trained alternately
+  * Discriminator is trained on the machine and human dialogs to distinguish between them
+  * Then, generator is trained on the machine generated dialogs, minimizing the difference between the discriminator output and 1
+  * After that, generator is also trained on only the human dialog dataset with standard cross-entropy loss
+* Dataset is from online english courses
+* Human and adversarial evaluation used (as in Li et al.)
+  * Jaccard index between human and adversarial evaluation is 0.58
+  * Adversarial training achieves a much better evaluation score
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_6.png" align="top" height="550" ></a>
