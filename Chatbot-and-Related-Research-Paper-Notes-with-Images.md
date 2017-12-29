@@ -6,6 +6,19 @@
 * [s2s] means that this paper is not specifically about chatbots but it is related to the seq2seq architecture or to other sequence to sequence NLP transduction tasks (like nmt)
 * [chat] means that this paper is concerned with some aspect of chatbots
 # Enjoy!
+## [Teaching Machines to Converse](https://github.com/jiweil/Jiwei-Thesis) [chat]
+##### Jiwei Li
+##### [Torch](https://github.com/jiweil/Neural-Dialogue-Generation)
+##### 2017
+Before starting the list of publications, that I have read and made notes on, I want to highlight here an amazing work that I came upon from Jiwei Li. His PhD thesis summarizes all of his most notable publications in the field of neural conversational agents, providing in my opinion a number of very interesting papers on experimenting with diverse approaches to make open-domain dialog agents better. Almost all of the publications mentioned here will appear later on this page, as I have read and enjoyed them thoroughly. Furthermore, the github link provided contains most of his works in Torch. List of publications discussed in the PhD thesis:
+* [A Diversity-Promoting Objective Function for Neural Conversation Models](https://arxiv.org/pdf/1510.03055.pdf)
+* [A Persona-Based Neural Conversation Model](https://arxiv.org/pdf/1603.06155.pdf)
+* [Deep Reinforcement Learning for Dialogue Generation](https://arxiv.org/pdf/1606.01541.pdf)
+* [Adversarial Learning for Neural Dialogue Generation](https://arxiv.org/pdf/1701.06547.pdf)
+* [Learning Through Dialogue Interactions by Asking Questions](https://arxiv.org/pdf/1612.04936.pdf)
+* [Dialogue Learning With Human-In-The-Loop](https://arxiv.org/pdf/1611.09823.pdf)
+
+
 ## [Generative Adversarial Nets](https://arxiv.org/pdf/1406.2661.pdf) [n-c]
 ##### Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, Yoshua Bengio
 ##### [Tensorflow](https://github.com/255BITS/HyperGAN), [Tensorflow](https://github.com/wiseodd/generative-models), [Pytorch](https://github.com/wiseodd/generative-models), [Theano (official)](https://github.com/goodfeli/adversarial), [Keras](https://github.com/osh/KerasGAN)
@@ -1032,3 +1045,45 @@
 * Both generator and discriminator are single layer neural networks
 * Adversarial A2C performs better than simple A2C
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1710_4.png" align="top" height="300" ></a>
+## [Customized Nonlinear Bandits for Online Response Selection in Neural Conversation Models](https://arxiv.org/pdf/1711.08493.pdf) [chat]
+##### Bing Liu, Tong Yu, Ian Lane, Ole J. Mengshoel
+##### 2017.11
+* Contextual nonlinear multi-armed retrieval bandit networks in an online setting (feedback from users)
+  * 2 BiLSTMs for encoding context (sequence of utterances) and responses
+  * The vectors produced serve as input to the contextual bandits
+  * Binary reward is collected from user to update the parameters
+* Logistic regression Thompson sampling
+  * Apply an approximation of the reward on selected dimensions of a second order polynomial feature space
+    * Apply sigmoid function on cMu^T
+* Pretrained on supervised labeled data with cMu^T
+* The nonlinear bandit achieves better performance than a linear one, but the recall@1 is still pretty bad
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711.png" align="top" height="300" ></a>
+## [Customized Nonlinear Bandits for Online Response Selection in Neural Conversation Models](https://arxiv.org/pdf/1711.08493.pdf) [chat]
+##### Bing Liu, Tong Yu, Ian Lane, Ole J. Mengshoel
+##### 2017.11
+* Contextual nonlinear multi-armed retrieval bandit networks in an online setting (feedback from users)
+  * 2 BiLSTMs for encoding context (sequence of utterances) and responses
+  * The vectors produced serve as input to the contextual bandits
+  * Binary reward is collected from user to update the parameters
+* Logistic regression Thompson sampling
+  * Apply an approximation of the reward on selected dimensions of a second order polynomial feature space
+    * Apply sigmoid function on cMu^T
+* Pretrained on supervised labeled data with cMu^T
+* The nonlinear bandit achieves better performance than a linear one, but the recall@1 is still pretty bad
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711.png" align="top" height="300" ></a>
+## [Plan, Attend, Generate: Planning for Sequence-to-Sequence Models](https://arxiv.org/pdf/1711.10462.pdf) [s2s]
+##### Francis Dutil, Caglar Gulcehre, Adam Trischler, Yoshua Bengio
+##### 2017.11
+* Standard RNN seq2seq augmented with alignment planning and commitment vector
+* At each time-step an alignment plan matrix and a commitment plan vecor is computed
+  * Matrix holds alignment for current and next k timesteps, conditioned on the previously predicted token and current context from encoder hidden states
+  * Decoder receives the previous hidden state and predicted token and the context, which is a weighted sum of encoder annotations
+    * The weights are from the first row of the alignment matrix
+  * Commitment plan vector is a binary decision whether to follow existing alignment plan or to recompute it
+    * Gumble-softmax trick to be differentiable
+    * If it is 1, then update the alignment by interpolating with the previous alignment plan (mixing ratio determined by learned gate)
+    * If it is 0, the previous alignment plan is used, by shifting the time-step
+* Penalty added to the loss function, so the model doesn't commit too often (update the alignment plan)
+* Better than a baseline seq2seq with attention on the task of finding eulerian circuits of graphs
+  * And converges faster on QA and Char-level NMT
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_2.png" align="top" height="350" ></a>
