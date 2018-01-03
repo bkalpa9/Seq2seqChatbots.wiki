@@ -1201,3 +1201,76 @@ Before starting the list of publications, that I have read and made notes on, I 
   * A bag of slots corresponding to all previously filled slots
   * Knowledge base counts
 * BBQNs achieve much better performance than DQNs
+## [End-to-End Optimization of Task-Oriented Dialogue Model with Deep Reinforcement Learning](https://arxiv.org/pdf/1711.10712.pdf) [chat]
+##### Bing Liu, Gokhan Tür, Dilek Hakkani-Tür, Pararth Shah, Larry Heck
+##### 2017.11
+* Dialogue-level LSTM takes in the encoding of current user utterance and encoding of previous system action
+  * Produces a probability distribution over candidate values for each of tracked goals
+  * Utterance-level LSTM is used to encode utterance
+* System action emitted based on current dialog state and retrieved info from KB (using a separate MLP-based policy network)
+  * This is translated to NL using template-based generator
+* The authors first train the system in a supervised manner using task-oriented corpora.
+  * Then user REINFORCE to further train the agent (reward at the end of dialog)
+  * Penalty is given, to encourage shorter task completion time
+* RL clearly improves task success rate and accomplishes task in fewer turns than SL
+  * Updating only the policy network results in less improvement than end-to-end RL
+## [Are You Talking to Me? Reasoned Visual Dialog Generation through Adversarial Learning](https://arxiv.org/pdf/1711.07613.pdf) [chat]
+##### Qi Wu, Peng Wang, Chunhua Shen, Ian Reid, Anton van den Hengel
+##### 2017.11
+* In visual dialog (compared to visual QA), the agent has to provide reasoning to keep the conversation flowing (not just yes-no answers)
+* Propose a visual dialog model trained with adversarial learning
+  * Discriminator has access to attention weigths which can be regarded as a form of reasoning
+  * Monte carlo search used to compute word-level rewards (as in Li et al.)
+* Sequential co-attention is used to combine the image and dialog encodings (from CNN and LSTMs)
+  * First utterance of the dialog is the image caption
+  * Discriminator is also conditioned on image, question and dialog attention memories
+    * And on the encoded question and generated answer (by generator)
+  * Attention is always based on an input, and weighting based on other two features
+    * First the question feature is used to attend to the image
+    * Attended image features and question feature combined to attend to utterances
+    * Then, the attended dialog features and attended image features guide the question attention
+    * Finally, image attention is run again, guided by attended question and attended dialog
+    * The three attended features are concatenated
+    * This is fed to an LSTM to compute the probability of generating each token
+* Teacher forcing, whereby the generator is alternately updated based on discriminator reward and MLE loss
+* While model is mainly generation-based, evaluation is done in retrieval style: rank a set of responses
+* Generator pretrained on dataset, and discriminator pretrained as well
+* The proposed model performs better than previous state-of-the-art (which also used attention)
+  * On recall@k as well as human evaluation
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_8.png" align="top" height="350" ></a>
+## [RubyStar: A Non-Task-Oriented Mixture Model Dialog System](https://arxiv.org/pdf/1711.02781.pdf) [chat]
+##### Huiting Liu, Tao Lin, Hanfei Sun, Weijian Lin, Chih-Wei Chang, Teng Zhong, Alexander Rudnicky
+##### 2017.11
+* Alexa participant, using an ensemble of rule-based, retrieval and generative models
+* NLU / Preprocessing:
+  * Topic detection (6 classes)
+  * Intent analysis (42 classes)
+  * Entity linking links entities to entries in wikipedia
+* NLU followed by a strategies layer, which selects the reply generator based on preprocessing results
+* Order of priority: rule-based, knowledge-based, retrieval-based, generative (seq2seq)
+  * Rule-based: intent templates, backstory, entity-based templates
+  * If no match, the system tries to get a response from Evi (KB QA provided by Amazon)
+  * If even this fails, then retrieval and generative models are employed
+* Context and topic history is tracked
+* Retrieval is based on recent twitter data
+  * Randomly select from twitter posts related to recognized entities
+* Train an SVM classifier to rerank the candidate responses from seq2seq, based on engagement (binary)
+* Alexa user score is used to see how different modules affect quality of bot
+  * Evi is used more in higher rated dialogs
+* Neural generative model is used the most
+* Mean score achieved is less than the MILAbot
+  * Main problems are that the bot is not engaging or coherent
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_9.png" align="top" height="350" ></a>
+## [Examining Cooperation in Visual Dialog Models](https://arxiv.org/pdf/1712.01329.pdf) [chat]
+##### Mircea Mironenco, Dana Kianfar, Ke Tran, Evangelos Kanoulas, Efstratios Gavves
+##### [Torch (official)](https://github.com/danakianfar/Examining-Cooperation-in-VDM)
+##### 2017.12
+* Q-bot and A-bot trained to guess an image through dialog
+* Intervening by replacing image pixels with random noise and caption words with random words
+* Intervening by replacing each token in Q-bot or A-bot utterance with a random one with some probability
+* Intervening by negating yes/no answers of A-bot, and see if Q-bot cooperates
+* Results:
+  * Changing the caption with some probability correlates very well with the final percentile rank
+  * Replacing image with random noise or changing the answer has no effect on performance
+  * Replacing questions has a slightly bigger effect on performance (still minimal)
+* Basically Q-bot relies on the caption at the beginning of the dialog, so there is no cooperation between the bots
