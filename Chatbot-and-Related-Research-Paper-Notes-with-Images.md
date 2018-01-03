@@ -1157,3 +1157,47 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Jaccard index between human and adversarial evaluation is 0.58
   * Adversarial training achieves a much better evaluation score
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_6.png" align="top" height="550" ></a>
+## [Fine Grained Knowledge Transfer for Personalized Task-oriented Dialogue Systems](https://arxiv.org/pdf/1711.04079.pdf) [chat]
+##### Kaixiang Mo, Yu Zhang, Qiang Yang, Pascale Fung
+##### 2017.11
+* Personalized decoder that can transfer phrase-level knowledge between users, while keeping personalized user info intact
+  * With the use of a gate to switch between personal and shared phrases
+* The input to the model is the dialog history, where each word is labeled whether it is personal or general
+* First step of decoding is to compute the control gate based on the encoded sentence and the hidden state of shared and personal RNN
+  * Then compute the next hidden states based on the gate output
+  * Lastly generate the word based on one of the hidden states (given by control gate)
+* Each user is represented by a different decoder RNN
+* Shared and personal component trained together with RL (Reinforce algorithm)
+  * Agent takes a combination of general and personal rewards
+  * Personal rewards when user confirms suggestion of agent
+  * General reward when user provides information about target task
+  * Big general reward when system helps user finish target task
+  * Negative general reward when user rejects to proceed
+  * Shared params updated at each iteration, while personalized params updated based on data collected from corresponding user
+* This decoder is also integrated into the HRED model
+* Model tested in a coffee ordering task setting (very limited dataset)
+* Word-level transfer models perform better than sentence-level transfer
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_7.png" align="top" height="300" ></a>
+## [BBQ-Networks: Efficient Exploration in Deep Reinforcement Learning for Task-Oriented Dialogue Systems](https://arxiv.org/pdf/1711.05715v1.pdf) [chat]
+##### Zachary Lipton, Xiujun Li, Jianfeng Gao, Lihong Li, Faisal Ahmed, Li Deng
+##### 2017.11
+* Problems is that q-learning methods never experience success because of huge action space in dialog
+* Dialog acts are utterances, with informed and requested slot-value pairs
+* State tracker contains a representation of the conversation history and database features
+* Domain is movie-booking with 39 actions (each slot has to actions, inform and request)
+* Per-turn penalty is given, so that dialog is as short as possible
+* In q-learning the optimal, but intractable Q-policy can be approximate with a learned neural network for example (DQN)
+* Bayes-by-backprop: the weights of a neural network are sampled from a gaussain distribution
+  * Learn params by minimizing KL-divergence between variational approximation of the distribution and the posterior
+* Bayes-by-backprop Q-network (BBQN), integrates DQN with bayes-by-backprop networks
+  * The authors use a simple MLP
+  * BBQ network trained with q-learning, and monte carlo sampling is used over the frozen network to generate targets
+  * Targets can also be computed with maximum a posterior (MAP) estimate
+* Variational Information Maximizing Exploration (VIME) can be used in BBQN to encourage unexplored state-action regions
+* Rule-based agents is used to pre-fill replay buffer so that BBQN sees some successful dialogs
+* Representing dialog state with a vector:
+  * One-hot representations of act and slot corresponding to current user action
+  * Act and slot corresponding to last agent action
+  * A bag of slots corresponding to all previously filled slots
+  * Knowledge base counts
+* BBQNs achieve much better performance than DQNs
