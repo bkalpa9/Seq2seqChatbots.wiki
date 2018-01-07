@@ -1274,3 +1274,57 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Replacing image with random noise or changing the answer has no effect on performance
   * Replacing questions has a slightly bigger effect on performance (still minimal)
 * Basically Q-bot relies on the caption at the beginning of the dialog, so there is no cooperation between the bots
+## [Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm](https://arxiv.org/pdf/1712.01815.pdf) [n-c]
+##### David Silver, Thomas Hubert, Julian Schrittwieser, Ioannis Antonoglou, Matthew Lai, Arthur Guez, Marc Lanctot, Laurent Sifre, Dharshan Kumaran, Thore Graepel, Timothy Lillicrap, Karen Simonyan, Demis Hassabis
+##### 2017.12
+* Alphazero learns to play chess, shogi and go entirely by self-play at superhuman level
+* At each step an action vector is outputted representing the probability of each action based on the state, and a scalar value estimating the expected outcome
+* General-purpose Monte-Carlo tree search (MTCS) used
+  * Each search consists of a series of simulated self-play games traversing the tree
+* At the end of each game a reward is given to the neural network policy
+  * Parameters updated to minimize predicted outcome and actual outcome
+  * And to maximize similarity of policy vector to search probabilities
+* Alphazero outperforms best-programs in each game
+  * Trained for less than a day on 5000 TPUs
+* Alphazeros performance scales better with thinking time / move than Stockfish
+## [Why Do Neural Dialog Systems Generate Short and Meaningless Replies? A Comparison between Dialog and Translation](https://arxiv.org/pdf/1712.02250.pdf) [chat]
+##### Bolin Wei, Shuai Lu, Lili Mou, Hao Zhou, Pascal Poupart, Ge Li, Zhi Jin
+##### 2017.12
+* Given a source sequence the conditional distribution of the target sequence has multiple plausible points
+* Mimicking this scenario in MT by shuffling source and target sentences
+* As the percentage of shuffled sentences grows in a dataset so does the bleu score, entropy and length of the output go down, achieving similar values as a dialog system
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712.png" align="top" height="200" ></a>
+## [End-to-End Offline Goal-Oriented Dialog Policy Learning via Policy Gradient](https://arxiv.org/pdf/1712.02838.pdf) [chat]
+##### Li Zhou, Kevin Small, Oleg Rokhlenko, Charles Elkan
+##### 2017.12
+* Define reply generation as an MDP, parameterized by enc-dec
+* Combine on-policy with off-policy policy gradient
+* Two types of rewards:
+  * Utterance-level reward captures quality of generated agent utterance compared with target from training data (with BLEU)
+  * Dialog-level reward captures contribution of reply to achieving dialog goals
+    * Negative reward if an API call is issued too early or too late, and positive reward for correct API call parameters
+* Reward shaping used to give rewards to intermediate actions
+  * Approximate reward based on bleu; last action reward is the true reward
+* Off-policy policy gradient to help with exploration:
+  * Maximize probability of actions in dataset weighted by importance sampling ratios
+* bAbI dialog task 6 dataset
+  * they fed all KB restaurants and attributes into encoder
+  * achieves slightly better performance than baseline
+## [Peephole: Predicting Network Performance Before Training](https://arxiv.org/pdf/1712.03351.pdf) [chat]
+##### Boyang Deng, Junjie Yan, Dahua Lin
+##### 2017.12
+* Encode layers of networks through an LSTM, and predict on validation data
+* Very few types of layers and architectures permitted (limited in scope)
+* The prediction is also conditioned on the number of epochs
+  * Thus the entire learning curve can be predicted
+* CNN layer encoding:
+  * A vector representing the type of layer, kernel width and height and number of channels
+  * Similar to word embeddings the discrete vector is transformed to a continuous one
+* Final prediction is given by an MLP based on concatenation of last LSTM hidden state and the epoch index embedding
+* Block-based generation to acquire training samples
+  * Reasonable architectures constructed based on simple heuristics and skeletons
+  * They only used the accuracy of each network from last epoch for training
+* Trained on CIFAR-10 and MNIST
+* Much better results than previous approaches which relied on at least part of the learning curve
+* As the accuracy of a networks increases the correlation between predicted and actual accuracy becomes better
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712_2.png" align="top" height="200" ></a>
