@@ -1328,3 +1328,17 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Much better results than previous approaches which relied on at least part of the learning curve
 * As the accuracy of a networks increases the correlation between predicted and actual accuracy becomes better
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712_2.png" align="top" height="200" ></a>
+## [Progressive Neural Architecture Search](https://arxiv.org/pdf/1712.00559.pdf) [n-c]
+##### Chenxi Liu, Barret Zoph, Jonathon Shlens, Wei Hua, Li-Jia Li, Li Fei-Fei, Alan Yuille, Jonathan Huang, Kevin Murphy
+##### 2017.12
+* Similar to A*, searching for more and more complex architectures, consisting of cells (these are learned)
+  * Cells consist of blocks that do some convolution operation (8 possible choices) and addition over two input tensors
+  * Set of possible inputs to a block is the set out all previous blocks in that cell, plus final block in previous, and the one before cell
+* Also train an RNN that can predict the reward for any model (validation performance)
+* Progressive learning, starting with cells of only 1 blocks
+  * Use the reward predictor to predict the performance of networks with cells consisting of 2 blocks, and pick K most promising ones, compute actual reward and update predictor based on these, then iteratively use more and more blocks
+* The max number of blocks is five, so in total 1280 models are trained
+* The final best network achieves same performance on CIFAR-10 as the best one from NAS, but fewer networks had to be trained, and initial networks are smaller, so less training time
+* The best network on CIFAR-10 is ported to ImageNet and achieves same performance as previous state-of-the-arts
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712_3.png" align="top" height="250" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712_4.png" align="top" height="300" ></a>
