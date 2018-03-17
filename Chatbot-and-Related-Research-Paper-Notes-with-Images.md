@@ -1342,3 +1342,25 @@ Before starting the list of publications, that I have read and made notes on, I 
 * The best network on CIFAR-10 is ported to ImageNet and achieves same performance as previous state-of-the-arts
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712_3.png" align="top" height="250" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712_4.png" align="top" height="300" ></a>
+## [Deep Neuroevolution: Genetic Algorithms are a Competitive Alternative for Training Deep Neural Networks for Reinforcement Learning](https://arxiv.org/pdf/1712.06567.pdf) [n-c]
+##### Felipe Petroski Such, Vashisht Madhavan, Edoardo Conti, Joel Lehman, Kenneth O. Stanley, Jeff Clune
+##### 2017.12
+* They used the simplest GA, without crossover, and selecting the parent based on elitism
+* They store each parameter vector as a seed, plus the list of random seeds that produce the series of mutations applied to the parameter
+  * This is much more memory efficient, needed for the millions of params of deep nets
+* Novelty search: reward given to agents that perform behavior never seen before (this avoids local optima)
+  * It doesn't get stuck where normal GA would get stuck in the image hard maze problem
+* Atari and human locomotion tasks used to benchmark
+  * GA outperforms DQN and AC3 on some games, but performs worse on others
+* Simple random search also outperforms DQN and AC3 on a few games
+## [Toward Continual Learning for Conversational Agents](https://arxiv.org/pdf/1712.09943.pdf) [chat]
+##### Sungjin Lee
+##### 2017.12
+* Hierarchical encoder used (even the word embeddings are constructed with a character RNN) 
+* Actions are selected based on a projection from the state embedding to the action embeddings
+* With continual learning the total loss function over all tasks has to be minimized
+  * Without access to prior tasks -> leads to catastrophic forgetting
+  * To combat this a modified loss function is used, to preserve the weights learned from prior tasks
+* Small, in-house human-humand and human-computer datasets used
+* Weight transfer alone is not enough, the performance diminishes when switching between two tasks
+  * The elastic loss however performs better
