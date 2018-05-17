@@ -1310,7 +1310,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * bAbI dialog task 6 dataset
   * they fed all KB restaurants and attributes into encoder
   * achieves slightly better performance than baseline
-## [Peephole: Predicting Network Performance Before Training](https://arxiv.org/pdf/1712.03351.pdf) [chat]
+## [Peephole: Predicting Network Performance Before Training](https://arxiv.org/pdf/1712.03351.pdf) [n-c]
 ##### Boyang Deng, Junjie Yan, Dahua Lin
 ##### 2017.12
 * Encode layers of networks through an LSTM, and predict on validation data
