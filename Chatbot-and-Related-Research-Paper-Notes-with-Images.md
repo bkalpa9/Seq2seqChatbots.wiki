@@ -257,6 +257,21 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Beam search is used at training as well to construct sequences, beams are changed when there is a margin violation in the loss of the previous seq 
 * Model pretrained with standard word level cross-entropy, the size of the beam is increased gradually during training and dropout is also used
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1606.png" align="top" height="150" ></a>
+## [InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets](https://arxiv.org/pdf/1606.03657.pdf) [n-c]
+##### Xi Chen, Yan Duan, Rein Houthooft, John Schulman, Ilya Sutskever, Pieter Abbeel
+##### 2016.06
+* GANs are used to learn salient representations in an unsupervised way (like angle/thickness of MNIST digit)
+* Decompose the z noise variable in which the generator is based, into z (incompressible noise) and c (<- this targets the salient features)
+  * c contains several latent variables/factors
+* Information-theoretic regularization in order to cope with trivial c-s
+  * There should be high mutual information (MI) between c and the generator distribution G(z,c)
+  * If it's high that means P_generator(c|x) has small entropy
+  * P(c|x) is approximated with a lower bound of mutual information
+* The approximator and discriminator share parameters, and there is one final fully-connected layer to output the Q(c|x) distribution
+* It is shown that in a regular GAN the lower bound MI is 0, however by training to maximize it goes to maximal MI
+* Three latent variables are used, a categorical one for digit classifying, and two continuous ones for digit rotation and thickness
+  * By varying each latent variable it is shown that it learns meaningful representations
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1606_11.png" align="top" height="300" ></a>
 ## [Deep Reinforcement Learning for Dialogue Generation](https://arxiv.org/pdf/1606.01541.pdf) [chat]
 ##### Jiwei Li, Will Monroe, Alan Ritter, Michel Galley, Jianfeng Gao, Dan Jurafsky
 ##### 2016.06
