@@ -1074,19 +1074,6 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Pretrained on supervised labeled data with cMu^T
 * The nonlinear bandit achieves better performance than a linear one, but the recall@1 is still pretty bad
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711.png" align="top" height="300" ></a>
-## [Customized Nonlinear Bandits for Online Response Selection in Neural Conversation Models](https://arxiv.org/pdf/1711.08493.pdf) [chat]
-##### Bing Liu, Tong Yu, Ian Lane, Ole J. Mengshoel
-##### 2017.11
-* Contextual nonlinear multi-armed retrieval bandit networks in an online setting (feedback from users)
-  * 2 BiLSTMs for encoding context (sequence of utterances) and responses
-  * The vectors produced serve as input to the contextual bandits
-  * Binary reward is collected from user to update the parameters
-* Logistic regression Thompson sampling
-  * Apply an approximation of the reward on selected dimensions of a second order polynomial feature space
-    * Apply sigmoid function on cMu^T
-* Pretrained on supervised labeled data with cMu^T
-* The nonlinear bandit achieves better performance than a linear one, but the recall@1 is still pretty bad
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711.png" align="top" height="300" ></a>
 ## [Plan, Attend, Generate: Planning for Sequence-to-Sequence Models](https://arxiv.org/pdf/1711.10462.pdf) [s2s]
 ##### Francis Dutil, Caglar Gulcehre, Adam Trischler, Yoshua Bengio
 ##### 2017.11
