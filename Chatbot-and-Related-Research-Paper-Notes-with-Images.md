@@ -1380,3 +1380,65 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Small, in-house human-humand and human-computer datasets used
 * Weight transfer alone is not enough, the performance diminishes when switching between two tasks
   * The elastic loss however performs better
+## [Personalizing Dialogue Agents: I have a dog, do you have pets too?](https://arxiv.org/pdf/1801.07243.pdf) [chat]
+##### Saizheng Zhang, Emily Dinan, Jack Urbanek, Arthur Szlam, Douwe Kiela, Jason Weston
+##### 2018.01
+* Dialog dataset constructed by crowdworkers, containing about 160k utterances
+* Each dialog consists of two specific personas finding out information about each other
+* Revised personas are constructed that are similar to original persona, so that models don't simply learn to copy text from the persona into the dialog
+* 4 training scenarios:
+  * Conditioning on no persona, conditioning on one of the personas, and conditioning on both
+* Both ranking and generative models are tested
+* Seq2seq model augmented with a memory network that encodes the profile sentences
+  * During decoding the decoder attends to the profile representation (picture below)
+* Results:
+  * Most models have better hits@1 if persona info is given during training
+  * Revised personas perform worse, since word overlap is more rare, thus it is a harder problem
+  * Based on human evaluation ranking models perform better than generative ones, and persona helps a bit
+    * Also a ranking system trained on opensubtitles achieves much lower performance
+    * Human evaluation has very high variance
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1801.png" align="top" height="250" ></a>
+## [Building a Conversational Agent Overnight with Dialogue Self-Play](https://arxiv.org/pdf/1801.04871.pdf) [chat]
+##### Pararth Shah, Dilek Hakkani-Tur, Gokhan Tür, Abhinav Rastogi, Ankur Bapna, Neha Nayak, Larry Heck
+##### 2018.01
+* Build templates/outlines for goal-oriented dialogue by letting two agents converse with discrete actions
+* The task-specific knowledge is left to the developer
+  * In this work a database querying task is used
+* Two-step process: map the task specification to a set of dialogue outlines, then map each outline to NL
+  * Outlines have annotations, consisting of dialog act and slot-value map
+  * To generate outline a scenario is sampled consisting of user profile and user goals (with slots)
+    * User profile captures verbosity, and other task independent characteristics
+  * Only the annotations are generated which map to a template utterance (rule-based)
+* User simulator agent and system agent is used, which is a finite state machine
+* To map outline to NL crowd workers are used (multiple paraphrases of the same outline)
+* Second round of crowdsourcing used to validate the written utterances
+* Thus a high-quality annotated goal-oriented dataset is constructed
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1801_2.png" align="top" height="280" ></a>
+## [Topic-based Evaluation for Conversational Bots](https://arxiv.org/pdf/1801.03622.pdf) [chat]
+##### Fenfei Guo, Angeliki Metallinou, Chandra Khatri, Anirudh Raju, Anu Venkatesh, Ashwin Ram
+##### 2018.01
+* Topic-breadth and topic-depth
+  * Bot should be able to converse on a variety of topics and it should sustain long and coherent conversations on given topics
+* Deep average networks (DAN) used to train a topic classifier
+  * DAN extended with topic attention table, learning topic-word weights across the vocab, to detect topic-specific keywords
+  * It is trained on internal (big) data annotated with 20-50 topics (1 special category for chit-chat or non-topical utterances)
+* Topic-based metrics:
+  * Depth: the average number of turns on topics
+  * Breadth: histogram based on number of turns the bot talked about different topics across all dialogs
+    * Topic-specific keywords coverage: number of distinct keywords from DAN, on a given topic (more is better)
+* Topic depth shows almost the same correlation as user rating with response error rate (amazon manual utterance evaluation)
+  * Much higher correlation than what avg. dialog length has
+* Topic breadth correlates much worse, however this is expected, it is more complementary to user ratings (to eliminate repetitiveness)
+## [Improving Variational Encoder-Decoders in Dialogue Generation](https://arxiv.org/pdf/1802.02032.pdf) [chat]
+##### Xiaoyu Shen, Hui Su, Shuzi Niu, Vera Demberg
+##### 2018.02
+* A separate CVAE and AE is used, where the CVAE generates the input latent variables to the AE decoder (modelled with RNN)
+* RNN encoder extracts the corresponding latent variable target for each turn, based on which a CVAE is trained to reconstruct it through context-dependent Gaussian noise
+* The CVAE replaces an AED (adversarial enc-dec), thus alternating is needed between the AE phase and the CVAE phase (see images)
+  * In CVAE phase a sample is obtained from the AE by transforming dialog context into continuous embedding and is used as target for max likelihood training (RNN encoder is fixed during this phase because it is from AE)
+  * In AE phase an utterance is encoded to continuous latent variable, and a corresponding one is sampled from CVAE posterior distribution
+* KL divergence constraint added to RNN encoder in AE
+* Scheduled sampling is used to go from ground truth latent variable to noisier one, produced by CVAE
+* Trained on dailydialog, human evaluation gives more fluency than other VAE models
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1802.png" align="top" height="180" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1802_2.png" align="top" height="350" ></a>
