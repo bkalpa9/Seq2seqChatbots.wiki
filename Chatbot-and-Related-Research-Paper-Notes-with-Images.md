@@ -761,6 +761,25 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Attribute-value vocabulary: limiting the vocab leads to better generalization but still doesn't yield compositionality
   * Memoryless A-bot: resetting the state of A-bot at each dialog round and further reducing it's vocab leads to a consistent and compositional language
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_8.png" align="top" height="180" ></a>
+## [Deal or No Deal? End-to-End Learning for Negotiation Dialogues](https://arxiv.org/pdf/1706.05125.pdf) [chat]
+##### Mike Lewis, Denis Yarats, Yann N. Dauphin, Devi Parikh, Dhruv Batra
+##### 2017.06
+* Dataset constructed (6k dialogs) with Mturk task, where humans are given items to negotiate, who gets what
+  * The items' values are not the same for the 2 participants
+  * Same task for agents, where they get a reward if they reach an agreement
+* First a seq2seq is trained to generate the dialog given the input items and values (goal)
+  * There is an input encoder RNN, a dialog generator RNN
+  * After dialog is generated an output RNN predicts the output agreement (who gets what), based on input goal and dialog
+* After pretraining with SL, self-play is used, but one agent is fixed, since training both led to divergence from human language
+  * During RL, the dialog generator acts both as encoder for the other agent's utterance and as response generator
+* Rollout is used for a better decoding tactic
+  * Agents rollout several utterances until the end of the dialog, and select the utterance that gets highest reward
+* After each RL update an SL update is made
+* Evaluation with humans show that the simple SL model learns to agree more times, but doesn't get an optimal solution as many times as the RL model using rollouts
+  * RL+ROLLOUTS negotiates harder, resulting in more turns
+* Evaluation with an SL agent is much better than with humans, meaning that the RL agent overfitted to the SL agent scenario
+* They take inspiration from alphago, and propose to scale tree search to dialog modelling as future work
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_10.png" align="top" height="200" ></a>
 ## [DeepProbe: Information Directed Sequence Understanding and Chatbot Design via Recurrent Neural Networks](https://arxiv.org/pdf/1707.05470.pdf) [chat]
 ##### Zi Yin, Keng-hao Chang, Ruofei Zhang
 ##### 2017.07
@@ -1516,3 +1535,97 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Distinct measures the diversity of the responses
 * DialogWAE with gaussian mixture prior network outperforms all previous models, and also generates much longer responses
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805.png" align="top" height="150" ></a>
+## [Reinforcing Coherence for Sequence to Sequence Model in Dialogue Generation](http://www.bigdatalab.ac.cn/~junxu/publications/IJCAI2018-DialogueGen.pdf) [chat]
+##### Hainan Zhang, Yanyan Lan, Jiafeng Guo, Jun Xu, Xueqi Cheng
+##### 2018.05
+* Problem with generic responses in seq2seq is analyzed
+* The objective of seq2seq is the same as minimizing KL divergence between predicted and true probability
+  * However this doesn't penalize enough the common responses where predicted prob. is high and true prob. is low
+* Use coherence between reply and input to estimate true prob.
+  * Cosine sim., pretrained matching models,
+  * And dual-learning agents: 2 seq2seq models
+    * First agent generates response, second agent calculates coherence and sends it to first agent
+    * Then this is repeated for the second agent as well
+* Coherence model is the reward function in an RL setting
+* For dual learning, the agents get the reward from each other
+* Slightly outperform baseline seq2seq and mmi, and adversarial seq2seq on both quantitative and human evaluation
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805_1.png" align="top" height="150" ></a>
+## [Learning to Ask Questions in Open-domain Conversational Systems with Typed Decoders](https://arxiv.org/pdf/1805.04843.pdf) [chat]
+##### Yansen Wang, Chenyi Liu, Minlie Huang, Liqiang Nie
+##### 2018.05
+* 3 types of words are identified: interrogative, topic, ordinary
+  * At decoding first a type distribution is estimated
+* Soft typed decoder estimates three type-specific generation distributions over the vocab.
+* Hard typed decoder uses gumbel-softmax to approximate argmax of the predicted types
+  * Words are pre-classified in types for each input, and only words of the highest prob. type are generated (not over whole vocab.)
+* Significantly better on the distinct unigrams and bigrams metric than baseline seq2seq
+  * Also much higher relevant topic word ratio in responses
+* Also much better according to human evaluation
+* Hard typed outperformed soft typed significantly
+* Error distribution analysis shows that errors fall in 3 categories almost evenly: no topic word, wrong topics, wrong word type
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805_2.png" align="top" height="200" ></a>
+## [Multi-turn Dialogue Response Generation in an Adversarial Learning Framework](https://arxiv.org/pdf/1805.11752.pdf) [chat]
+##### Oluwatobi O. Olabiyi, Alan Salimov, Anish Khazane, Erik T. Mueller
+##### 2018.05
+* HRED (with attention) + GAN, trained with teacher forcing
+* MLE loss is also added to the loss function of the generator
+* There is a noise injected to the decoder of HRED, which assures that the model is not deterministic
+* Discriminator is a BiRNN on top of the same context RNN from the HRED generator network
+* At generation a list of responses is generated and ranked by the discriminator
+* Outperforms VHRED in automatic metrics, but no human evaluation is given
+* Depending on the dataset word or utterance level noise results in better performance
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805_3.png" align="top" height="270" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805_4.png" align="top" height="250" ></a>
+## [Zero-Shot Dialog Generation with Cross-Domain Latent Actions](https://arxiv.org/pdf/1805.04803.pdf) [chat]
+##### Tiancheng Zhao, Maxine Eskenazi
+##### 2018.05
+* Dialog model that can generalize across domains from only a description of the domain
+* Description is made up of seed responses in the domain, and annotations of these (dialog acts)
+* Alternate between two losses during training
+  * Optimize to make seed response representation close to its annotation representation
+  * Optimize to make context representation close to response representation
+* HRE is used for context encoding, and the utterance encoder part is the same for seed response encoding (reused)
+* Model evaluated on synthetic restaurant data performs much better than standard seq2seq with copy
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805_5.png" align="top" height="210" ></a>
+## [Towards Explainable and Controllable Open Domain Dialogue Generation with Dialogue Acts](https://arxiv.org/pdf/1807.07255.pdf) [chat]
+##### Can Xu, Wei Wu, Yu Wu
+##### 2018.07
+* Dialogs are annotated with dialog acts
+  * 2 high level: context switch and context maintain
+  * For each high level, 3 low levels: statement, question, answer
+* From the data it is concluded that context switch and questions are important to make a dialog longer
+* A dialog act classifier is learned based on the manual annotations
+  * HRE encodes the dialog, and MLP at the end predicts dialog act probabilities for next uttrerance
+  * Achieves 70% accuracy, it is employed to classify all dialog data
+* For the dialog model, the dialog act classifier is also trained (policy network), together with the response generator
+  * Response generator is not hierarchical however, its inputs are the last two utterances and the predicted dialog act
+* After training the dialog model with supervised learning, they only train further the policy network with self-play reinforcement learning
+  * Reward is the dialog length, and response relevance
+  * Response relevance is a trained (with negative sampling) LSTM model estimating the relevance between response and a context
+  * Dialogs are terminated if the utterances are repetative or a length limit is reached
+* Performance of the SL and RL model is better (than VHRED, RL-S2S baselines) only according to distinct metric
+  * Also much better according to human evaluation, RL model is either very good or very bad, while SL is more average
+  * Also longer average dialog length than RL-S2S, both in machine-machine and human-machine setting
+* The predicted dialog acts give very nice interpretability and controllability over the generated dialog
+  * Context switch replies are generally longer than context maintain
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1807.png" align="top" height="300" ></a>
+## [Why Do Neural Response Generation Models Prefer Universal Replies?](https://arxiv.org/pdf/1808.09187.pdf) [chat]
+##### Bowen Wu, Nan Jiang, Zhifeng Gao, Suke Li, Wenge Rong, Baoxun Wang
+##### 2018.08
+* The target probability in response generation can be decomposed to 2 probabilities
+  * First a set of suitable words has to be found
+  * Then this set of words has to be ordered to form a response
+* Analysing the 2 probabilities
+  * The set of words probability leads to optimizing for high frequency words from set of replies to given input
+  * The word ordering probability just acts as a language model (basically independent from input)
+* A new loss is proposed, where there is a term trying to minimise the logprob of a randomly sampled negative response (not given to query)
+  * This is considered more as a regularization than standard loss function
+* Slightly better than the simple seq2seq according to human evaluation and distinct metric
+## [Aiming to Know You Better Perhaps Makes Me a More Engaging Dialogue Partner](https://arxiv.org/pdf/1808.07104.pdf) [chat]
+##### Yury Zemlyanskiy, Fei Sha
+##### 2018.08
+* The chatbot's goal is to choose utterances that elicit responses from the other agent which increase its understanding of it
+* There is a group of personality traits and the chatbot has to minimize so that it arrives to a set which characterizes the other agent
+* Maximize mutual information between dialog and revealed personality (discovery score)
+* Rerank beam search samples based on discovery score
+* Discovery score improves the engagingness of the chatbot in human evaluation
