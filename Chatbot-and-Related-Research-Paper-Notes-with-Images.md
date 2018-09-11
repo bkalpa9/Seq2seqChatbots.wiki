@@ -1491,7 +1491,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1804_3.png" align="top" height="500" ></a>
 ## [Unsupervised Discrete Sentence Representation Learning for Interpretable Neural Dialog Generation](https://arxiv.org/pdf/1804.08069.pdf) [chat]
 ##### Tiancheng Zhao, Kyusong Lee, Maxine Eskenazi
-##### [PyTorch](https://github.com/snakeztc/NeuralDialog-LAED)
+##### [PyTorch (official)](https://github.com/snakeztc/NeuralDialog-LAED)
 ##### 2018.04
 * VAE based approach, but latent variable is a set discrete variables
   * This latent variables should capture salient features about the response, and be independent of the context
@@ -1558,7 +1558,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805_1.png" align="top" height="150" ></a>
 ## [Learning to Ask Questions in Open-domain Conversational Systems with Typed Decoders](https://arxiv.org/pdf/1805.04843.pdf) [chat]
 ##### Yansen Wang, Chenyi Liu, Minlie Huang, Liqiang Nie
-##### [Tensorflow](https://github.com/victorywys/Learning2Ask_TypedDecoder)
+##### [Tensorflow (official)](https://github.com/victorywys/Learning2Ask_TypedDecoder)
 ##### 2018.05
 * 3 types of words are identified: interrogative, topic, ordinary
   * At decoding first a type distribution is estimated
@@ -1585,7 +1585,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805_4.png" align="top" height="250" ></a>
 ## [Zero-Shot Dialog Generation with Cross-Domain Latent Actions](https://arxiv.org/pdf/1805.04803.pdf) [chat]
 ##### Tiancheng Zhao, Maxine Eskenazi
-##### [PyTorch](https://github.com/snakeztc/NeuralDialog-ZSDG)
+##### [PyTorch (official)](https://github.com/snakeztc/NeuralDialog-ZSDG)
 ##### 2018.05
 * Dialog model that can generalize across domains from only a description of the domain
 * Description is made up of seed responses in the domain, and annotations of these (dialog acts)
