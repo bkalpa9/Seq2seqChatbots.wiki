@@ -763,6 +763,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_8.png" align="top" height="180" ></a>
 ## [Deal or No Deal? End-to-End Learning for Negotiation Dialogues](https://arxiv.org/pdf/1706.05125.pdf) [chat]
 ##### Mike Lewis, Denis Yarats, Yann N. Dauphin, Devi Parikh, Dhruv Batra
+##### [PyTorch (official)](https://github.com/facebookresearch/end-to-end-negotiator)
 ##### 2017.06
 * Dataset constructed (6k dialogs) with Mturk task, where humans are given items to negotiate, who gets what
   * The items' values are not the same for the 2 participants
@@ -987,6 +988,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_10.png" align="top" height="450" ></a>
 ## [Dynamic Evaluation of Neural Sequence Models](https://arxiv.org/pdf/1709.07432.pdf) [s2s]
 ##### Ben Krause, Emmanuel Kahembwe, Iain Murray, Steve Renals
+##### [PyTorch (official)](https://github.com/benkrause/dynamic-evaluation)
 ##### 2017.09
 * Adapting the parameters of a model during the generation of a sequence at test time
   * To better capture the slightly different probability distribution
@@ -1111,6 +1113,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_2.png" align="top" height="350" ></a>
 ## [Unsupervised Machine Translation Using Monolingual Corpora Only](https://arxiv.org/pdf/1711.00043.pdf) [s2s]
 ##### Guillaume Lample, Ludovic Denoyer, Marc’Aurelio Ranzato
+##### [PyTorch](https://github.com/Mrpatekful/ptranslate)
 ##### 2017.11
 * Build a common latent space between two languages with a single autoencoder seq2seq (with different vocab)
 * For translation the encoded sentence is decoded from the latent representation with the other language's decoder
@@ -1131,6 +1134,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_4.png" align="top" height="300" ></a>
 ## [Classical Structured Prediction Losses for Sequence to Sequence Learning](https://arxiv.org/pdf/1711.04956.pdf) [s2s]
 ##### Sergey Edunov, Myle Ott, Michael Auli, David Grangier, Marc’Aurelio Ranzato
+##### [PyTorch (official)](https://github.com/pytorch/fairseq/tree/classic_seqlevel)
 ##### 2017.11
 * Seq2seq models used are 1D convolutional and recurrent as well (with attention)
 * Token-level loss functions:
@@ -1352,6 +1356,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712_2.png" align="top" height="200" ></a>
 ## [Progressive Neural Architecture Search](https://arxiv.org/pdf/1712.00559.pdf) [n-c]
 ##### Chenxi Liu, Barret Zoph, Jonathon Shlens, Wei Hua, Li-Jia Li, Li Fei-Fei, Alan Yuille, Jonathan Huang, Kevin Murphy
+##### [PyTorch (official)](https://github.com/chenxi116/PNASNet.pytorch) [Tensorflow (official)](https://github.com/chenxi116/PNASNet.TF) [Tensorflow (official)](https://github.com/tensorflow/models/blob/master/research/slim/nets/nasnet/pnasnet.py)
 ##### 2017.12
 * Similar to A*, searching for more and more complex architectures, consisting of cells (these are learned)
   * Cells consist of blocks that do some convolution operation (8 possible choices) and addition over two input tensors
@@ -1404,7 +1409,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 ## [Personalizing Dialogue Agents: I have a dog, do you have pets too?](https://arxiv.org/pdf/1801.07243.pdf) [chat]
 ##### Saizheng Zhang, Emily Dinan, Jack Urbanek, Arthur Szlam, Douwe Kiela, Jason Weston
 ##### 2018.01
-* Dialog dataset constructed by crowdworkers, containing about 160k utterances
+* [Dialog dataset](https://github.com/facebookresearch/ParlAI/tree/master/projects/personachat) constructed by crowdworkers, containing about 160k utterances
 * Each dialog consists of two specific personas finding out information about each other
 * Revised personas are constructed that are similar to original persona, so that models don't simply learn to copy text from the persona into the dialog
 * 4 training scenarios:
@@ -1433,7 +1438,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * User simulator agent and system agent is used, which is a finite state machine
 * To map outline to NL crowd workers are used (multiple paraphrases of the same outline)
 * Second round of crowdsourcing used to validate the written utterances
-* Thus a high-quality annotated goal-oriented dataset is constructed
+* Thus a high-quality annotated goal-oriented [dataset is constructed](https://github.com/google-research-datasets/simulated-dialogue)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1801_2.png" align="top" height="280" ></a>
 ## [Topic-based Evaluation for Conversational Bots](https://arxiv.org/pdf/1801.03622.pdf) [chat]
 ##### Fenfei Guo, Angeliki Metallinou, Chandra Khatri, Anirudh Raju, Anu Venkatesh, Ashwin Ram
@@ -1486,6 +1491,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1804_3.png" align="top" height="500" ></a>
 ## [Unsupervised Discrete Sentence Representation Learning for Interpretable Neural Dialog Generation](https://arxiv.org/pdf/1804.08069.pdf) [chat]
 ##### Tiancheng Zhao, Kyusong Lee, Maxine Eskenazi
+##### [PyTorch](https://github.com/snakeztc/NeuralDialog-LAED)
 ##### 2018.04
 * VAE based approach, but latent variable is a set discrete variables
   * This latent variables should capture salient features about the response, and be independent of the context
@@ -1552,6 +1558,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805_1.png" align="top" height="150" ></a>
 ## [Learning to Ask Questions in Open-domain Conversational Systems with Typed Decoders](https://arxiv.org/pdf/1805.04843.pdf) [chat]
 ##### Yansen Wang, Chenyi Liu, Minlie Huang, Liqiang Nie
+##### [Tensorflow](https://github.com/victorywys/Learning2Ask_TypedDecoder)
 ##### 2018.05
 * 3 types of words are identified: interrogative, topic, ordinary
   * At decoding first a type distribution is estimated
@@ -1578,6 +1585,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1805_4.png" align="top" height="250" ></a>
 ## [Zero-Shot Dialog Generation with Cross-Domain Latent Actions](https://arxiv.org/pdf/1805.04803.pdf) [chat]
 ##### Tiancheng Zhao, Maxine Eskenazi
+##### [PyTorch](https://github.com/snakeztc/NeuralDialog-ZSDG)
 ##### 2018.05
 * Dialog model that can generalize across domains from only a description of the domain
 * Description is made up of seed responses in the domain, and annotations of these (dialog acts)
