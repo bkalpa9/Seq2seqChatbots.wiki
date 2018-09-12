@@ -1,5 +1,5 @@
 # Welcome to the Seq2seqChatbots wiki!
 
-#### Check the [paper](https://tdk.bme.hu/VIK/DownloadPaper/asdad) that I've written on deep learning based chatbots, based on my notes in this wiki.
+#### Check the [paper](https://tdk.bme.hu/VIK/DownloadPaper/asdad) that I've written on deep learning based chatbots, based on my notes in this wiki. Also check the follow-up [paper](https://www.researchgate.net/publication/327594109_Making_Chatbots_Better_by_Training_on_Less_Data), where I research a new way to make open-domain chatbots better.
 #### [Chatbot and Related Research Paper Notes with Images](https://github.com/ricsinaruto/Seq2seqChatbots/wiki/Chatbot-and-Related-Research-Paper-Notes-with-Images) page contains my notes on over 100 publications in the fields related to conversational agents.
 #### [Limitations of Current Chatbot Models and Proposals & Ideas Towards Solving the Issues](https://github.com/ricsinaruto/Seq2seqChatbots/wiki/Limitations-of-Current-Chatbot-Models-and-Proposals-&-Ideas-Towards-Solving-the-Issues) page contains my own thoughts about the current state of chatbot research. (Since I have written this my thoughts and goals have shifted somewhat, because I have a more completed understanding of the issues mentioned, and also better ideas to remedy them. I will update this page as soon as I can.)
