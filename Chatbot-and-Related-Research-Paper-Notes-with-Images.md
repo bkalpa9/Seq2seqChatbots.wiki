@@ -1637,3 +1637,14 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Maximize mutual information between dialog and revealed personality (discovery score)
 * Rerank beam search samples based on discovery score
 * Discovery score improves the engagingness of the chatbot in human evaluation
+## [Generating More Interesting Responses in Neural Conversation Models with Distributional Constraints](https://arxiv.org/pdf/1809.01215.pdf) [chat]
+##### Ashutosh Baheti, Alan Ritter, Jiwei Li, and Bill Dolan
+##### [Pytorch (official)](https://github.com/abaheti95/DC-NeuralConversation)
+##### 2018.09
+* Models trained to maximize conditional likelihood assign low probability to content words compared to function words
+* A topic constraint is added to the training objective
+  * A random variable is defined over topics, and the probability of this variable given the source, and the prob. given the output has to be similar (dot product)
+  * HMM-LDA model is used to estimate topic probability distribution given a sentence (word-wise, so it works with beam search)
+* A semantic constraint is added, so that the source and output have to be similar (dot product)
+  * Arora et al., SIF average word embedding used
+- Adding MMI to these constraints results in the best performance on diversity measuring metrics, and also human evaluation for content richness
