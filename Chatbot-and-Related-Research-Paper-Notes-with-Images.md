@@ -1648,3 +1648,72 @@ Before starting the list of publications, that I have read and made notes on, I 
 * A semantic constraint is added, so that the source and output have to be similar (dot product)
   * Arora et al., SIF average word embedding used
 - Adding MMI to these constraints results in the best performance on diversity measuring metrics, and also human evaluation for content richness
+## [Adversarial Over-Sensitivity and Over-Stability Strategies for Dialogue Models](https://arxiv.org/pdf/1809.02079.pdf) [chat]
+##### Tong Niu, Mohit Bansal
+##### 2018.09
+* Should-not-change attack
+  * Random swap: swap adjacent words
+  * Stopword dropout
+  * Data-level paraphrasing: only change words by their synonims
+  * Generative-level paraphrasing: sentence-level paraphrase using neural networks
+  * Grammar errors: introduce real grammar errors based on huge corpus
+* Should-change attack
+  * Negate the root verb, change verbs
+  * Adjectives or adverbs to their antonyms
+  * Turn utterances to random
+  * Turn utterances to random but keep entities
+  * Turn only entities to random
+* 3 types of training: train with normal data, evaluate on advers attacks, train with advers attack evaluate on advers attacks, train with advers attacks evaluate on normal data
+  * For training on should-change attacks, use max-margin loss together with maximum likelihood
+* VHRED and RL model are generally not robust to the attacks, and training on adversarial data makes them more robust
+## [Training Millions of Personalized Dialogue Agents](https://arxiv.org/pdf/1809.01984.pdf) [chat]
+##### Pierre-Emmanuel Mazare, Samuel Humeau, Martin Raison, Antoine Bordes
+##### 2018.09
+* From the huge reddit dump, they create personas using a profile's sentences that are about themselves
+* Dataset is constructed only as single turn
+* A retrieval model is used, and there is a separate persona and input encoder
+* Conditioning on personas clearly improves the recall metric
+* Transformer model achieves best performance
+* First training on the reddit data and then finetuning on persona-chat is much better than just training on persona-chat
+## [Generating Informative and Diverse Conversational Responses via Adversarial Information Maximization](https://arxiv.org/pdf/1809.05972.pdf) [chat]
+##### Yizhe Zhang, Michel Galley, Jianfeng Gao, Zhe Gan, Xiujun Li, Chris Brockett, Bill Dolan
+##### 2018.09
+* Adversarial training to improve diversity
+* Variational information maximization to regularize the adversarial learning, and boost informativeness
+* A backward model is used to calculate this variational lower bound over the mutual information
+* CNN encoder is used, and its output is fed into LSTM decoder together with a random noise vector
+* Soft-argmax is used to make it differentiable, and to be able to use deterministic policy gradient
+* For the discriminator, the source, the target and the generated response are all projected to the same space (learned embedding)
+  * Cosine similarity between projected S,T and S,T' is computed
+* Generator tries to minimize difference between projected S,T and S,T', while discriminator tries to maximize it
+* Evaluation metrics are BLEU, the 3 embedding-based and the two distinct metrics, and an entropy metric
+* On all of them the AIM is better than a seq2seq-MMI baseline and a GAN baseline
+* According to human evaluation the AIM is better in informativeness than MMI, but on par in relevance
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1809.png" align="top" height="300" ></a>
+## [Better Conversations by Modeling, Filtering, and Optimizing for Coherence and Diversity](https://arxiv.org/pdf/1809.06873.pdf) [chat]
+##### Xinnuo Xu, Ondrej Dusek, Ioannis Konstas, Verena Rieser
+##### [Pytorch (official)](https://github.com/XinnuoXu/CVAE_Dial)
+##### 2018.09
+* Latent variable based on context and based on coherence
+* Context gate to control the reliance on context or already generated response
+  * This is dependent on coherence variable
+  * But this coherence is computed based on dataset and fixed (better results than using the true coherence for each example)
+* Coherence measure: Cosine distance of source and response with stop word filtering
+* Base model is a cVAE
+  * One of the losses is to minimize KL between prior and posterior network
+  * This is why we can the z conditioned on prior at inference the same way as it would be on the posterior
+* The original opensubs corpus is used, and a filtered version where they filter based on the coherence of source-response pairs
+* The coherence based data filtering improves results across all metrics
+* CVAE generally outperforms baseline seq2seq across metrics (BLUE, and distinct and coherence metrics)
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1809_2.png" align="top" height="210" ></a>
+## [Talking to myself: self-dialogues as data for conversational agents](https://arxiv.org/pdf/1809.06641.pdf) [chat]
+##### Joachim Fainberg, Ben Krause, Mihai Dobre, Marco Damonte, Emmanuel Kahembwe, Daniel Duma, Bonnie Webber, Federico Fancellu
+##### 2018.09
+* [Dataset](https://github.com/jfainberg/self_dialogue_corpus) available
+* 25000 self-dialogues collected from Mturk on several categories
+* The dialogues are shown to be of high quality
+## [Neural Approaches to Conversational AI](https://arxiv.org/pdf/1809.08267.pdf) [chat]
+##### Jianfeng Gao, Michel Galley, Lihong Li
+##### 2018.09
+* 70 page long paper, which offers a good in-depth introduction to the many aspects of conversational AI as a field.
+* **Abstract**: The present paper surveys neural approaches to conversational AI that have been developed in the last few years. We group conversational systems into three categories: (1) question answering agents, (2) task-oriented dialogue agents, and (3) chatbots. For each category, we present a review of state-of-the-art neural approaches, draw the connection between them and traditional approaches, and discuss the progress that has been made and challenges still being faced, using specific systems and models as case studies.
