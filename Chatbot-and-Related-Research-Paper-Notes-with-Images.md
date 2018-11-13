@@ -1717,3 +1717,46 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### 2018.09
 * 70 page long paper, which offers a good in-depth introduction to the many aspects of conversational AI as a field.
 * **Abstract**: The present paper surveys neural approaches to conversational AI that have been developed in the last few years. We group conversational systems into three categories: (1) question answering agents, (2) task-oriented dialogue agents, and (3) chatbots. For each category, we present a review of state-of-the-art neural approaches, draw the connection between them and traditional approaches, and discuss the progress that has been made and challenges still being faced, using specific systems and models as case studies.
+## [Contextual Topic Modeling for Dialog Systems](https://arxiv.org/pdf/1810.08135.pdf) [chat]
+##### Chandra Khatri, Rahul Goel, Behnam Hedayatnia, Angeliki Metanillou, Anushree Venkatesh, Raefer Gabriel, Arindam Mandal
+##### 2018.10
+* Data from 2017 alexa prize is annotated with dialog acts and topics
+  * Keywords useful for determining topic are also labeled
+* Dialogs are also rated by humans for coherence and engagement (based on 4 yes-no questions about the dialog)
+* Topical depth (number of consecutive on-topic utterances) highly correlated with coherence and engagement
+* CDAN and CADAN, models extending the originals with context
+  * Either average of utterances is used or dialog acts as context
+* BiLSTM performs best (classification accuracy) with added context and dialog acts
+* Context extended ADAN performs best for keyword detection
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1810.png" align="top" height="220" ></a>
+## [Automatic Evaluation of Neural Personality-based Chatbots](https://arxiv.org/pdf/1810.00472.pdf) [chat]
+##### Yujie Xing, Raquel Fernandez
+##### 2018.10
+* Li et al. Persona model modified to work with personality types (OCEAN score for 5 types)
+* Ocean score for each speaker is computed based on a number of utterances from that speaker
+* Pretraining on opensubs, because the tv-series dataset used is only 100k samples
+* Sample utterances are computed for each personality on a test set
+* The Ocean score is able to distinguish somewhat well between personalities (60%)
+* Baseline model achieves only 0.16 F1
+* Original persona model achieves better distinguishability than the personality model (normal)
+  * They are both higher than baseline
+* The personalities can be interpolated between the 5 types and if extremes are used 0.53 F1 can be achieved
+## [NEXUS Network: Connecting the Preceding and the Following in Dialogue Generation](https://arxiv.org/pdf/1810.00671.pdf) [chat]
+##### Hui Su, Xiaoyu Shen, Wenjie Li, Dietrich Klakow
+##### 2018.10
+* Response should connect context history and future responses
+  * Achieve this by maximizing MMI of current utterance with both past and future contexts
+* Replace utterance with continuous code space learned from the whole dialog flow
+  * Follow gaussian distribution
+* Dialog history and future encoded with hierarchical rnn
+  * MLP on top to estimate gaussian mean and covarianve
+* Based on history and code space the decoder computes output
+* At test time the code space is sampled based on only the history (prior distribution)
+  * Use variational inference to maximize variational lower bound
+* Better than VHRED baseline in automatic metrics and human evaluation as well
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1810_2.png" align="top" height="250" ></a>
+## [MultiWOZ - A Large-Scale Multi-Domain Wizard-of-Oz Dataset for Task-Oriented Dialogue Modelling](https://arxiv.org/pdf/1810.00671.pdf) [chat]
+##### Paweł Budzianowski, Tsung-Hsien Wen, Bo-Hsiang Tseng, Inigo Casanueva, Stefan Ultes, Osman Ramadan, Milica Gasic
+##### 2018.10
+* 10k task-oriented annotated dialogs
+* [Dataset](http://dialogue.mi.eng.cam.ac.uk/index.php/corpus/)
