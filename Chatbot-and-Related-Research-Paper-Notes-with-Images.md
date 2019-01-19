@@ -1760,3 +1760,38 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### 2018.10
 * 10k task-oriented annotated dialogs
 * [Dataset](http://dialogue.mi.eng.cam.ac.uk/index.php/corpus/)
+## [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/pdf/1810.04805.pdf) [s2s]
+##### Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova
+##### [Tensorflow (official)](https://github.com/google-research/bert)
+##### 2018.10
+* Model is the encoder part of a normal Transformer
+* Masked language model: mask some words in a sentence and predict these based on the others
+* 3-way masking: sometimes mask the word, sometimes replace it with a random word and sometimes keep the original word
+* Also pre-train the model for next sentence prediction:
+  * Half the time a sentence is the true next sentence, and half the time it is random
+    * Model has to predict a binary label
+* For classification fine-tuning just a classification layer is added, and all paramters are finetuned
+* For other types of tasks specific finetuning layers are added
+* It beats previous SOTA an all GLUE tasks
+* Extensive ablation study is conducted for pre-training type, number of steps and model size
+## [The RLLChatbot: a solution to the ConvAI challenge](https://arxiv.org/pdf/1811.02714.pdf) [chat]
+##### Nicolas Gontier, Koustuv Sinha, Peter Henderson, Iulian Serban, Michael Noseworthy, Prasanna Parthasarathi, Joelle Pineau
+##### 2018.11
+* They have some new dataset, but no link yet
+* Ensemble model with a ranker that ranks generated responses, and then select one to output
+  * Generative, retrieval and rule-based systems
+  * Neural question generator generates a question based on the news article
+* The dataset has a news article at the beginning of a dialog, which the dialog should be about
+* Supervised scoring:
+  * Predict human vote (from dataset) based on conversation history
+  * There are many different features used for this classifier
+  * Classifier achieves 64% accuracy
+* RL based scorer:
+  * Estimate the q-value of a response (expected reward after a response)
+  * Reward is a weighted version of the vote signal
+  * Deep q-network used
+* Since supervised scorer is not that good mainly a set of designed rules are used to select a response during the dialog
+* Data was also collected by the user selecting the best response among candidates
+  * With this data the supervised scorer proved best with a policy of choosing the response with highest score
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811.png" align="top" height="250" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811_2.png" align="top" height="200" ></a>
