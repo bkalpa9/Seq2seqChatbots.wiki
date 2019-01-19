@@ -1795,3 +1795,69 @@ Before starting the list of publications, that I have read and made notes on, I 
   * With this data the supervised scorer proved best with a policy of choosing the response with highest score
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811.png" align="top" height="250" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811_2.png" align="top" height="200" ></a>
+## [Neural Response Ranking for Social Conversation: A Data-Efficient Approach](https://arxiv.org/pdf/1811.00967.pdf) [chat]
+##### Igor Shalyminov, Ondřej Dušek, Oliver Lemon
+##### [Tensorflow (official)](https://github.com/WattSocialBot/alana_learning_to_rank)
+##### 2018.11
+* Dataset from the 2017 Alexa prize
+  * Length correlates somewhat more with positive feedback than negative feedback
+  * Length correlates poorly with user rating
+* Ranker takes as input previous utterances and other features like sentiment and names
+  * MLP at the end outputs rating (or dialog length)
+* Evaluation is done with sentiment analysis, to check goodness of replies against a set of positive replies
+  * How well can the ranker distinguish between positive and negative replies
+* Training with dialog length achieves slightly better performance than user rating (at a sufficiently big dataset size)
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811_3.png" align="top" height="270" ></a>
+## [Generating Multiple Diverse Responses for Short-Text Conversation](https://arxiv.org/pdf/1811.05696.pdf) [chat]
+##### Jun Gao, Wei Bi, Xiaojiang Liu, Junhui Li, Shuming Shi
+##### [Pytorch (official)](https://ai.tencent.com/ailab/nlp/dialogue.html)
+##### 2018.11
+* Generate a set of responses for each input (bag of instances)
+* Latent space consisting of the vocabulary, from which to sample a word based on which the reply should be
+* Model consists of a latent word inference and a response generation network
+  * Response generator encodes the input and sampled words to generate a set of responses
+  * Use the minimum of individual losses of responses as overall loss
+* Pretrain the latent word inference network on keyword extraction task
+* Pretrain generator network using top 1 inferred latent word
+* Then jointly train them, using RL for the word inference network, and backprop for the generator
+* Only sample from a smaller set of words (specified for each input), because of huge latent space
+* The proposed model is much better according to human evaluation than S2S and CVAE baselines
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811_4.png" align="top" height="250" ></a>
+## [Wizard of Wikipedia: Knowledge-Powered Conversational agents](https://arxiv.org/pdf/1811.01241.pdf) [chat]
+##### Emily Dinan, Stephen Roller, Kurt Shuster, Angela Fan, Michael Auli, Jason Weston
+##### 2018.11
+* Dataset constructed where there is a wizard and an apprentice
+  * They have to talk about some topics, but the wizard has access to relevant wikipedia articles
+  * The relevant wikipedia article retrieval model is a simple fixed model
+  * The wizard chooses a relevant article and sentence to his/her response (which will be used in the dataset)
+* Input is the initial topic and the utterances so far
+  * Plus the retrieved sentences from wikipedia are attended to with a Transformer
+  * The top knowledge sentence based on attention is selected, and further encoded together with the dialog context
+* Cross-entropy loss extended with a term to select the sentence from the articles which the annotator also selected
+* Transformer achieves a 25 R@1 for finding the correct knowledge sentence (better than MemNet)
+* The Transformer is both used in a retrieval and generative dialog setting:
+  * Using the gold or predicted knowledge greatly improves performance for retrieval and generative models, and using gold knowledge is better
+* The two-stage generative transformer is better with predicted knowledge, while the end-to-end is better with gold knowledge
+* Pretraining on reddit improved the performance everywhere
+* According to human score retrieval transformer is better than generative, but generative gains bigger relative improvement from using wikipedia knowledge
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811_5.png" align="top" height="150" ></a>
+## [Importance of a Search Strategy in Neural Dialogue Modelling](https://arxiv.org/pdf/1811.00907.pdf) [chat]
+##### Ilya Kulikov, Alexander H. Miller, Kyunghyun Cho, Jason Weston
+##### 2018.11
+* Comparing greedy, beam, and iterative beam search
+* Iterative beam search:
+  * Run more beam searches, but exclude prior hypotheses, by setting their score to negative infinity
+  * Thus the candidates are guaranteed to be dissimilar
+* A ranking term is added to the loss function (ranking negative responses lower)
+  * Iterative beam search is best according to full length human dialog evaluation
+## [A Study on Dialogue Reward Prediction for Open-Ended Conversational Agents](https://arxiv.org/pdf/1812.00350.pdf) [chat]
+##### Heriberto Cuayáhuitl, Seonghan Ryu, Donghyeon Lee, Jihie Kim
+##### 2018.12
+* Automatically derive dialog rewards for a dialog dataset
+  * Positive reward if the response is in the dataset, negative to randomly sampled responses
+  * Reward for the dialog is sum of all rewards
+  * Generate dialogs with varying number of randomly sampled responses
+     * Thus extend dataset from 20k to 150k dialogs
+* The model is a small 2-layer RNN, with a dense layer at the end
+* They experiment with different dialogue history lengths
+  * The bigger the dialog history the better, with a max of 0.81 correlation between predicted and true reward when using 25 sentences
