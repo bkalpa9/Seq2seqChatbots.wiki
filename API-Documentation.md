@@ -1,4 +1,4 @@
-<a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/dev/wiki_images/uml.jpg" align="top" height="1000" ></a>
+<a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/dev/wiki_images/uml.jpg" align="top" height="800" ></a>
 
 ## WordChatbot
 Base class for word-level chatbot problems/datasets.
