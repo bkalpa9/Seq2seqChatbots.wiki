@@ -1,12 +1,13 @@
-##### I gathered here a good number of useful papers related to chatbot models in chronological order spanning about 4 years from 2014. There are a couple of papers in deep learning that are not related to conversational agents at all, but I deemed them useful as they may provide insights into creating new and different conversation models. Some papers are concerned with neural machine translation, but I added these because the techniques described can usually be adapted to chatbot models. The rest of the papers are either focused on chatbots or more generally on the seq2seq model. 
-##### For each paper I provided a link, the names of the authors, and github implementations of the paper (noting the deep learning framework) if I happened to find any. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures.
-##### Check my [paper](https://tdk.bme.hu/VIK/DownloadPaper/asdad), for an organized, in-depth research survey based on most of the papers listed here, up until 2017.08.
-##### Check [this](https://github.com/nicolas-ivanov/seq2seq_chatbot_links) github readme post for several neural chatbot implementations.
-##### I also divided the papers into 3 categories described earlier, placing them after the paper title. 
+#### I gathered here a good number of useful papers related to chatbot models in chronological order spanning about 4 years from 2014. There are a couple of papers in deep learning that are not related to conversational agents at all, but I deemed them useful as they may provide insights into creating new and different conversation models. Some papers are concerned with neural machine translation, but I added these because the techniques described can usually be adapted to chatbot models. The rest of the papers are either focused on chatbots or more generally on the seq2seq model. 
+#### For each paper I provided a link, the names of the authors, and github implementations of the paper (noting the deep learning framework) if I happened to find any. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures.
+#### I also divided the papers into 3 categories described earlier, placing them after the paper title. 
 * [n-c] means this is a paper that is neither related to chatbots nor to nmt
 * [s2s] means that this paper is not specifically about chatbots but it is related to the seq2seq architecture or to other sequence to sequence NLP transduction tasks (like nmt)
 * [chat] means that this paper is concerned with some aspect of chatbots
-# Enjoy!
+##### Check my [paper](https://tdk.bme.hu/VIK/DownloadPaper/asdad), for an organized, in-depth research survey based on most of the papers listed here, up until 2017.08.
+##### Check [this](https://github.com/nicolas-ivanov/seq2seq_chatbot_links) github readme post for several neural chatbot implementations.
+##### Contributions are welcome 😄 
+# Papers
 ## [Teaching Machines to Converse](https://github.com/jiweil/Jiwei-Thesis) [chat]
 ##### Jiwei Li
 ##### [Torch](https://github.com/jiweil/Neural-Dialogue-Generation)
