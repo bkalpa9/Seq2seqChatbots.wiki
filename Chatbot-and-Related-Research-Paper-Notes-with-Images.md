@@ -1707,6 +1707,11 @@ Before starting the list of publications, that I have read and made notes on, I 
 * The coherence based data filtering improves results across all metrics
 * CVAE generally outperforms baseline seq2seq across metrics (BLUE, and distinct and coherence metrics)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1809_2.png" align="top" height="210" ></a>
+## [A Dataset for Document Grounded Conversations](https://arxiv.org/pdf/1809.07358.pdf) [chat]
+##### Kangyan Zhou, Shrimai Prabhumoye, Alan W Black
+##### 2018.09
+* Document grounded [dataset released](https://github.com/festvox/datasets-CMU_DoG), containing 100k utterances.
+* Documents are Wikipedia articles about popular movies
 ## [Talking to myself: self-dialogues as data for conversational agents](https://arxiv.org/pdf/1809.06641.pdf) [chat]
 ##### Joachim Fainberg, Ben Krause, Mihai Dobre, Marco Damonte, Emmanuel Kahembwe, Daniel Duma, Bonnie Webber, Federico Fancellu
 ##### 2018.09
@@ -1826,8 +1831,9 @@ Before starting the list of publications, that I have read and made notes on, I 
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811_4.png" align="top" height="250" ></a>
 ## [Wizard of Wikipedia: Knowledge-Powered Conversational agents](https://arxiv.org/pdf/1811.01241.pdf) [chat]
 ##### Emily Dinan, Stephen Roller, Kurt Shuster, Angela Fan, Michael Auli, Jason Weston
+##### [Pytorch (official)](https://github.com/facebookresearch/ParlAI/tree/master/projects/wizard_of_wikipedia)
 ##### 2018.11
-* Dataset constructed where there is a wizard and an apprentice
+* [Dataset constructed](https://github.com/facebookresearch/ParlAI/tree/master/parlai/tasks/wizard_of_wikipedia) where there is a wizard and an apprentice
   * They have to talk about some topics, but the wizard has access to relevant wikipedia articles
   * The relevant wikipedia article retrieval model is a simple fixed model
   * The wizard chooses a relevant article and sentence to his/her response (which will be used in the dataset)
@@ -1862,3 +1868,135 @@ Before starting the list of publications, that I have read and made notes on, I 
 * The model is a small 2-layer RNN, with a dense layer at the end
 * They experiment with different dialogue history lengths
   * The bigger the dialog history the better, with a max of 0.81 correlation between predicted and true reward when using 25 sentences
+## [Learning from Dialogue after Deployment: Feed Yourself, Chatbot!](https://www.aclweb.org/anthology/P19-1358) [chat]
+##### Braden Hancock, Antoine Bordes, Pierre-Emmanuel Mazare, Jason Weston
+##### [Pytorch (official)](https://github.com/facebookresearch/ParlAI/tree/master/projects/self_feeding)
+##### 2019.01
+* Dataset released with 60k utterances and 60k feedback examples
+* Initially train the agent on next utterance prediction, and satisfaction prediction with supervised data (persona-chat)
+  * Crowd-working dataset collected for satisfaction scores
+* During deployment:
+  * When agent predicts good satisfaction, add the user’s replies as target examples
+  * When agent predicts bad satisfaction, ask for feedback, and try to predict the feedback itself (new task)
+* Model was shared between dialog and feedback task
+  * But separate model used to predict satisfaction
+* Transformer used in a candidate ranking setting
+  * Only two previous turns used as history
+* More improvement is observed if less supervised data is used
+* Using both extra dialog examples and feedback examples provides the biggest improvement
+* Adding the chatbot’s own responses as targets decreases performance
+* The feedback prediction task is generally easier than the dialogue task
+* More frequent retraining using new feedback is beneficial
+## [TransferTransfo: A Transfer Learning Approach for Neural Network Based Conversational Agents](https://arxiv.org/pdf/1901.08149.pdf) [chat]
+##### Thomas Wolf, Victor Sanh, Julien Chaumond, Clement Delangue
+##### [Pytorch (official)](https://github.com/huggingface/transfer-learning-conv-ai)
+##### 2019.01
+* [Blog post](https://medium.com/huggingface/how-to-build-a-state-of-the-art-conversational-ai-with-transfer-learning-2d818ac26313)
+* GPT model pre-trained on BooksCorpus dataset
+* Input representation is sum of the following vectors:
+  * Word embeddings
+  * Dialog state embeddings: persona sentences, speaker1, speaker2
+  * Positional embeddings
+  * Separation tokens could also be added between turns
+* Order of personality sentences doesn’t matter, so the dataset can be augmented by different examples with different orders
+  * To promote invariance to ordering the same positional embedding can be reused for each sentence
+* Two losses jointly optimized: next-utterance classification and language modeling
+  * Classifier distinguishes between a correct next utterance and a set of distractors
+* Outperforms simple seq2seq
+## [Learning to Select Knowledge for Response Generation in Dialog Systems](https://www.ijcai.org/proceedings/2019/0706.pdf) [chat]
+##### Rongzhong Lian, Min Xie, Fan Wang, Jinhua Peng, Hua Wu
+##### [? (official)](https://github.com/ifr2/PostKS)
+##### 2019.02
+* Prior and posterior distributions over knowledge selection
+  * Posterior also takes into account the response
+  * Prior is optimized to approximate posterior (KL between them)
+* There is no ground truth knowledge
+* Utterance encoder and knowledge encoder don't share parameters
+* Attention is used between encoded input and knowledge vectors
+* In the posterior module first the input and response are processed by an MLP and then attention with knowledge vectors
+* Two types of decoders:
+  * Hard: knowledge concatenated with every word
+  * Soft: separate knowledge and utterance GRU, and a fusion unit
+* First the bag of words loss between knowledge and responses is minimized for couple of epochs
+* Evaluated on persona-chat and wizard-of-wikipedia it achieves better metrics and human scores than memnet baseline
+* Fusion is better than hard knowledge incorporation
+## [What makes a good conversation? How controllable attributes affect human judgments](https://www.aclweb.org/anthology/N19-1170) [chat]
+##### Abigail See, Stephen Roller, Douwe Kiela, Jason Weston
+##### [Pytorch (official)](https://github.com/facebookresearch/ParlAI/tree/master/projects/controllable_dialogue)
+##### 2019.02
+* Dialog level controllable attributes
+* Two types of controllable methods:
+  * Conditional training: append an additional control variable to the decoder inputs, representing some type of controllable attribute
+  * Weighted decoding: during decoding assign different weights to words, based on some features (representing controllable attributes)
+* Controllable attributes:
+  * Repetition: only with weighted decoding, by looking at bigrams (this control is used in all other controls)
+  * Specificity: controlled with both methods, using IDF to weight words and mean IDF of the words in the whole responses as control variable
+  * Response-relatedness: weight words by cos. sim. between the word and the input sentence (conditional training was ineffective) 
+  * Question-asking: weight question words (not so good), conditional training by giving the ratio of utterances in a dialog that should be questions
+* Conditional training fails to learn more complex attributes, but always output good sentences
+* Weighted decoding is efficient by increasing the weight, but this can lead to unintended side-effects
+* Large-scale human evaluation
+  * Engangingness increases when controlling for repetitiveness, speficity and question-asking
+  * Repetition controlling provides the biggest improvements across all human metrics
+  * Response-relatednes doesn't improve anything
+  * Combining repetition control with question asking is even better
+  * 50-70% question asking in this setting is the best balance (across multiple human metrics)
+* A balance between all these attributes is essential, but it's hard to pin down what makes a good conversation
+## [Language Models are Unsupervised Multitask Learners](https://d4mucfpksywv.cloudfront.net/better-language-models/language-models.pdf) [s2s]
+##### Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever
+##### [Tensorflow (official)](https://github.com/openai/gpt-2)
+##### 2019.02
+* Hypothesis: a language model should be able to learn a wide variety of tasks just by being trained as an unsupervised language model (and maybe specifying the task in natural language)
+* Webtext: outbound links from reddit with at least 3 karma
+* Special byte-pair encoding used, 1024 tokens in context size, and 50k vocab
+* Biggest model, 1.5B params, underfits the 40GB webtext
+* Improves over SOTA on most LM datasets without training on those datasets
+* On reading comprehension, summarization and translation in zero-shot setting it's far even from simple baselines, but achieves impressive results, and adding the task as natural language to the input definitely works
+* There is a small overlap between webtext train data and the many task-specific datasets' test data, but this overlap is not bigger than with their own train data
+## [Consistent Dialogue Generation with Self-supervised Feature Learning](https://arxiv.org/pdf/1903.05759.pdf) [chat]
+##### Yizhe Zhang, Xiang Gao, Sungjin Lee, Chris Brockett, Michel Galley, Jianfeng Gao, Bill Dolan
+##### 2019.03
+* A separate topic and persona feature extractor from individual utterances (dot product between extracted vectors)
+  * Topic: utterances from same conversation are likely on the same topic
+    * Task is to identify whether two random utterances belong to the same dialog
+  * Persona: Task is to identify if two random utterances (from the same dialog) are from the same speaker
+* They also use feature vector disentanglement and binary feature vectors in order to make these features more interpretable
+* Since utterance pairs close to each other might be textually similar, they only collect pairs at least 4 turns away for the positive samples
+* During dialog learning, the context vector (previous turns) and feature vector of the target utterance are combined with an MLP, and then used as first hidden state in an LSTM
+  * Feature extractors are fixed during dialog learning
+  * Additional loss is used between the target feature vectors and self-generated response feature vectors
+  * During test time the feature vector is extracted by aggregating over all context utterances
+* They achieve 0.75 topic and 0.6 persona accuracy on a big twitter dataset
+* Investigating the feature vectors shows interesting interpretability
+* Responses seem more consistent with respect to persona
+* With binary feature vectors interesting controllability can be achieved by toggling specific bits to 1
+## [Evaluating Coherence in Dialogue Systems using Entailment](https://arxiv.org/pdf/1904.03371.pdf) [chat]
+##### Nouha Dziri, Ehsan Kamalloo, Kory W. Mathewson, Osmar Zaiane
+##### [Pytorch (official)](https://github.com/nouhadziri/DialogEntailment)
+##### 2019.04
+* The problem setting: given a conversation history (premise) and generated response (hypothesis), decide whether they are entailing, contradictory or neutral
+* ESIM and BERT used
+* Inference corpus based on personachat
+  * Entailment constructed by taking an appropriate and on topic response
+  * Contradiction constructed with random word utterances, or from multiNLI corpus
+  * Neutral examples constructed by taking random utterances from the data
+* BERT is better, and there is a little correlation between NLI class and human score of response (entailment gets higher scores)
+* BERT based semantic similarity between utterances is also better correlated with humans than embedding metrics
+## [Pretraining Methods for Dialog Context Representation Learning](https://www.aclweb.org/anthology/P19-1373) [chat]
+##### Shikib Mehri, Evgeniia Razumovskaia, Tiancheng Zhao, Maxine Eskenazi
+##### 2019.06
+* Two existing pre-training objectives:
+  * Next utterance retrieval (from a set of candidates)
+  * Next utterance generation
+* Two new pretraining objectives:
+  * Masked-utterance retrieval
+    * Retrieve the correct utterance for a sequence of utterances where one of them has been replaced by a random utterance
+  * Inconsistency identification
+    * Replace a random utterance in a sequence of utterances and find the utterance that was replaced
+* Evaluations done on 4 downstream tasks
+  * Belief state prediction
+  * Dialog act prediction
+  * Next utterance retrieval
+  * Next utterance generation
+* Except belief state prediction all tasks show improvement with pretraining
+* They also converge faster and work better with limited data than the baseline
