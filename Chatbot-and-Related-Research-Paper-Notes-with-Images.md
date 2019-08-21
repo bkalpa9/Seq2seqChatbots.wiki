@@ -1,18 +1,18 @@
 #### I gathered here a good number of useful papers related to chatbot models in chronological order spanning about 4 years from 2014. There are a couple of papers in deep learning that are not related to conversational agents at all, but I deemed them useful as they may provide insights into creating new and different conversation models. Some papers are concerned with neural machine translation, but I added these because the techniques described can usually be adapted to chatbot models. The rest of the papers are either focused on chatbots or more generally on the seq2seq model. 
-#### For each paper I provided a link, the names of the authors, and github implementations of the paper (noting the deep learning framework) if I happened to find any. Since I tried to make these notes as concise as possible they are in no way summarizing the papers, but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures.
+#### For each paper I provided a link, the names of the authors, and GitHub implementations of the paper (noting the deep learning framework) if I happened to find any. Since I tried to make these notes as concise as possible they are in no way summarizing the papers but are merely a starting point to get a hang of what the paper is about, and to mention main concepts with the help of pictures.
 #### I also divided the papers into 3 categories described earlier, placing them after the paper title. 
-* [n-c] means this is a paper that is neither related to chatbots nor to nmt
-* [s2s] means that this paper is not specifically about chatbots but it is related to the seq2seq architecture or to other sequence to sequence NLP transduction tasks (like nmt)
+* [n-c] means this is a paper that is neither related to chatbots nor to NMT
+* [s2s] means that this paper is not specifically about chatbots but it is related to the seq2seq architecture or to other sequence-to-sequence NLP transduction tasks (like NMT)
 * [chat] means that this paper is concerned with some aspect of chatbots
 ##### Check my [paper](https://tdk.bme.hu/VIK/DownloadPaper/asdad), for an organized, in-depth research survey based on most of the papers listed here, up until 2017.08.
-##### Check [this](https://github.com/nicolas-ivanov/seq2seq_chatbot_links) github readme post for several neural chatbot implementations.
+##### Check [this](https://github.com/nicolas-ivanov/seq2seq_chatbot_links) GitHub readme post for several neural chatbot implementations.
 ##### Contributions are welcome 😄 
 # Papers
 ## [Teaching Machines to Converse](https://github.com/jiweil/Jiwei-Thesis) [chat]
 ##### Jiwei Li
 ##### [Torch](https://github.com/jiweil/Neural-Dialogue-Generation)
 ##### 2017
-Before starting the list of publications, that I have read and made notes on, I want to highlight here an amazing work that I came upon from Jiwei Li. His PhD thesis summarizes all of his most notable publications in the field of neural conversational agents, providing in my opinion a number of very interesting papers on experimenting with diverse approaches to make open-domain dialog agents better. Almost all of the publications mentioned here will appear later on this page, as I have read and enjoyed them thoroughly. Furthermore, the github link provided contains most of his works in Torch. List of publications discussed in the PhD thesis:
+Before starting the list of publications, that I have read and made notes on, I want to highlight here an amazing work that I came upon from Jiwei Li. His PhD thesis summarizes all of his most notable publications in the field of neural conversational agents, providing, in my opinion, a number of very interesting papers on experimenting with diverse approaches to make open-domain dialog agents better. Almost all of the publications mentioned here will appear later on this page, as I have read and enjoyed them thoroughly. Furthermore, the GitHub link provided contains most of his works in Torch. List of publications discussed in the PhD thesis:
 * [A Diversity-Promoting Objective Function for Neural Conversation Models](https://arxiv.org/pdf/1510.03055.pdf)
 * [A Persona-Based Neural Conversation Model](https://arxiv.org/pdf/1603.06155.pdf)
 * [Deep Reinforcement Learning for Dialogue Generation](https://arxiv.org/pdf/1606.01541.pdf)
@@ -598,7 +598,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Two binary classifiers used
   * SVM using character and word n-gram features and skip-gram word embeddings
   * CNN with word embeddings pre-training
-  * Character-based tweet and query GRU enchances these 2 classifiers by training on twitter and yahoo search queries (concatenated as vector)
+  * Character-based tweet and query GRU enhances these 2 classifiers by training on twitter and yahoo search queries (concatenated as a vector)
 * SVM+embed+tweet+queryGRU performs the best, 87.5% F1 score.
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705.png" align="top" height="250" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_2.png" align="top" height="220" ></a>
@@ -607,12 +607,12 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### [Torch (official)](https://github.com/facebookresearch/fairseq), [Tensorflow](https://github.com/tobyyouup/conv_seq2seq), [Chainer](https://github.com/soskek/convolutional_seq2seq)
 ##### 2017.05
 * Convolutions can be well parallelized, and conv layers create hierarchical representations
-* Embed inputs into matrix, and concatenate them with a position embedding to maintain order; proceed similarly with outputs
+* Embed inputs into a matrix, and concatenate them with a position embedding to maintain order; proceed similarly with outputs
 * Convolutional block structure: each layer contains 1D conv and a non-linearity; 6 blocks with kernel width 5 mean that the input field consists of 25 elements
-* Output is twice the size of input, but gate linear units are used to reduce it back to same size
-* Residual connections from input of each convolution to the output of the block; also pad the input at each layer in encoder network
-* Multi-step attention: for each decoder layer combine the current decoder state with an embedding of previous target element, and then compute dot product between this and each output of the last encoder block
-* Conditional input to current decoder layer is an attention weighted sum of the encoder outputs and input element embeddings; this is added to output of corresponding decoder layer to get final predictions; this considers which words we previously attended to and can be seen as attention with multiple hops
+* Output is twice the size of the input, but gate linear units are used to reduce it back to the same size
+* Residual connections from the input of each convolution to the output of the block; also pad the input at each layer in encoder network
+* Multi-step attention: for each decoder layer combine the current decoder state with an embedding of the previous target element, and then compute the dot product between this and each output of the last encoder block
+* Conditional input to current decoder layer is an attention weighted sum of the encoder outputs and input element embeddings; this is added to the output of corresponding decoder layer to get final predictions; this considers which words we previously attended to and can be seen as attention with multiple hops
 * Normalization by scaling conditional inputs by the number of vectors, and scale gradient for the encoder layers by the number of attention mechanisms, and apply dropout to embedding, decoder outputs and to the input of the convolutional blocks
 * Datasets are WMT translation -> better BLEU results than GNMT
 * Grid search over kernel width and encoder/decoder layer depth shows that a narrow kernel and a deep network is the best
@@ -623,21 +623,21 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Generate next response based on dialog context(modeled separately for both speakers), stochastical latent variable and an external label
 * The model is HRED with separated context models: encoder RNN for tokens, and 2 status RNN for each speaker utterance
 * Variational auto-encoders used conditioned on context concatenation provided by SPHRED and an additional class label (ex: generic or non-generic response)
-* The class label can be unkown in which case a classifier is implemented to first predict it from the context vector
+* The class label can be unknown in which case a classifier is implemented to first predict it from the context vector
 * VAE produces the latent variable for the HRED and the posterior distribution of latent variable approximated based on context and class label
-* Dataset used is ubuntu dialog corpus, gradually more and more focus on latent variable as the training goes on; results are similar to VHRED
+* Dataset used is ubuntu dialog corpus, gradually more and more focus on the latent variable as the training goes on; results are similar to VHRED
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_4.png" align="top" height="150" ></a>
 ## [Adversarial Generation of Natural Language](https://arxiv.org/pdf/1705.10929.pdf) [n-c]
 ##### Sai Rajeswar, Sandeep Subramanian, Francis Dutil, Christopher Pal, Aaron Courville
 ##### 2017.05
 * With GANs sequence-level training objective can be incorporated together with curriculum learning on the length of the sequence using a generator (G) and discriminator (D) network
-* Regular GAN objective function is hard to train(unstable/vanishing gradients), which wassterstein GANs (WGAN) alleviate -> better at assuring that the (D) objective won't only exploit the difference between the sparsity of 1-hot vectors, and continuous output predictions
+* Regular GAN objective function is hard to train(unstable/vanishing gradients), which Wasserstein GANs (WGAN) alleviate -> better at assuring that the (D) objective won't only exploit the difference between the sparsity of 1-hot vectors, and continuous output predictions
 * (G) is provided with a noise matrix at each time step, transforming it into a sequence of probability distributions over the vocab
 * (G) and (D) model variants:
   * (G) LSTM with peephole connection between output and previous hidden state; (D) LSTM uses binary logistic regression on last hidden state
   * Same 1-D convolutional residual blocks for both (G) and (D)
-* For evaluation of GANs the likelihood of the sample under the true data distribution is used. Datasets are toy CFG, PCFG and Chinese poetry and Penn treebank
-* Conditional generation is also explored with question and positive/negative sentiment attributes added as feature vectors to each conv layer (no LSTM)
+* For evaluation of GANs, the likelihood of the sample under the true data distribution is used. Datasets are toy CFG, PCFG, and Chinese poetry and Penn treebank
+* Conditional generation is also explored with a question and positive/negative sentiment attributes added as feature vectors to each conv layer (no LSTM)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1705_5.png" align="top" height="400" ></a>
 ## [ParlAI: A Dialog Research Software Platform](https://arxiv.org/pdf/1705.06476.pdf) [chat]
 ##### Alexander H. Miller, Will Feng, Adam Fisch, Jiasen Lu, Dhruv Batra, Antoine Bordes, Devi Parikh, Jason Weston
@@ -647,12 +647,12 @@ Before starting the list of publications, that I have read and made notes on, I 
 * World, agent and teacher classes in python to handle the training of a dialog model in some environment
 * 5 Task categories: QA, Sentence Completion, Goal-Oriented Dialog, Chit-Chat, Visual Dialog
 * Models: HRED, IR, Memory NN, seq2seq
-* Seamless integration with mechanical turk for data collection, training and evaluation
+* Seamless integration with Mechanical Turk for data collection, training, and evaluation
 ## [Emergence of Language with Multi-agent Games: Learning to Communicate with Sequences of Symbols](https://arxiv.org/pdf/1705.11192.pdf) [chat]
 ##### Serhii Havrylov, Ivan Titov
 ##### 2017.05
 * There is a sampled image and some distracting images -> sender agent has to formulate NL message such that it helps the receiver to choose the sampled image
-* Sender (LSTM) only sees sampled image, while receiver (LSTM) sees all images and the message which is a sequence of symbols (strings)
+* Sender (LSTM) only sees the sampled image, while the receiver (LSTM) sees all images and the message which is a sequence of symbols (strings)
 * Learning by using straight-through Gumbel-softmax estimators which is more efficient than RL methods
 * Sender's inputs are features extracted by a CNN from the target image; it has to sample one token at a time from the categorical distribution
 * The sampling sender agent is non-differentiable thus RL has to be used like the REINFORCE algorithm upgraded with a categorical distribution with continuous relaxation obtained from the Gumbel-softmax distribution; as time goes on samples from the distribution are becoming more one-hot encoded
@@ -666,11 +666,11 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### 2017.06
 * SliceNet inspired by Xception network based on depthwise separable convolution layers with residual connections applied to MT tasks
 * Depthwise conv is a spacial conv performed independently over every input channel followed by pointwise conv projecting to a new channel space
-* DSCNN uses much less parameters than regular CNN, super-SC uses even less parameters by splitting the input into groups along the depth then apply separable conv to each group separately, and then concatenate the results along the depth
+* DSCNN uses much fewer parameters than regular CNN, super-SC uses even fewer parameters by splitting the input into groups along the depth then apply separable conv to each group separately, and then concatenate the results along the depth
 * With DSCNN we can use larger filter windows, thus we don't have to use filter dilation
 * Autoregressive decoder produces new output prediction given encoded input and encoding of all existing predicted outputs (not just previous!)
 * Both encoders and decoder use convolutional modules composed of stacking conv steps with residual connection; one conv-step consists of a ReLU->SepConv->layer norm.
-* Attending is performed by adding a timing signal to the targets (encoding positional info) then doing 2 conv-steps and then attending to source by computing feature vector similarities between source and target
+* Attending is performed by adding a timing signal to the targets (encoding positional info) then doing 2 conv-steps and then attending to the source by computing feature vector similarities between source and target
 * Beats GNMT in WMT english to german by 0.1 BLEU
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706.png" align="top" height="300" ></a>
 ## [Generative Encoder-Decoder Models for Task-Oriented Spoken Dialog Systems with Chatting Capability](https://arxiv.org/pdf/1706.08476.pdf) [chat]
@@ -678,24 +678,24 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### 2017.06
 * Framework: 1. entity indexing, 2. slot-value independent enc-dec, 3. utterance lexicalization by replacing special tokens with NL
 * NER is used to detect entities and convert them to indexes, then enc-dec predicts next utterance using KB query
-* Each utterance encoded by a CNN, then enc LSTM reads the utterances, and dec LSTM generates output based on attention over enc LSTM states as well
-* Task oriented dialog dataset augmented by inserting utterance-response pairs from chit-chat style dataset; system first answers the chit-chat style question and then repeats it's previous task oriented question
-* System tested on bus schedule dataset, achieves aroun 70-80% success rate for finding a good bus schedule between locations
+* Each utterance encoded by a CNN, then enc LSTM reads the utterances and dec LSTM generates output based on attention over enc LSTM states as well
+* Task-oriented dialog dataset augmented by inserting utterance-response pairs from chit-chat style dataset; system first answers the chit-chat style question and then repeats its previous task-oriented question
+* System tested on bus schedule dataset, achieves around 70-80% success rate for finding a good bus schedule between locations
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_2.png" align="top" height="300" ></a>
 ## [Personalization in Goal-Oriented Dialog](https://arxiv.org/ftp/arxiv/papers/1706/1706.07503.pdf) [chat]
 ##### Chaitanya K. Joshi​, Fei Mi​, Boi Faltings
 ##### [Tensorflow (official)](https://github.com/chaitjo/personalized-dialog)
 ##### 2017.06
-* Make a restaurant reservation that is personalized to the user's attributes / preferences with memory networks
-* Simulated dialogs made on restaurant reservation task with api calls, but with added personalization attribute values before first dialog turn
-* Augment bAbI tasks with personalization of the bot's language style based on user's gender and age, adding 6 patterns of same dialog for different styles
+* Make a restaurant reservation that is personalized to the user's attributes/preferences with memory networks
+* Simulated dialogs made on restaurant reservation task with API calls, but with added personalization attribute values before first dialog turn
+* Augment bAbI tasks with personalization of the bot's language style based on user's gender and age, adding 6 patterns of the same dialog for different styles
 * Other personalization is based on vegetarian / non-vegetarian, adding that to restaurant types KB
 * Rule-based (which should perform 100%), supervised embedding and memory network models investigated in retrieval style dialog
-* Supervised embeddings were very bad, while memory networks were almost 100% for first two tasks, but only 60% for KB tasks
+* Supervised embeddings were very bad, while memory networks were almost 100% for the first two tasks, but only 60% for KB tasks
 * first 5 original bAbI tasks:
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_3.png" align="top" height="400" ></a>
 ## [Attention Is All You Need](https://arxiv.org/pdf/1706.03762.pdf) [s2s]
-##### Ashish Vaswan, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin
+##### Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin
 ##### [Tensorflow (official)](https://github.com/tensorflow/tensor2tensor), [Tensorflow](https://github.com/Kyubyong/transformer), [Pytorch](https://github.com/jadore801120/attention-is-all-you-need-pytorch), [Chainer](https://github.com/soskek/attention_is_all_you_need)
 ##### 2017.06
 * Encoder makes a continuous representation on symbols, then autoregressive decoder takes these and generates one output at a time, consuming previously generated outputs as inputs for the next one
@@ -707,33 +707,33 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Decoder:
   * 6 identical layers, with same sub-layers as encoder plus a third one
   * Third sub-layer performs multi-head attention over the output of the encoder stack
-  * Self-attention is masked compared to encoder to prevent positions from attending to subsequent positions
-* Scaled (to counteract large vector dimensions) dot-product attention is used over set of queries, keys and values
-* Multi-head attention is used by applying scaled dot-product attention to different linear mappings of queries, keys and values; the outputs from the attention layers are concatenated and once again projected
+  * Self-attention is masked compared to the encoder to prevent positions from attending to subsequent positions
+* Scaled (to counteract large vector dimensions) dot-product attention is used over the set of queries, keys, and values
+* Multi-head attention is used by applying scaled dot-product attention to different linear mappings of queries, keys, and values; the outputs from the attention layers are concatenated and once again projected
 * Transformer attention:
-  * In enc-dec attention layers (middle) the queries come from previous decoder layer, and the memory keys and values from output of encoder
-  * In encoder self-attention layers keys, values and queries all come from output of previous layer in the enc
+  * In enc-dec attention layers (middle) the queries come from previous decoder layer and the memory keys and values from the output of the encoder
+  * In encoder self-attention layers keys, values and queries all come from the output of the previous layer in the enc
   * Decoder self-attention layers allow each position in the dec to attend to all positions in the dec up to and including that position
-* Position wise feed forward layers are similar to two convolutions with kernel size 1, parameters are shared between positions, but are different between layers
+* Position wise feed-forward layers are similar to two convolutions with kernel size 1, parameters are shared between positions but are different between layers
 * Positional encodings:
   * Added to the input and output embeddings at the bottom of encoder and decoder stacks
   * Sine and cosine functions of different frequencies based on position
 * Trained on WMT english to german and english to french, using word-piece vocab; outperforms previous state-of-the-art ensemble models
-* Dropout is applied to the output of each sub-layer and do the sums of the embeddings and the positional encodings, and dropping out attention weights
+* Dropout is applied to the output of each sub-layer and do the sums of the embeddings and the positional encodings and dropping out attention weights
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_5.png" align="top" height="250" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_4.png" align="top" height="450" ></a>
 ## [One Model To Learn Them All](https://arxiv.org/pdf/1706.05137.pdf) [s2s]
 ##### Łukasz Kaiser, Aidan N. Gomez, Noam Shazeer, Ashish Vaswani, Niki Parmar, Llion Jones, Jakob Uszkoreit
 ##### [Tensorflow (official)](https://github.com/tensorflow/tensor2tensor)
 ##### 2017.06
-* MultiModel trained simultaneously on WMT, ImageNet, WSJ speech and parsing corpus and COCO image captioning dataset
+* MultiModel trained simultaneously on WMT, ImageNet, WSJ speech, and parsing corpus and COCO image captioning dataset
 * Modality nets convert images, speech, text and categorical data into joint representation space which is variable size
 * 3 basic types of blocks for encoder and decoder:
-  * Convolutional blocks: 4 x (ReLU over inputs -> depthwise separable CNN -> layer norm.) with residual connections and droput at the end of block
+  * Convolutional blocks: 4 x (ReLU over inputs -> depthwise separable CNN -> layer norm.) with residual connections and dropout at the end of the block
   * Attention blocks: multi-head dot product mechanism with source and target inputs
-    * Target (composed with timing signal from sine and cosine curves and mixed using 2 conv blocks) is self-attended
+    * Target (composed with a timing signal from sine and cosine curves and mixed using 2 conv blocks) is self-attended
     * Source passed through 2 pointwise convolutions to generate memory keys and values
-    * Finally the query keys, memory keys and values are used to apply attention between self-attended target and source
+    * Finally the query keys, memory keys, and values are used to apply attention between self-attended target and source
   * Mixture-of-Experts blocks: feed-forward networks (experts) and a trainable gating network selecting a sparse combination of experts
 * Encoder encodes inputs to encoded inputs, which together with previously computed outputs are passed to I/O mixer which computes encoded outputs, which together with encoded inputs are passed to autoregressive (left-padded) decoder to generate outputs
 * Modality nets:
@@ -741,7 +741,7 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Language mod net: tokenized using same vocab of 8k sub-word units
   * Image mod net: number of residual convolutional steps applied
   * Category mod net: output modality by applying conv steps to get the 1D category
-  * Audio mod net: 1D waveform or 2D spectogram transformed with 8 residual convolution blocks
+  * Audio mod net: 1D waveform or 2D spectrogram transformed with 8 residual convolution blocks
 * MultiModel achieves 10-20% percent lower performance from state-of-the-art on WMT and ImageNet
 * Accuracy increases slightly for all tasks when trained jointly on 8 tasks compared to training separately on each task
 * Excluding any of the 3 types of blocks reduces performance on all tasks
@@ -752,10 +752,10 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### [PyTorch (official)](https://github.com/batra-mlp-lab/lang-emerge)
 ##### 2017.06
 * Task & talk game: between Q-bot and A-bot in a world with 64 unique objects
-* A-bot sees an object that Q-bot doesn't and Q-bot has to discover two attributes of this object through dialog, then Q-bot guesses the attributes and both bots receive reward on how good the guess was (RL)
+* A-bot sees an object that Q-bot doesn't and Q-bot has to discover two attributes of this object through dialog, then Q-bot guesses the attributes and both bots receive a reward on how good the guess was (RL)
 * Model Q-bot and A-bot as operating under stochastic policies which are LSTM-based models
 * Q-bot has a listener LSTM encoder, a speaker fully connected layer and a prediction LSTM network
-* Dialog is done through speaker networks and listener LSTMs of Q-bot and A-bot, the final prediction LSTM is based on previous state and the task encoding
+* Dialog is done through speaker networks and listener LSTMs of Q-bot and A-bot, the final prediction LSTM is based on the previous state and the task encoding
 * REINFORCE algorithm used, estimate reward expectation by sample averages (environment, dialog)
 * Agents usually invent a language to solve the game near perfectly, but this language is not compositional, interpretable or natural
   * Overcomplete vocabularies: A-bot learns to convey each attribute with separate symbol, generalizes very badly
@@ -771,42 +771,42 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Same task for agents, where they get a reward if they reach an agreement
 * First a seq2seq is trained to generate the dialog given the input items and values (goal)
   * There is an input encoder RNN, a dialog generator RNN
-  * After dialog is generated an output RNN predicts the output agreement (who gets what), based on input goal and dialog
-* After pretraining with SL, self-play is used, but one agent is fixed, since training both led to divergence from human language
-  * During RL, the dialog generator acts both as encoder for the other agent's utterance and as response generator
+  * After the dialog is generated an output RNN predicts the output agreement (who gets what), based on input goal and dialog
+* After pretraining with SL, self-play is used, but one agent is fixed since training both led to divergence from human language
+  * During RL, the dialog generator acts both as an encoder for the other agent's utterance and as response generator
 * Rollout is used for a better decoding tactic
-  * Agents rollout several utterances until the end of the dialog, and select the utterance that gets highest reward
+  * Agents rollout several utterances until the end of the dialog, and select the utterance that gets the highest reward
 * After each RL update an SL update is made
 * Evaluation with humans show that the simple SL model learns to agree more times, but doesn't get an optimal solution as many times as the RL model using rollouts
   * RL+ROLLOUTS negotiates harder, resulting in more turns
 * Evaluation with an SL agent is much better than with humans, meaning that the RL agent overfitted to the SL agent scenario
-* They take inspiration from alphago, and propose to scale tree search to dialog modelling as future work
+* They take inspiration from alphago and propose to scale tree search to dialog modeling as future work
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1706_10.png" align="top" height="200" ></a>
 ## [DeepProbe: Information Directed Sequence Understanding and Chatbot Design via Recurrent Neural Networks](https://arxiv.org/pdf/1707.05470.pdf) [chat]
 ##### Zi Yin, Keng-hao Chang, Ruofei Zhang
 ##### 2017.07
-* Apply seq2seq model to rewrite user question into one that a reccomendation system understands and use seq2seq model to score and pick best candidates
-* Bidirectional encoder LSTM, and attention at top layer of decoder LSTM (we attend to top layer of encoder)
-* Entropy to measure the confidence of an agent in whether it should reccommend an item based on the previous dialog
+* Apply seq2seq model to rewrite user question into one that a recommendation system understands and use seq2seq model to score and pick best candidates
+* Bidirectional encoder LSTM, and attention at the top layer of decoder LSTM (we attend to the top layer of the encoder)
+* Entropy to measure the confidence of an agent in whether it should recommend an item based on the previous dialog
 * They propose a greedy uncertainty-reduction algorithm to maximize expected information gain at each step based on mutual information and a set of questions that the chatbot can ask the user
 * By estimating the posterior distribution the model can rank returned items by the IR in order of relevance to the query
-* The chatbot either asks a sampled question or makes a reccommendation based on confidence from entropy value
+* The chatbot either asks a sampled question or makes a recommendation based on confidence from entropy value
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1707.png" align="top" height="260" ></a>
 ## [Enterprise to Computer: Star Trek chatbot](https://arxiv.org/pdf/1708.00818.pdf) [chat]
 ##### Grishma Jena, Mansi Vashisht, Abheek Basu, Lyle Ungar, Joao Sedoc
 ##### [Python](https://github.com/GJena/CIS-700-7_Chatbot-Project)
 ##### 2017.08
-* The bot consists of two seq2seq models to handle star trek style (trained on star trek dataset) input and everyday conversations (trained on cornell dataset)
-* When confidence in a response is low rule-based outputs are used
+* The bot consists of two seq2seq models to handle star trek style (trained on star trek dataset) input and everyday conversations (trained on Cornell dataset)
+* When confidence in response is low rule-based outputs are used
 * Trained on twitter dataset to binary classify to choose which seq2seq model to use
 * Word graph algorithm is used to insert star trek specific words into responses -> this could cause ungrammatical sentences so consequently a bigram LM is used to select between candidate sentences
-* It's compared to the pandora rule-based bot, and achieves better coherence and star trek style scores
+* It's compared to the pandora rule-based bot and achieves better coherence and star trek style scores
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1708.png" align="top" height="130" ></a>
 ## [Domain Aware Neural Dialog System](https://arxiv.org/pdf/1708.00897.pdf) [chat]
 ##### Sajal Choudhary, Prerna Srivastava, Lyle Ungar, Joao Sedoc
 ##### 2017.08
-* Domain specific seq2seq followed by a re-ranker to predict the most likely response and domain combination (which is fed back into domain classifier)
-* Utterance is fed into domain classifier as well as into multiple separately trained domain specific seq2seq (with attention)
+* Domain-specific seq2seq followed by a re-ranker to predict the most likely response and domain combination (which is fed back into domain classifier)
+* Utterance is fed into domain classifier as well as into multiple separately trained domain-specific seq2seq (with attention)
 * Domain classifier is composed of an SVM with logistic regression or an RNN with one-hot input vector representing subsequent domains in the conversation
 * Reddit dataset with 3 domain categories, and another model trained on twitter dataset for out of domain queries
 * Logistic regression over previous domain categories coupled with SVM performed the best, beating a simple seq2seq model
@@ -814,9 +814,9 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### Kartik Goyal, Graham Neubig, Chris Dyer, Taylor Berg-Kirkpatrick
 ##### 2017.08
 * Models trained with max likelihood objective can't take into account the benefits from beam search, they yield better performance with greedy decoding
-* Hamming loss evaluated on output of beam search, but to make it continuous we approximate the beam search decoding
+* Hamming loss evaluated on the output of beam search, but to make it continuous we approximate the beam search decoding
 * The approximation is achieved by relaxing the objective function with a parameter to become more and more like actual loss function based on beam decoding
-* Make decoding soft by approximating argmax by a temperature controlled softmax
+* Make decoding soft by approximating argmax by a temperature-controlled softmax
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1708_2.png" align="top" height="350" ></a>
 ## [Towards an Automatic Turing Test: Learning to Evaluate Dialogue Responses](https://arxiv.org/pdf/1708.07149.pdf) [chat]
 ##### Ryan Lowe, Michael Noseworthy, Iulian V. Serban, Nicolas Angelard-Gontier, Yoshua Bengio, Joelle Pineau
@@ -824,11 +824,11 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### 2017.08
 * Train a hierarchical RNN with a dataset of dialogues and corresponding human scores 
 * Several models used to generate varied responses for this dataset 
-* Encoder that learns vector representations of context, model response, reference response, then it computes dot product, * with learnt matrices 
-* Model is trained to minimize squared error between prediction and human score 
-* Model is pre-trained as a dialogue model (VHRED), sub-words and layer normalization used in encoder 
-* ADEM (name of the model) correlates somewhat better with human judgment both at response and system levels 
-* It can also generalize to new models, even if it was trained on only retrieval based models it can test a generative model
+* Encoder that learns vector representations of context, model response, reference response, then it computes dot product with learned matrices 
+* Model is trained to minimize the squared error between prediction and human score 
+* Model is pre-trained as a dialogue model (VHRED), sub-words and layer normalization used in the encoder 
+* ADEM (name of the model) correlates somewhat better with human judgment both at the response and system levels 
+* It can also generalize to new models, even if it was trained on only retrieval-based models it can test a generative model
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1701_2.png" align="top" height="200" ></a>
 ## [Cold Fusion: Training Seq2Seq Models Together with Language Models](https://arxiv.org/pdf/1708.06426.pdf) [s2s]
 ##### Anuroop Sriram, Heewoo Jun, Sanjeev Satheesh, Adam Coates
@@ -838,57 +838,57 @@ Before starting the list of publications, that I have read and made notes on, I 
 * A gating mechanism (neural network) chooses how to combine the LM logits and the seq2seq states to get the final prediction
 * They experimented on speech recognition task, and the LM was an RNN
 * Trained on search query database, achieved 12% word error rate, and then applied to movie subtitles achieved 28% world error rate, better than basic seq2seq
-* Further fine tuning / training on 10% of the movie subtitles gets the word error rate close to a basic seq2seq trained on 100% of movie subtitles dataset
+* Further fine-tuning/training on 10% of the movie subtitles gets the word error rate close to a basic seq2seq trained on 100% of movie subtitles dataset
 ## [Training RNNs as Fast as CNNs](https://arxiv.org/pdf/1709.02755.pdf) [n-c]
 ##### Tao Lei, Yu Zhang
 ##### [PyTorch (official)](https://github.com/taolei87/sru)
 ##### 2017.09
 * Simple Recurrent Unit that is 10x faster (same speed as CNN) than LSTM 
 * They use skip-connections for computing the final output of an RNN, and dropout on the inputs
-* To make it less recurrent: drop connection between previous state and neural gates at current step (to compute current state we still use previous state, but this is only an element-wise computation)
-* Validated on question answering, language modelling and machine translation achieving similar accuracy as LSTM, but trained much faster
+* To make it less recurrent: drop connection between the previous state and neural gates at current step (to compute current state we still use the previous state, but this is only an element-wise computation)
+* Validated on question answering, language modeling and machine translation achieving similar accuracy as LSTM, but trained much faster
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709.png" align="top" height="100" ></a>
 ## [A Deep Reinforcement Learning Chatbot](https://arxiv.org/pdf/1709.02349.pdf) [chat]
 ##### Iulian V. Serban, Chinnadhurai Sankar, Mathieu Germain, Saizheng Zhang, Zhouhan Lin, Sandeep Subramanian, Taesup Kim, Michael Pieper, Sarath Chandar, Nan Rosemary Ke, Sai Rajeshwar, Alexandre de Brebisson, Jose M. R. Sotelo, Dendi Suhubdy, Vincent Michalski, Alexandre Nguyen, Joelle Pineau, Yoshua Bengio
 ##### 2017.09
 * An ensemble model that uses several machine learning models (trained separately on datasets, then jointly with reinforcement learning with user interactions) and few hand-crafted rules
-* Takes as input the dialogue history, and each model outputs a response from which the priority is choosen or if none, all models scored to select the best
+* Takes as input the dialogue history, and each model outputs a response from which the priority is chosen or if none, all models scored to select the best
 * Template-based models:
   * Alicebot (string-matching)
   * Elizabot (engaging using more questions)
   * Initiatorbot (asks hand-written starting questions)
-  * Storybot (triggered by user, returns a story; non-conversational)
+  * Storybot (triggered by the user, returns a story; non-conversational)
 * Knowledge-base based QA:
   * Evibot: forward question to amazon QA
   * BoWMovies: handles questions in the movie domain by recognizing entities and tags via string matching or word embeddings
 * Retrieval-based neural networks:
-  * VHRED: candidate responses retrieved based on cosine similarity, then likelihood of each one is computed by VHREDs (trained on separate datasets)
-  * SkipThought vector models: handles trigger phrases (with keywords); ensures that the bot follows the alexa prize rules (bot shouldn't state its opinion)
+  * VHRED: candidate responses retrieved based on cosine similarity, then the likelihood of each one is computed by VHREDs (trained on separate datasets)
+  * SkipThought vector models: handles trigger phrases (with keywords); ensures that the bot follows the Alexa prize rules (bot shouldn't state its opinion)
   * Dual encoder models: encoding dialog history and candidate responses and selecting the best
-  * BoW: retrieve response with highest cosine similarity from several reddit and twitter topics
+  * BoW: retrieve response with highest cosine similarity from several Reddit and twitter topics
 * Retrieval-based logistic regression:
   * BoWEscapePlan: returns from a set of 35 generic responses based on a logistic classifier
 * Search Engine-based neural networks:
-  * LSTM classifier: chooses responses from a set of search engine results (trained as binary classifier to choose relevant search snippets)
+  * LSTM classifier: chooses responses from a set of search engine results (trained as a binary classifier to choose relevant search snippets)
 * Generation-based neural networks:
   * GRUQuestionGenerator: generates question conditioned on dialog history (start of question is template-based)
 * Model selection policy:
-  * Sequential decision making problem to satisfy long-term dialog with reinforcement learning (reward for each response)
+  * Sequential decision-making problem to satisfy long-term dialog with reinforcement learning (reward for each response)
   * Action-value function estimates expected return for a candidate response
   * Stochastic policy is a discrete distribution over actions based on a scoring function
   * A lot of input features to the scoring network: word embeddings, similarity metrics, PoS, dialog acts, bigram, generic response, etc…
 * Scoring model architectures:
   * Scoring model (policy) is a simple feed-forward neural network
   * Supervised pre-training with AMT labelers labeling dialogs spit out from the chatbot
-* Supervised learned reward: Predict the alexa user score with linear regression model for a dialog history and response, based on hand selected features
+* Supervised learned reward: Predict the Alexa user score with a linear regression model for a dialog history and response, based on hand-selected features
 * Learn the policy with off-policy REINFORCE: reward shaping, by giving 0 reward when a negative user response is detected, and RL reward otherwise
   * Also combine this RL with the learned reward model for automatic rewards
 * Off-policy reinforce has higher variance and lower bias, and supervised learned reward is the opposite
   * New method: trade-off between variance and bias with Q-learning an abstract discourse MDP (second figure below)
-  * At each step there is a hierachical structure, with a discrete random variable at top, based on the sets of dialog act, user sentiment and genericness
-  * Given this sample, the MDP samples a dialog history from a set, then the agent chooses an action accordint to its policy, after which there's a reward
-  * Finally a variable representing the AMT score is sampled, and new discrete state is sampled according to the current one, and the action
-* Off-policy reinforce q-learning and supervised amt offer best alexa user score
+  * At each step, there is a hierarchical structure, with a discrete random variable at top, based on the sets of dialog act, user sentiment and genericness
+  * Given this sample, the MDP samples a dialog history from a set, then the agent chooses an action according to its policy, after which there's a reward
+  * Finally, a variable representing the AMT score is sampled, and a new discrete state is sampled according to the current one, and the action
+* Off-policy reinforce q-learning and supervised amt offer best Alexa user score
   * q-learning selects responses from much riskier models (bowfact, reddit), than supervised amt (alicebot,elizabot)
   * Off-policy reinforce can hold the longest dialog, and offers best user score for long dialogs
   * Based on final alexa user scores only q-learning achieve a higher score than the base evibot+alicebot heuristic
@@ -903,7 +903,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Training memn2n on babi and testing it on augmented babi gives very bad performance
   * Training and testing on augmented babi gives better performance, especially with more data
   * Training on augmented babi and testing on normal babi gives 99% accuracy
-* Dynymic syntax and type theory with records framework used by the authors (rule-based)
+* Dynamic syntax and type theory with records framework used by the authors (rule-based)
   * To build word-by-word semantic representations
 * Gives 100% semantic accuracy on both babi and augmented babi
 ## [Flexible End-to-End Dialogue System for Knowledge Grounded Conversation](https://arxiv.org/pdf/1709.04264.pdf) [chat]
@@ -931,7 +931,7 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Matching score retrieves an answer (with confidence score) (46%)
     * Using the current utterance, and candidate contexts and responses from AMT dialogs
     * Based on bag-of-words with IDF
-  * Neural network, is the last option, if the other two fail (20%)
+  * Neural network, is the last option if the other two fail (20%)
     * Pretrained on opensubtitles and finetuned on AMT self-dialogs (they let it overfit a bit)
   * Proactive component which steers the conversation with questions related to entities (16%)
 * Preprocessing with NER and user-modeling (user preferences caught by rules)
@@ -950,7 +950,7 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Bi-directional LSTM to encode the utterance, previous agent output, and retrieved KB result encoding
   * Dialog acts as system actions based on LSTM state, and action sample with an MLP from this state
   * Belief tracker maintains and updates a probability distribution over candidate values for each goal slot
-  * Dialog agent has KB component, and can issue API calls
+  * Dialog agent has KB component and can issue API calls
     * API call with slot-type tokens can be replaced by corresponding values from belief tracker
   * Template-based NLG module to convert system action, slot values and KB entities to NL response
 * User simulator
@@ -994,12 +994,12 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Adapting the parameters of a model during the generation of a sequence at test time
   * To better capture the slightly different probability distribution
 * A long sequence is divided into a sequence of shorter sequences
-  * After each short sequence segment a backpropagation step is carried out
+  * After each short sequence segment, a backpropagation step is carried out
   * The next sequence element is evaluated with the new parameters
   * This can be applied to sequence generation as well
   * Previous adaptation updates decay exponentially over time
-* Adaptation of hidden units is not direct but rather we adapt a matrix that is multiplied with the hidden units to get the new hidden units -> less parameters to adapt (achieves a little bit lower performance)
-* Achieves better perplexities for word and character level language modelling than state-of-the-art models
+* Adaptation of hidden units is not direct but rather we adapt a matrix that is multiplied with the hidden units to get the new hidden units -> fewer parameters to adapt (achieves a little bit lower performance)
+* Achieves better perplexities for word and character-level language modeling than state-of-the-art models
 * The longer the sequence the lower perplexity the model achieves
 ## [Neural Optimizer Search with Reinforcement Learning](https://arxiv.org/pdf/1709.07417.pdf) [n-c]
 ##### Irwan Bello, Barret Zoph, Vijay Vasudevan, Quoc V. Le
@@ -1016,16 +1016,16 @@ Before starting the list of publications, that I have read and made notes on, I 
   * The sign of the gradient and the moving average is multiplied together and a number is raised to this power and then multiplied with the gradient
 * AddSign (discovered update rule)
   * The sign of the gradient and the moving average is multiplied and added to a number, and then multiplied with the gradient
-* The found update rules offer a small perforamce advantage for larger networks as well
+* The found update rules offer a small performance advantage for larger networks as well
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1709_11.png" align="top" height="200" ></a>
 ## [Multi-Task Learning for Speaker-Role Adaptation in Neural Conversation Models](https://arxiv.org/pdf/1710.07388.pdf) [chat]
 ##### Yi Luan, Chris Brockett, Bill Dolan, Jianfeng Gao, Michel Galley
 ##### 2017.10
 * The aim is to use non-conversational data to make a seq2seq model learn speaker roles (doctor, technician, etc.)
 * Multi-task learning approach:
-  * Seq2seq learns conversational model based on large general population of speakers
+  * Seq2seq learns conversational model based on the large general population of speakers
   * Autoencoder utilizes large non-conversational personal data from target speakers
-  * The decoder part of the two models are shared and jointly trained, so that the language model for generation is adepted to the target speaker
+  * The decoder part of the two models are shared and jointly trained so that the language model for generation is adapted to the target speaker
   * However one model can only be trained with 1 type of target speaker
     * So persona based model is tried as well which learns multiple speaker embeddings
 * Twitter data is used, and for the autoencoder 20 twitter users are selected and their posts without replies used as training data
@@ -1038,11 +1038,11 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Goal is to produce a description close to ground truth and to help other agent identify the target image
 * The other agent has to choose the correct image from several
 * Game played in both directions and agents trained jointly
-* Each agent has an image encoder, a native speaker module and a foreign language encoder
+* Each agent has an image encoder, a native speaker module, and a foreign language encoder
   * Image encoder is a CNN
-  * Speaker module is an RNN taking image representation as initial state
+  * Speaker module is an RNN taking image representation as the initial state
   * Foreign language encoder is another RNN
-* The model achieves better performance if image encoder or native language encoder is pretrained and fixed during translation training
+* The model achieves better performance if image encoder or native language encoder is pre-trained and fixed during translation training
 * In conclusion, the achieve bleu scores are promising but far away from NMT baselines
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1710_2.png" align="top" height="300" ></a>
 ## [DailyDialog: A Manually Labelled Multi-turn Dialogue Dataset](https://arxiv.org/pdf/1710.03957.pdf) [chat]
@@ -1055,14 +1055,14 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Each utterance is labeled as one of 7 emotion categories: {anger, disgust, fear, happiness, sadness, surprise, other}
 * Dialogs usually follow some pattern along the four dialog acts, like question-inform bi-turn dialog flow
 * 83% of dialogs falls into the "other" emotion category
-* Some baseline dialog models, including retrieval and seq2seq based are evaluated (with emotion and dialog act included)
+* Some baseline dialog models, including retrieval and seq2seq based, are evaluated (with emotion and dialog act included)
 ## [A Dual Encoder Sequence to Sequence Model for Open-Domain Dialogue Modeling](https://arxiv.org/pdf/1710.10520.pdf) [chat]
 ##### Sharath T. S., Shubhangi Tandon, Ryan Bauer
 ##### 2017.10
 * Use a history of dialog acts to get a global context for a seq2seq model
 * They also realize the problem of the loss function and try to tackle the incorporation of previous dialog turns
 * Conv-net pre-trained to predict dialog acts given input utterances, and the context encoder's hidden state is fed additionally to the decoder
-* Context encoder CNN pretrained on switchboard corpus
+* Context encoder CNN pre-trained on switchboard corpus
 * The seq2seq part is trained on cornell movie corpus
 * Seq2seq baseline where previous turns are simply concatenated performs worse than single-turn seq2seq
 * Proposed model outperforms baselines on qualitative analysis
@@ -1073,7 +1073,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### Baolin Peng, Xiujun Li, Jianfeng Gao, Jingjing Liu, Yun-Nung Chen, Kam-Fai Wong
 ##### 2017.10
 * Train a discriminator to differentiate the dialog agent responses from human ones
-  * Use output of discriminator as intrinsic reward (another critic in A2C framework)
+  * Use the output of discriminator as an intrinsic reward (another critic in A2C framework)
   * Similar to Li et al. Adversarial neural dialog generation
 * Applied to movie ticket booking dialog system
   * Binary reward at the end of each dialog
@@ -1089,7 +1089,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Contextual nonlinear multi-armed retrieval bandit networks in an online setting (feedback from users)
   * 2 BiLSTMs for encoding context (sequence of utterances) and responses
   * The vectors produced serve as input to the contextual bandits
-  * Binary reward is collected from user to update the parameters
+  * Binary reward is collected from the user to update the parameters
 * Logistic regression Thompson sampling
   * Apply an approximation of the reward on selected dimensions of a second order polynomial feature space
     * Apply sigmoid function on cMu^T
@@ -1104,9 +1104,9 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Matrix holds alignment for current and next k timesteps, conditioned on the previously predicted token and current context from encoder hidden states
   * Decoder receives the previous hidden state and predicted token and the context, which is a weighted sum of encoder annotations
     * The weights are from the first row of the alignment matrix
-  * Commitment plan vector is a binary decision whether to follow existing alignment plan or to recompute it
+  * Commitment plan vector is a binary decision whether to follow the existing alignment plan or to recompute it
     * Gumble-softmax trick to be differentiable
-    * If it is 1, then update the alignment by interpolating with the previous alignment plan (mixing ratio determined by learned gate)
+    * If it is 1, then update the alignment by interpolating with the previous alignment plan (mixing ratio determined by a learned gate)
     * If it is 0, the previous alignment plan is used, by shifting the time-step
 * Penalty added to the loss function, so the model doesn't commit too often (update the alignment plan)
 * Better than a baseline seq2seq with attention on the task of finding eulerian circuits of graphs
@@ -1125,10 +1125,10 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Train encoder and decoder by reconstructing a sentence given a (random) noisy version in the same language
   * Or by translating it to the other language (which is a noisy version by itself), and translating it back
 * Final loss function is a weighted sum of auto-encoding, cross-domain and adversarial loss
-* Evaluation done by translating from a language to another and then back to the original, and computing bleu score over original inputs and their reconstruction
-* Proposed model outperforms word-by-word unsupervised baseline
-  * Performs on-par with supervised model trained on less parallel sentences
-  * If trained on same amount of data supervised model far outperforms it however
+* Evaluation is done by translating from a language to another and then back to the original, and computing bleu score over original inputs and their reconstruction
+* Proposed model outperforms the word-by-word unsupervised baseline
+  * Performs on-par with a supervised model trained on less parallel sentences
+  * If trained on the same amount of data supervised model far outperforms it however
 * Ablation study shows that the pretraining together with the cross-domain loss is the most important
   * After that comes the noising of sentences, since without noise the model merely learns to copy the input sentence
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_3.png" align="top" height="110" ></a>
@@ -1145,9 +1145,9 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Directly optimize sequence metrics, by computing a set of outputs and scoring them (Each word has the same loss)
     * One approach is to compute this set with beam search
     * Second strategy is sampling over model's output distribution
-  * Sequence NLL: sum of token log probabilities, normalized by number of tokens
+  * Sequence NLL: the sum of token log probabilities, normalized by the number of tokens
   * Risk: Minimize a cost function based on Bleu or Rogue
-  * MultiMargin: difference between cost of pseudo-reference and candidate response, based on pre-softmax score
+  * MultiMargin: the difference between the cost of pseudo-reference and candidate response, based on the pre-softmax score
   * SoftmaxMargin: sequence NLL augmented with a cost inside the exponent
 * Combined objectives:
   * Weighted combination of a token and sequence level loss
@@ -1167,18 +1167,18 @@ Before starting the list of publications, that I have read and made notes on, I 
   * This is made up of the entire LSTM encoded dialog history
   * A different LSTM is used to encode the so-far generated response
   * Decoder is a dense layer, predicting the likelihood of current token
-  * Greedy decoding is used to generate token
+  * Greedy decoding is used to generate a token
 * Discriminator performs token-level binary classification
-  * Whether current token is machine or human generated
-  * Takes as input the token, the previous dialog utterances and the incomplete answer
+  * Whether the current token is machine or human-generated
+  * Takes as input the token, the previous dialog utterances, and the incomplete answer
     * These are processed by two different LSTMs from the encoder, and then fed into a dense layer
   * This way backpropagation can be used instead of reinforcement learning
 * Adversarial training starts with a pre-traind model using teacher forcing
 * Since whole dialogs are fed into the model, machine generated dialogs are also generated in each epoch by the model
 * Discriminator and generator are trained alternately
   * Discriminator is trained on the machine and human dialogs to distinguish between them
-  * Then, generator is trained on the machine generated dialogs, minimizing the difference between the discriminator output and 1
-  * After that, generator is also trained on only the human dialog dataset with standard cross-entropy loss
+  * Then, the generator is trained on the machine-generated dialogs, minimizing the difference between the discriminator output and 1
+  * After that, the generator is also trained on only the human dialog dataset with standard cross-entropy loss
 * Dataset is from online english courses
 * Human and adversarial evaluation used (as in Li et al.)
   * Jaccard index between human and adversarial evaluation is 0.58
@@ -1196,11 +1196,11 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Each user is represented by a different decoder RNN
 * Shared and personal component trained together with RL (Reinforce algorithm)
   * Agent takes a combination of general and personal rewards
-  * Personal rewards when user confirms suggestion of agent
-  * General reward when user provides information about target task
+  * Personal rewards when the user confirms the suggestion of the agent
+  * General reward when the user provides information about target task
   * Big general reward when system helps user finish target task
-  * Negative general reward when user rejects to proceed
-  * Shared params updated at each iteration, while personalized params updated based on data collected from corresponding user
+  * Negative general reward when the user rejects to proceed
+  * Shared params updated at each iteration, while personalized params updated based on data collected from the corresponding user
 * This decoder is also integrated into the HRED model
 * Model tested in a coffee ordering task setting (very limited dataset)
 * Word-level transfer models perform better than sentence-level transfer
@@ -1214,16 +1214,16 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Domain is movie-booking with 39 actions (each slot has to actions, inform and request)
 * Per-turn penalty is given, so that dialog is as short as possible
 * In q-learning the optimal, but intractable Q-policy can be approximate with a learned neural network for example (DQN)
-* Bayes-by-backprop: the weights of a neural network are sampled from a gaussain distribution
-  * Learn params by minimizing KL-divergence between variational approximation of the distribution and the posterior
+* Bayes-by-backprop: the weights of a neural network are sampled from a gaussian distribution
+  * Learn params by minimizing KL-divergence between the variational approximation of the distribution and the posterior
 * Bayes-by-backprop Q-network (BBQN), integrates DQN with bayes-by-backprop networks
   * The authors use a simple MLP
-  * BBQ network trained with q-learning, and monte carlo sampling is used over the frozen network to generate targets
+  * BBQ network trained with q-learning and Monte Carlo sampling is used over the frozen network to generate targets
   * Targets can also be computed with maximum a posterior (MAP) estimate
 * Variational Information Maximizing Exploration (VIME) can be used in BBQN to encourage unexplored state-action regions
 * Rule-based agents is used to pre-fill replay buffer so that BBQN sees some successful dialogs
 * Representing dialog state with a vector:
-  * One-hot representations of act and slot corresponding to current user action
+  * One-hot representations of act and slot corresponding to the current user action
   * Act and slot corresponding to last agent action
   * A bag of slots corresponding to all previously filled slots
   * Knowledge base counts
@@ -1235,11 +1235,11 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Produces a probability distribution over candidate values for each of tracked goals
   * Utterance-level LSTM is used to encode utterance
 * System action emitted based on current dialog state and retrieved info from KB (using a separate MLP-based policy network)
-  * This is translated to NL using template-based generator
+  * This is translated to NL using a template-based generator
 * The authors first train the system in a supervised manner using task-oriented corpora.
-  * Then user REINFORCE to further train the agent (reward at the end of dialog)
+  * Then user REINFORCE to further train the agent (reward at the end of the dialog)
   * Penalty is given, to encourage shorter task completion time
-* RL clearly improves task success rate and accomplishes task in fewer turns than SL
+* RL clearly improves the task success rate and accomplishes the task in fewer turns than SL
   * Updating only the policy network results in less improvement than end-to-end RL
 ## [Are You Talking to Me? Reasoned Visual Dialog Generation through Adversarial Learning](https://arxiv.org/pdf/1711.07613.pdf) [chat]
 ##### Qi Wu, Peng Wang, Chunhua Shen, Ian Reid, Anton van den Hengel
@@ -1260,8 +1260,8 @@ Before starting the list of publications, that I have read and made notes on, I 
     * The three attended features are concatenated
     * This is fed to an LSTM to compute the probability of generating each token
 * Teacher forcing, whereby the generator is alternately updated based on discriminator reward and MLE loss
-* While model is mainly generation-based, evaluation is done in retrieval style: rank a set of responses
-* Generator pretrained on dataset, and discriminator pretrained as well
+* While the model is mainly generation-based, evaluation is done in retrieval style: rank a set of responses
+* Generator pretrained on the dataset, and discriminator pretrained as well
 * The proposed model performs better than previous state-of-the-art (which also used attention)
   * On recall@k as well as human evaluation
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1711_8.png" align="top" height="350" ></a>
@@ -1279,11 +1279,11 @@ Before starting the list of publications, that I have read and made notes on, I 
   * If no match, the system tries to get a response from Evi (KB QA provided by Amazon)
   * If even this fails, then retrieval and generative models are employed
 * Context and topic history is tracked
-* Retrieval is based on recent twitter data
+* Retrieval is based on recent Twitter data
   * Randomly select from twitter posts related to recognized entities
 * Train an SVM classifier to rerank the candidate responses from seq2seq, based on engagement (binary)
-* Alexa user score is used to see how different modules affect quality of bot
-  * Evi is used more in higher rated dialogs
+* Alexa user score is used to see how different modules affect the quality of the bot
+  * Evi is used more in higher-rated dialogs
 * Neural generative model is used the most
 * Mean score achieved is less than the MILAbot
   * Main problems are that the bot is not engaging or coherent
@@ -1304,16 +1304,16 @@ Before starting the list of publications, that I have read and made notes on, I 
 ## [Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm](https://arxiv.org/pdf/1712.01815.pdf) [n-c]
 ##### David Silver, Thomas Hubert, Julian Schrittwieser, Ioannis Antonoglou, Matthew Lai, Arthur Guez, Marc Lanctot, Laurent Sifre, Dharshan Kumaran, Thore Graepel, Timothy Lillicrap, Karen Simonyan, Demis Hassabis
 ##### 2017.12
-* Alphazero learns to play chess, shogi and go entirely by self-play at superhuman level
-* At each step an action vector is outputted representing the probability of each action based on the state, and a scalar value estimating the expected outcome
+* Alphazero learns to play chess, shogi and go entirely by self-play at a superhuman level
+* At each step, an action vector is outputted representing the probability of each action based on the state, and a scalar value estimating the expected outcome
 * General-purpose Monte-Carlo tree search (MTCS) used
   * Each search consists of a series of simulated self-play games traversing the tree
-* At the end of each game a reward is given to the neural network policy
-  * Parameters updated to minimize predicted outcome and actual outcome
-  * And to maximize similarity of policy vector to search probabilities
+* At the end of each game, a reward is given to the neural network policy
+  * Parameters updated to minimize predicted outcome and the actual outcome
+  * And to maximize the similarity of policy vector to search probabilities
 * Alphazero outperforms best-programs in each game
   * Trained for less than a day on 5000 TPUs
-* Alphazeros performance scales better with thinking time / move than Stockfish
+* Alphazeros performance scales better with thinking time/move than Stockfish
 ## [Why Do Neural Dialog Systems Generate Short and Meaningless Replies? A Comparison between Dialog and Translation](https://arxiv.org/pdf/1712.02250.pdf) [chat]
 ##### Bolin Wei, Shuai Lu, Lili Mou, Hao Zhou, Pascal Poupart, Ge Li, Zhi Jin
 ##### 2017.12
@@ -1327,16 +1327,16 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Define reply generation as an MDP, parameterized by enc-dec
 * Combine on-policy with off-policy policy gradient
 * Two types of rewards:
-  * Utterance-level reward captures quality of generated agent utterance compared with target from training data (with BLEU)
-  * Dialog-level reward captures contribution of reply to achieving dialog goals
+  * Utterance-level reward captures the quality of generated agent utterance compared with target from training data (with BLEU)
+  * Dialog-level reward captures the contribution of reply to achieving dialog goals
     * Negative reward if an API call is issued too early or too late, and positive reward for correct API call parameters
 * Reward shaping used to give rewards to intermediate actions
   * Approximate reward based on bleu; last action reward is the true reward
 * Off-policy policy gradient to help with exploration:
   * Maximize probability of actions in dataset weighted by importance sampling ratios
 * bAbI dialog task 6 dataset
-  * they fed all KB restaurants and attributes into encoder
-  * achieves slightly better performance than baseline
+  * they fed all KB restaurants and attributes into the encoder
+  * achieves slightly better performance than the baseline
 ## [Peephole: Predicting Network Performance Before Training](https://arxiv.org/pdf/1712.03351.pdf) [n-c]
 ##### Boyang Deng, Junjie Yan, Dahua Lin
 ##### 2017.12
@@ -1345,7 +1345,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * The prediction is also conditioned on the number of epochs
   * Thus the entire learning curve can be predicted
 * CNN layer encoding:
-  * A vector representing the type of layer, kernel width and height and number of channels
+  * A vector representing the type of layer, kernel width and height, and number of channels
   * Similar to word embeddings the discrete vector is transformed to a continuous one
 * Final prediction is given by an MLP based on concatenation of last LSTM hidden state and the epoch index embedding
 * Block-based generation to acquire training samples
@@ -1367,7 +1367,7 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Use the reward predictor to predict the performance of networks with cells consisting of 2 blocks, and pick K most promising ones, compute actual reward and update predictor based on these, then iteratively use more and more blocks
 * The max number of blocks is five, so in total 1280 models are trained
 * The final best network achieves same performance on CIFAR-10 as the best one from NAS, but fewer networks had to be trained, and initial networks are smaller, so less training time
-* The best network on CIFAR-10 is ported to ImageNet and achieves same performance as previous state-of-the-arts
+* The best network on CIFAR-10 is ported to ImageNet and achieves the same performance as previous state-of-the-arts
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712_3.png" align="top" height="250" ></a>
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1712_4.png" align="top" height="300" ></a>
 ## [Deep Neuroevolution: Genetic Algorithms are a Competitive Alternative for Training Deep Neural Networks for Reinforcement Learning](https://arxiv.org/pdf/1712.06567.pdf) [n-c]
@@ -1379,7 +1379,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Novelty search: reward given to agents that perform behavior never seen before (this avoids local optima)
   * It doesn't get stuck where normal GA would get stuck in the image hard maze problem
 * Atari and human locomotion tasks used to benchmark
-  * GA outperforms DQN and AC3 on some games, but performs worse on others
+  * GA outperforms DQN and AC3 on some games but performs worse on others
 * Simple random search also outperforms DQN and AC3 on a few games
 ## [Toward Continual Learning for Conversational Agents](https://arxiv.org/pdf/1712.09943.pdf) [chat]
 ##### Sungjin Lee
@@ -1389,30 +1389,30 @@ Before starting the list of publications, that I have read and made notes on, I 
 * With continual learning the total loss function over all tasks has to be minimized
   * Without access to prior tasks -> leads to catastrophic forgetting
   * To combat this a modified loss function is used, to preserve the weights learned from prior tasks
-* Small, in-house human-humand and human-computer datasets used
+* Small, in-house human-human and human-computer datasets used
 * Weight transfer alone is not enough, the performance diminishes when switching between two tasks
-  * The elastic loss however performs better
+  * The elastic loss, however, performs better
 ## [An Ensemble Model with Ranking for Social Dialogue](https://arxiv.org/pdf/1712.07558.pdf) [chat]
 ##### Ioannis Papaioannou, Amanda Cercas Curry, Jose L. Part, Igor Shalyminov, Xinnuo Xu, Yanchao Yu, Ondrej Dušek, Verena Rieser, Oliver Lemon
 ##### 2017.12
 * Rule-based bots:
-  * Persona, eliza, weatherbot
+  * Persona, Eliza, Weatherbot
 * Retrieval bots:
-  * Newsbot, factbot, evi
+  * Newsbot, Factbot, Evi
 * Response selection in 3 steps:
-  * Bot prio list
-  * Contextual prio: newsbot is prioritized if it stays on topic
+  * Bot priority list
+  * Contextual priority: newsbot is prioritized if it stays on topic
   * Ranking if no default bots fired
-* They experimented with data-driven bots, which weren't included in final system (lol)
+* They experimented with data-driven bots, which weren't included in the final system (lol)
 * Ranker:
-  * Hand-egineered: coherence, flow, questions, same topic, dullness, sentiment polarity
-  * Linear classifer, based on n-grams, and dialog features
+  * Hand-engineered: coherence, flow, questions, same topic, dullness, sentiment polarity
+  * Linear classifier, based on n-grams, and dialog features
 ## [Personalizing Dialogue Agents: I have a dog, do you have pets too?](https://arxiv.org/pdf/1801.07243.pdf) [chat]
 ##### Saizheng Zhang, Emily Dinan, Jack Urbanek, Arthur Szlam, Douwe Kiela, Jason Weston
 ##### 2018.01
-* [Dialog dataset](https://github.com/facebookresearch/ParlAI/tree/master/projects/personachat) constructed by crowdworkers, containing about 160k utterances
+* [Dialog dataset](https://github.com/facebookresearch/ParlAI/tree/master/projects/personachat) constructed by crowd workers, containing about 160k utterances
 * Each dialog consists of two specific personas finding out information about each other
-* Revised personas are constructed that are similar to original persona, so that models don't simply learn to copy text from the persona into the dialog
+* Revised personas are constructed that are similar to original persona so that models don't simply learn to copy text from the persona into the dialog
 * 4 training scenarios:
   * Conditioning on no persona, conditioning on one of the personas, and conditioning on both
 * Both ranking and generative models are tested
@@ -1420,7 +1420,7 @@ Before starting the list of publications, that I have read and made notes on, I 
   * During decoding the decoder attends to the profile representation (picture below)
 * Results:
   * Most models have better hits@1 if persona info is given during training
-  * Revised personas perform worse, since word overlap is more rare, thus it is a harder problem
+  * Revised personas perform worse since word overlap is rarer, thus it is a harder problem
   * Based on human evaluation ranking models perform better than generative ones, and persona helps a bit
     * Also a ranking system trained on opensubtitles achieves much lower performance
     * Human evaluation has very high variance
@@ -1455,15 +1455,15 @@ Before starting the list of publications, that I have read and made notes on, I 
     * Topic-specific keywords coverage: number of distinct keywords from DAN, on a given topic (more is better)
 * Topic depth shows almost the same correlation as user rating with response error rate (amazon manual utterance evaluation)
   * Much higher correlation than what avg. dialog length has
-* Topic breadth correlates much worse, however this is expected, it is more complementary to user ratings (to eliminate repetitiveness)
+* Topic breadth correlates much worse, however, this is expected, it is more complementary to user ratings (to eliminate repetitiveness)
 ## [Improving Variational Encoder-Decoders in Dialogue Generation](https://arxiv.org/pdf/1802.02032.pdf) [chat]
 ##### Xiaoyu Shen, Hui Su, Shuzi Niu, Vera Demberg
 ##### 2018.02
-* A separate CVAE and AE is used, where the CVAE generates the input latent variables to the AE decoder (modelled with RNN)
+* A separate CVAE and AE is used, where the CVAE generates the input latent variables to the AE decoder (modeled with RNN)
 * RNN encoder extracts the corresponding latent variable target for each turn, based on which a CVAE is trained to reconstruct it through context-dependent Gaussian noise
 * The CVAE replaces an AED (adversarial enc-dec), thus alternating is needed between the AE phase and the CVAE phase (see images)
-  * In CVAE phase a sample is obtained from the AE by transforming dialog context into continuous embedding and is used as target for max likelihood training (RNN encoder is fixed during this phase because it is from AE)
-  * In AE phase an utterance is encoded to continuous latent variable, and a corresponding one is sampled from CVAE posterior distribution
+  * In CVAE phase a sample is obtained from the AE by transforming dialog context into continuous embedding and is used as the target for max likelihood training (RNN encoder is fixed during this phase because it is from AE)
+  * In AE phase an utterance is encoded to a continuous latent variable, and a corresponding one is sampled from CVAE posterior distribution
 * KL divergence constraint added to RNN encoder in AE
 * Scheduled sampling is used to go from ground truth latent variable to noisier one, produced by CVAE
 * Trained on dailydialog, human evaluation gives more fluency than other VAE models
@@ -1472,7 +1472,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 ## [A Hierarchical Latent Structure for Variational Conversation Modeling](https://arxiv.org/pdf/1804.03424.pdf) [chat]
 ##### Yookoon Park, Jaemin Cho, Gunhee Kim
 ##### 2018.04
-* They address the degeneration problem of VAE-s: A powerful modell like RNN learns to ignore the latent variables
+* They address the degeneration problem of VAE-s: A powerful model like RNN learns to ignore the latent variables
 * VHCR model proposed, with a hierarchical latent structure, and an utterance drop regularization technique
 * The ignorance of the latent variable can be shown using the KL-divergence term in the loss function, which falls to zero
 * Another problem is the data sparsity: if conditioned on context, there exist very few targets to the same context
@@ -1502,22 +1502,22 @@ Before starting the list of publications, that I have read and made notes on, I 
     * Because of the known issues of VAE, they modify the loss function to also optimize mutual information, which is similar to adversarial auto-encoders
   * Another model is using the skip-thought model: discrete variational skip thought (DI-VST)
     * Recognition is the same, but here two RNNs used to predict previous and next sentence
-* Additionaly there is an encoder-decoder network, and a policy network
+* Additionally there is an encoder-decoder network and a policy network
   * This is used to encode the context and generate the response using samples from the VAE
-  * Policy network trained to predict aggregated posterior from context
+  * Policy network trained to predict aggregated posterior from the context
   * An additional loss is used based on the recognition network to penalize the decoder is its generated responses don't reflect the attributes in the latent variable (LAED)
-    * For this a relaxation method is used: weight the word embeddings of the vocab with the probability prediction by the decoder, because otherwise it would be discrete (1 word at each step)
+    * For this a relaxation method is used: weight the word embeddings of the vocab with the probability prediction by the decoder because otherwise, it would be discrete (1 word at each step)
 * Using multiple small latent variables is better than using one large, according to perplexity, and the mutual information metrics
 * DI-VST is better at learning dialog acts and emotions through the latent variables on DailyDialog
-  * Although homogenity is still pretty low (0.34 and 0.12)
+  * Although homogeneity is still pretty low (0.34 and 0.12)
 * When LAED is added, the attribute accuracy of the model increases, because the decoder is forced to take into account the latent variable
 ## [Sounding Board: A User-Centric and Content-Driven Social Chatbot](https://arxiv.org/pdf/1804.10202.pdf) [chat]
 ##### Hao Fang, Hao Cheng, Maarten Sap, Elizabeth Clark, Ari Holtzman, Yejin Choi, Noah A. Smith, Mari Ostendorf
 ##### 2018.04
 * NLU-DM-NLG
-  * Dialog manager stores context and comminucates with a knowledge graph
+  * Dialog manager stores context and communicates with a knowledge graph
 * NLU extracts the speaker's goals, the potential topic, and sentiment
-* DM is a hierarchical state-based dialog model, with a master than manages the overall conversation, and a collection of miniskills
+* DM is a hierarchical state-based dialog model, with a master than manages the overall conversation, and a collection of mini skills
 * Response generation consists of speech acts from four categories: grounding, inform, request, and instruction
 * The model is adapted to the user personality based on some probing questions
   * More extroverted personalities tend to rate the chatbot higher
@@ -1529,13 +1529,13 @@ Before starting the list of publications, that I have read and made notes on, I 
 * DialogWAE models the data distribution by training a GAN within the latent variable space
 * Distribution of latent variable is modeled by GAN, which transforms random noise
   * This random noise is drawn from a normal distribution whose mean and covariance matrix are computed from the context with a feed-forward network
-  * Optimization: minimize the wasserstein distance between prior and posterior, and the NLL of a reconstructed response
+  * Optimization: minimize the Wasserstein distance between prior and posterior, and the NLL of a reconstructed response
 * This is wrapped by an encoder-decoder architecture
   * At training the posterior is computed (based on context and response), and the decoder RNN computes the reconstruction loss from this
   * A discriminator (FFN) is trained to tell apart prior and posterior samples
-* Sampling from gaussian distribution doesn't capture the multimodal nature of responses
-  * Thus a mixture of gaussian distributions is used
-  * Gumbel-softmax is used to sample a gaussian component
+* Sampling from Gaussian distribution doesn't capture the multimodal nature of responses
+  * Thus a mixture of Gaussian distributions is used
+  * Gumbel-softmax is used to sample a Gaussian component
 * Training is done by alternating between an AE phase where the reconstruction loss of responses is minimized and a GAN phase during which the aggregated posterior distribution of the latent variable is matched with the prior distribution
 * Evaluation metrics: BLEU, BOW embedding, distinct
   * For each context 10 reponses are sampled
@@ -1549,7 +1549,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * The objective of seq2seq is the same as minimizing KL divergence between predicted and true probability
   * However this doesn't penalize enough the common responses where predicted prob. is high and true prob. is low
 * Use coherence between reply and input to estimate true prob.
-  * Cosine sim., pretrained matching models,
+  * Cosine sim., pre-trained matching models,
   * And dual-learning agents: 2 seq2seq models
     * First agent generates response, second agent calculates coherence and sends it to first agent
     * Then this is repeated for the second agent as well
@@ -1564,7 +1564,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * 3 types of words are identified: interrogative, topic, ordinary
   * At decoding first a type distribution is estimated
 * Soft typed decoder estimates three type-specific generation distributions over the vocab.
-* Hard typed decoder uses gumbel-softmax to approximate argmax of the predicted types
+* Hard typed decoder uses Gumbel-softmax to approximate argmax of the predicted types
   * Words are pre-classified in types for each input, and only words of the highest prob. type are generated (not over whole vocab.)
 * Significantly better on the distinct unigrams and bigrams metric than baseline seq2seq
   * Also much higher relevant topic word ratio in responses
@@ -1604,14 +1604,14 @@ Before starting the list of publications, that I have read and made notes on, I 
   * For each high level, 3 low levels: statement, question, answer
 * From the data it is concluded that context switch and questions are important to make a dialog longer
 * A dialog act classifier is learned based on the manual annotations
-  * HRE encodes the dialog, and MLP at the end predicts dialog act probabilities for next uttrerance
+  * HRE encodes the dialog, and MLP at the end predicts dialog act probabilities for next utterance
   * Achieves 70% accuracy, it is employed to classify all dialog data
 * For the dialog model, the dialog act classifier is also trained (policy network), together with the response generator
-  * Response generator is not hierarchical however, its inputs are the last two utterances and the predicted dialog act
+  * Response generator is not hierarchical, however, its inputs are the last two utterances and the predicted dialog act
 * After training the dialog model with supervised learning, they only train further the policy network with self-play reinforcement learning
   * Reward is the dialog length, and response relevance
   * Response relevance is a trained (with negative sampling) LSTM model estimating the relevance between response and a context
-  * Dialogs are terminated if the utterances are repetative or a length limit is reached
+  * Dialogs are terminated if the utterances are repetitive or a length limit is reached
 * Performance of the SL and RL model is better (than VHRED, RL-S2S baselines) only according to distinct metric
   * Also much better according to human evaluation, RL model is either very good or very bad, while SL is more average
   * Also longer average dialog length than RL-S2S, both in machine-machine and human-machine setting
@@ -1625,16 +1625,16 @@ Before starting the list of publications, that I have read and made notes on, I 
   * First a set of suitable words has to be found
   * Then this set of words has to be ordered to form a response
 * Analysing the 2 probabilities
-  * The set of words probability leads to optimizing for high frequency words from set of replies to given input
+  * The set of words probability leads to optimizing for high-frequency words from a set of replies to given input
   * The word ordering probability just acts as a language model (basically independent from input)
-* A new loss is proposed, where there is a term trying to minimise the logprob of a randomly sampled negative response (not given to query)
+* A new loss is proposed, where there is a term trying to minimize the log prob of a randomly sampled negative response (not given to query)
   * This is considered more as a regularization than standard loss function
 * Slightly better than the simple seq2seq according to human evaluation and distinct metric
 ## [Aiming to Know You Better Perhaps Makes Me a More Engaging Dialogue Partner](https://arxiv.org/pdf/1808.07104.pdf) [chat]
 ##### Yury Zemlyanskiy, Fei Sha
 ##### 2018.08
 * The chatbot's goal is to choose utterances that elicit responses from the other agent which increase its understanding of it
-* There is a group of personality traits and the chatbot has to minimize so that it arrives to a set which characterizes the other agent
+* There is a group of personality traits and the chatbot has to minimize so that it arrives at a set which characterizes the other agent
 * Maximize mutual information between dialog and revealed personality (discovery score)
 * Rerank beam search samples based on discovery score
 * Discovery score improves the engagingness of the chatbot in human evaluation
@@ -1642,7 +1642,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### Ashutosh Baheti, Alan Ritter, Jiwei Li, and Bill Dolan
 ##### [Pytorch (official)](https://github.com/abaheti95/DC-NeuralConversation)
 ##### 2018.09
-* Models trained to maximize conditional likelihood assign low probability to content words compared to function words
+* Models trained to maximize conditional likelihood assign a low probability to content words compared to function words
 * A topic constraint is added to the training objective
   * A random variable is defined over topics, and the probability of this variable given the source, and the prob. given the output has to be similar (dot product)
   * HMM-LDA model is used to estimate topic probability distribution given a sentence (word-wise, so it works with beam search)
@@ -1655,27 +1655,27 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Should-not-change attack
   * Random swap: swap adjacent words
   * Stopword dropout
-  * Data-level paraphrasing: only change words by their synonims
+  * Data-level paraphrasing: only change words by their synonyms
   * Generative-level paraphrasing: sentence-level paraphrase using neural networks
-  * Grammar errors: introduce real grammar errors based on huge corpus
+  * Grammar errors: introduce real grammar errors based on a huge corpus
 * Should-change attack
   * Negate the root verb, change verbs
   * Adjectives or adverbs to their antonyms
   * Turn utterances to random
   * Turn utterances to random but keep entities
   * Turn only entities to random
-* 3 types of training: train with normal data, evaluate on advers attacks, train with advers attack evaluate on advers attacks, train with advers attacks evaluate on normal data
+* 3 types of training: train with normal data, evaluate on adversarial attacks, train with adversarial attack evaluate on adversarial attacks, train with adversarial attacks evaluate on normal data
   * For training on should-change attacks, use max-margin loss together with maximum likelihood
 * VHRED and RL model are generally not robust to the attacks, and training on adversarial data makes them more robust
 ## [Training Millions of Personalized Dialogue Agents](https://arxiv.org/pdf/1809.01984.pdf) [chat]
 ##### Pierre-Emmanuel Mazare, Samuel Humeau, Martin Raison, Antoine Bordes
 ##### 2018.09
-* From the huge reddit dump, they create personas using a profile's sentences that are about themselves
+* From the huge Reddit dump, they create personas using a profile's sentences that are about themselves
 * Dataset is constructed only as single turn
 * A retrieval model is used, and there is a separate persona and input encoder
 * Conditioning on personas clearly improves the recall metric
-* Transformer model achieves best performance
-* First training on the reddit data and then finetuning on persona-chat is much better than just training on persona-chat
+* Transformer model achieves the best performance
+* First training on the Reddit data and then finetuning on persona-chat is much better than just training on persona-chat
 ## [Generating Informative and Diverse Conversational Responses via Adversarial Information Maximization](https://arxiv.org/pdf/1809.05972.pdf) [chat]
 ##### Yizhe Zhang, Michel Galley, Jianfeng Gao, Zhe Gan, Xiujun Li, Chris Brockett, Bill Dolan
 ##### 2018.09
@@ -1684,9 +1684,9 @@ Before starting the list of publications, that I have read and made notes on, I 
 * A backward model is used to calculate this variational lower bound over the mutual information
 * CNN encoder is used, and its output is fed into LSTM decoder together with a random noise vector
 * Soft-argmax is used to make it differentiable, and to be able to use deterministic policy gradient
-* For the discriminator, the source, the target and the generated response are all projected to the same space (learned embedding)
-  * Cosine similarity between projected S,T and S,T' is computed
-* Generator tries to minimize difference between projected S,T and S,T', while discriminator tries to maximize it
+* For the discriminator, the source, the target, and the generated response are all projected to the same space (learned embedding)
+  * Cosine similarity between projected S, T and S, T' is computed
+* Generator tries to minimize the difference between projected S, T and S, T', while discriminator tries to maximize it
 * Evaluation metrics are BLEU, the 3 embedding-based and the two distinct metrics, and an entropy metric
 * On all of them the AIM is better than a seq2seq-MMI baseline and a GAN baseline
 * According to human evaluation the AIM is better in informativeness than MMI, but on par in relevance
@@ -1698,7 +1698,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Latent variable based on context and based on coherence
 * Context gate to control the reliance on context or already generated response
   * This is dependent on coherence variable
-  * But this coherence is computed based on dataset and fixed (better results than using the true coherence for each example)
+  * But this coherence is computed based on the dataset and fixed (better results than using the true coherence for each example)
 * Coherence measure: Cosine distance of source and response with stop word filtering
 * Base model is a cVAE
   * One of the losses is to minimize KL between prior and posterior network
@@ -1721,17 +1721,17 @@ Before starting the list of publications, that I have read and made notes on, I 
 ## [Neural Approaches to Conversational AI](https://arxiv.org/pdf/1809.08267.pdf) [chat]
 ##### Jianfeng Gao, Michel Galley, Lihong Li
 ##### 2018.09
-* 70 page long paper, which offers a good in-depth introduction to the many aspects of conversational AI as a field.
+* 70-page long paper, which offers a good in-depth introduction to the many aspects of conversational AI as a field.
 * **Abstract**: The present paper surveys neural approaches to conversational AI that have been developed in the last few years. We group conversational systems into three categories: (1) question answering agents, (2) task-oriented dialogue agents, and (3) chatbots. For each category, we present a review of state-of-the-art neural approaches, draw the connection between them and traditional approaches, and discuss the progress that has been made and challenges still being faced, using specific systems and models as case studies.
 ## [Contextual Topic Modeling for Dialog Systems](https://arxiv.org/pdf/1810.08135.pdf) [chat]
 ##### Chandra Khatri, Rahul Goel, Behnam Hedayatnia, Angeliki Metanillou, Anushree Venkatesh, Raefer Gabriel, Arindam Mandal
 ##### 2018.10
-* Data from 2017 alexa prize is annotated with dialog acts and topics
+* Data from 2017 Alexa prize is annotated with dialog acts and topics
   * Keywords useful for determining topic are also labeled
 * Dialogs are also rated by humans for coherence and engagement (based on 4 yes-no questions about the dialog)
 * Topical depth (number of consecutive on-topic utterances) highly correlated with coherence and engagement
 * CDAN and CADAN, models extending the originals with context
-  * Either average of utterances is used or dialog acts as context
+  * Either average of utterances is used or dialog acts as the context
 * BiLSTM performs best (classification accuracy) with added context and dialog acts
 * Context extended ADAN performs best for keyword detection
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1810.png" align="top" height="220" ></a>
@@ -1740,7 +1740,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### 2018.10
 * Li et al. Persona model modified to work with personality types (OCEAN score for 5 types)
 * Ocean score for each speaker is computed based on a number of utterances from that speaker
-* Pretraining on opensubs, because the tv-series dataset used is only 100k samples
+* Pre-training on opensubs, because the tv-series dataset used is only 100k samples
 * Sample utterances are computed for each personality on a test set
 * The Ocean score is able to distinguish somewhat well between personalities (60%)
 * Baseline model achieves only 0.16 F1
@@ -1754,8 +1754,8 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Achieve this by maximizing MMI of current utterance with both past and future contexts
 * Replace utterance with continuous code space learned from the whole dialog flow
   * Follow gaussian distribution
-* Dialog history and future encoded with hierarchical rnn
-  * MLP on top to estimate gaussian mean and covarianve
+* Dialog history and future encoded with hierarchical RNN
+  * MLP on top to estimate Gaussian mean and covariance
 * Based on history and code space the decoder computes output
 * At test time the code space is sampled based on only the history (prior distribution)
   * Use variational inference to maximize variational lower bound
@@ -1776,7 +1776,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Also pre-train the model for next sentence prediction:
   * Half the time a sentence is the true next sentence, and half the time it is random
     * Model has to predict a binary label
-* For classification fine-tuning just a classification layer is added, and all paramters are finetuned
+* For classification fine-tuning, just a classification layer is added, and all parameters are finetuned
 * For other types of tasks specific finetuning layers are added
 * It beats previous SOTA an all GLUE tasks
 * Extensive ablation study is conducted for pre-training type, number of steps and model size
@@ -1784,12 +1784,12 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### Nicolas Gontier, Koustuv Sinha, Peter Henderson, Iulian Serban, Michael Noseworthy, Prasanna Parthasarathi, Joelle Pineau
 ##### 2018.11
 * They have some new dataset, but no link yet
-* Ensemble model with a ranker that ranks generated responses, and then select one to output
-  * Generative, retrieval and rule-based systems
+* Ensemble model with a ranker that ranks generated responses, and then selects one to output
+  * Generative, retrieval, and rule-based systems
   * Neural question generator generates a question based on the news article
 * The dataset has a news article at the beginning of a dialog, which the dialog should be about
 * Supervised scoring:
-  * Predict human vote (from dataset) based on conversation history
+  * Predict human vote (from the dataset) based on conversation history
   * There are many different features used for this classifier
   * Classifier achieves 64% accuracy
 * RL based scorer:
@@ -1810,7 +1810,7 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Length correlates poorly with user rating
 * Ranker takes as input previous utterances and other features like sentiment and names
   * MLP at the end outputs rating (or dialog length)
-* Evaluation is done with sentiment analysis, to check goodness of replies against a set of positive replies
+* Evaluation is done with sentiment analysis, to check the goodness of replies against a set of positive replies
   * How well can the ranker distinguish between positive and negative replies
 * Training with dialog length achieves slightly better performance than user rating (at a sufficiently big dataset size)
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811_3.png" align="top" height="270" ></a>
@@ -1823,8 +1823,8 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Model consists of a latent word inference and a response generation network
   * Response generator encodes the input and sampled words to generate a set of responses
   * Use the minimum of individual losses of responses as overall loss
-* Pretrain the latent word inference network on keyword extraction task
-* Pretrain generator network using top 1 inferred latent word
+* Pre-train the latent word inference network on keyword extraction task
+* Pre-train generator network using top 1 inferred latent word
 * Then jointly train them, using RL for the word inference network, and backprop for the generator
 * Only sample from a smaller set of words (specified for each input), because of huge latent space
 * The proposed model is much better according to human evaluation than S2S and CVAE baselines
@@ -1834,19 +1834,19 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### [Pytorch (official)](https://github.com/facebookresearch/ParlAI/tree/master/projects/wizard_of_wikipedia)
 ##### 2018.11
 * [Dataset constructed](https://github.com/facebookresearch/ParlAI/tree/master/parlai/tasks/wizard_of_wikipedia) where there is a wizard and an apprentice
-  * They have to talk about some topics, but the wizard has access to relevant wikipedia articles
-  * The relevant wikipedia article retrieval model is a simple fixed model
+  * They have to talk about some topics, but the wizard has access to relevant Wikipedia articles
+  * The relevant Wikipedia article retrieval model is a simple fixed model
   * The wizard chooses a relevant article and sentence to his/her response (which will be used in the dataset)
 * Input is the initial topic and the utterances so far
-  * Plus the retrieved sentences from wikipedia are attended to with a Transformer
+  * Plus the retrieved sentences from Wikipedia are attended to with a Transformer
   * The top knowledge sentence based on attention is selected, and further encoded together with the dialog context
 * Cross-entropy loss extended with a term to select the sentence from the articles which the annotator also selected
 * Transformer achieves a 25 R@1 for finding the correct knowledge sentence (better than MemNet)
-* The Transformer is both used in a retrieval and generative dialog setting:
-  * Using the gold or predicted knowledge greatly improves performance for retrieval and generative models, and using gold knowledge is better
+* The Transformer is both used in retrieval and generative dialog setting:
+  * Using the gold or predicted knowledge greatly improves performance for retrieval and generative models and using gold knowledge is better
 * The two-stage generative transformer is better with predicted knowledge, while the end-to-end is better with gold knowledge
-* Pretraining on reddit improved the performance everywhere
-* According to human score retrieval transformer is better than generative, but generative gains bigger relative improvement from using wikipedia knowledge
+* Pretraining on Reddit improved the performance everywhere
+* According to human score retrieval transformer is better than generative, but generative gains bigger relative improvement from using Wikipedia knowledge
 * <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1811_5.png" align="top" height="150" ></a>
 ## [Importance of a Search Strategy in Neural Dialogue Modelling](https://arxiv.org/pdf/1811.00907.pdf) [chat]
 ##### Ilya Kulikov, Alexander H. Miller, Kyunghyun Cho, Jason Weston
@@ -1856,13 +1856,13 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Run more beam searches, but exclude prior hypotheses, by setting their score to negative infinity
   * Thus the candidates are guaranteed to be dissimilar
 * A ranking term is added to the loss function (ranking negative responses lower)
-  * Iterative beam search is best according to full length human dialog evaluation
+  * Iterative beam search is best according to full-length human dialog evaluation
 ## [A Study on Dialogue Reward Prediction for Open-Ended Conversational Agents](https://arxiv.org/pdf/1812.00350.pdf) [chat]
 ##### Heriberto Cuayáhuitl, Seonghan Ryu, Donghyeon Lee, Jihie Kim
 ##### 2018.12
 * Automatically derive dialog rewards for a dialog dataset
   * Positive reward if the response is in the dataset, negative to randomly sampled responses
-  * Reward for the dialog is sum of all rewards
+  * Reward for the dialog is the sum of all rewards
   * Generate dialogs with varying number of randomly sampled responses
      * Thus extend dataset from 20k to 150k dialogs
 * The model is a small 2-layer RNN, with a dense layer at the end
@@ -1887,13 +1887,14 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Adding the chatbot’s own responses as targets decreases performance
 * The feedback prediction task is generally easier than the dialogue task
 * More frequent retraining using new feedback is beneficial
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1901.png" align="top" height="200" ></a>
 ## [TransferTransfo: A Transfer Learning Approach for Neural Network Based Conversational Agents](https://arxiv.org/pdf/1901.08149.pdf) [chat]
 ##### Thomas Wolf, Victor Sanh, Julien Chaumond, Clement Delangue
 ##### [Pytorch (official)](https://github.com/huggingface/transfer-learning-conv-ai)
 ##### 2019.01
 * [Blog post](https://medium.com/huggingface/how-to-build-a-state-of-the-art-conversational-ai-with-transfer-learning-2d818ac26313)
 * GPT model pre-trained on BooksCorpus dataset
-* Input representation is sum of the following vectors:
+* Input representation is the sum of the following vectors:
   * Word embeddings
   * Dialog state embeddings: persona sentences, speaker1, speaker2
   * Positional embeddings
@@ -1903,6 +1904,7 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Two losses jointly optimized: next-utterance classification and language modeling
   * Classifier distinguishes between a correct next utterance and a set of distractors
 * Outperforms simple seq2seq
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1901_2.png" align="top" height="300" ></a>
 ## [Learning to Select Knowledge for Response Generation in Dialog Systems](https://www.ijcai.org/proceedings/2019/0706.pdf) [chat]
 ##### Rongzhong Lian, Min Xie, Fan Wang, Jinhua Peng, Hua Wu
 ##### [? (official)](https://github.com/ifr2/PostKS)
@@ -1917,9 +1919,10 @@ Before starting the list of publications, that I have read and made notes on, I 
 * Two types of decoders:
   * Hard: knowledge concatenated with every word
   * Soft: separate knowledge and utterance GRU, and a fusion unit
-* First the bag of words loss between knowledge and responses is minimized for couple of epochs
+* First the bag of words loss between knowledge and responses is minimized for a couple of epochs
 * Evaluated on persona-chat and wizard-of-wikipedia it achieves better metrics and human scores than memnet baseline
 * Fusion is better than hard knowledge incorporation
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1902.png" align="top" height="350" ></a>
 ## [What makes a good conversation? How controllable attributes affect human judgments](https://www.aclweb.org/anthology/N19-1170) [chat]
 ##### Abigail See, Stephen Roller, Douwe Kiela, Jason Weston
 ##### [Pytorch (official)](https://github.com/facebookresearch/ParlAI/tree/master/projects/controllable_dialogue)
@@ -1930,24 +1933,25 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Weighted decoding: during decoding assign different weights to words, based on some features (representing controllable attributes)
 * Controllable attributes:
   * Repetition: only with weighted decoding, by looking at bigrams (this control is used in all other controls)
-  * Specificity: controlled with both methods, using IDF to weight words and mean IDF of the words in the whole responses as control variable
+  * Specificity: controlled with both methods, using IDF to weight words and mean IDF of the words in the whole responses as the control variable
   * Response-relatedness: weight words by cos. sim. between the word and the input sentence (conditional training was ineffective) 
   * Question-asking: weight question words (not so good), conditional training by giving the ratio of utterances in a dialog that should be questions
 * Conditional training fails to learn more complex attributes, but always output good sentences
 * Weighted decoding is efficient by increasing the weight, but this can lead to unintended side-effects
 * Large-scale human evaluation
-  * Engangingness increases when controlling for repetitiveness, speficity and question-asking
+  * Engangingness increases when controlling for repetitiveness, specificity, and question-asking
   * Repetition controlling provides the biggest improvements across all human metrics
-  * Response-relatednes doesn't improve anything
+  * Response-relatedness doesn't improve anything
   * Combining repetition control with question asking is even better
   * 50-70% question asking in this setting is the best balance (across multiple human metrics)
 * A balance between all these attributes is essential, but it's hard to pin down what makes a good conversation
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1902_3.png" align="top" height="200" ></a>
 ## [Language Models are Unsupervised Multitask Learners](https://d4mucfpksywv.cloudfront.net/better-language-models/language-models.pdf) [s2s]
 ##### Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever
 ##### [Tensorflow (official)](https://github.com/openai/gpt-2)
 ##### 2019.02
 * Hypothesis: a language model should be able to learn a wide variety of tasks just by being trained as an unsupervised language model (and maybe specifying the task in natural language)
-* Webtext: outbound links from reddit with at least 3 karma
+* Webtext: outbound links from Reddit with at least 3 karma
 * Special byte-pair encoding used, 1024 tokens in context size, and 50k vocab
 * Biggest model, 1.5B params, underfits the 40GB webtext
 * Improves over SOTA on most LM datasets without training on those datasets
@@ -1957,27 +1961,28 @@ Before starting the list of publications, that I have read and made notes on, I 
 ##### Yizhe Zhang, Xiang Gao, Sungjin Lee, Chris Brockett, Michel Galley, Jianfeng Gao, Bill Dolan
 ##### 2019.03
 * A separate topic and persona feature extractor from individual utterances (dot product between extracted vectors)
-  * Topic: utterances from same conversation are likely on the same topic
+  * Topic: utterances from the same conversation are likely on the same topic
     * Task is to identify whether two random utterances belong to the same dialog
   * Persona: Task is to identify if two random utterances (from the same dialog) are from the same speaker
 * They also use feature vector disentanglement and binary feature vectors in order to make these features more interpretable
 * Since utterance pairs close to each other might be textually similar, they only collect pairs at least 4 turns away for the positive samples
-* During dialog learning, the context vector (previous turns) and feature vector of the target utterance are combined with an MLP, and then used as first hidden state in an LSTM
+* During dialog learning, the context vector (previous turns) and the feature vector of the target utterance are combined with an MLP, and then used as the first hidden state in an LSTM
   * Feature extractors are fixed during dialog learning
   * Additional loss is used between the target feature vectors and self-generated response feature vectors
   * During test time the feature vector is extracted by aggregating over all context utterances
 * They achieve 0.75 topic and 0.6 persona accuracy on a big twitter dataset
 * Investigating the feature vectors shows interesting interpretability
 * Responses seem more consistent with respect to persona
-* With binary feature vectors interesting controllability can be achieved by toggling specific bits to 1
+* With binary feature vectors, interesting controllability can be achieved by toggling specific bits to 1
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1903.png" align="top" height="200" ></a>
 ## [Evaluating Coherence in Dialogue Systems using Entailment](https://arxiv.org/pdf/1904.03371.pdf) [chat]
 ##### Nouha Dziri, Ehsan Kamalloo, Kory W. Mathewson, Osmar Zaiane
 ##### [Pytorch (official)](https://github.com/nouhadziri/DialogEntailment)
 ##### 2019.04
 * The problem setting: given a conversation history (premise) and generated response (hypothesis), decide whether they are entailing, contradictory or neutral
 * ESIM and BERT used
-* Inference corpus based on personachat
-  * Entailment constructed by taking an appropriate and on topic response
+* Inference corpus based on Personachat
+  * Entailment constructed by taking an appropriate and on-topic response
   * Contradiction constructed with random word utterances, or from multiNLI corpus
   * Neutral examples constructed by taking random utterances from the data
 * BERT is better, and there is a little correlation between NLI class and human score of response (entailment gets higher scores)
