@@ -1945,7 +1945,7 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Combining repetition control with question asking is even better
   * 50-70% question asking in this setting is the best balance (across multiple human metrics)
 * A balance between all these attributes is essential, but it's hard to pin down what makes a good conversation
-* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1902_3.png" align="top" height="200" ></a>
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1902_3.png" align="top" height="180" ></a>
 ## [Language Models are Unsupervised Multitask Learners](https://d4mucfpksywv.cloudfront.net/better-language-models/language-models.pdf) [s2s]
 ##### Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever
 ##### [Tensorflow (official)](https://github.com/openai/gpt-2)
