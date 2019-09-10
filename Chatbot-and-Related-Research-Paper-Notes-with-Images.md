@@ -2004,3 +2004,85 @@ Before starting the list of publications, that I have read and made notes on, I 
   * Next utterance generation
 * Except belief state prediction all tasks show improvement with pretraining
 * They also converge faster and work better with limited data than the baseline
+## [Self-Supervised Dialogue Learning](https://arxiv.org/pdf/1907.00448.pdf) [chat]
+##### Jiawei Wu, Xin Wang, William Yang Wang
+##### 2019.07
+* Given a target utterance pair, a triple containing it is constructed, and also two other triples from previous history are sampled (both ordered and misordered)
+  * Sampling these triples is more effective than just encoding the whole dialog history
+  * All these dialogues are passed to the network which predicts whether the triple containing the target utterance pair is ordered
+* There can be gaps in a sequence of utterances, the focus is on the order
+* Hypothesis: if a generated response is good the misorder detection should be easy, otherwise harder
+  * Based on the expectation that it's misordered we can provide a training signal to how good the generated response is
+  * Basically and adversarial learning setup
+* The sampling based order detector achieves 85% accuracy
+* Much better than Li's adversarial dialog agent in both AdverSuc and human eval
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1907.png" align="top" height="200" ></a>
+## [Structured Fusion Networks for Dialog](https://arxiv.org/pdf/1907.10016.pdf) [chat]
+##### Shikib Mehri, Tejas Srinivasan, Maxine Eskenazi
+##### 2019.07
+* A neural dialog module is constructed for the classic dialog system modules (NLU, DM, NLG)
+  * NLU module takes the context as input and outputs a belief state
+  * DM module projects the belief state and database vector and predicts a dialog act vector
+  * NLG is a language model conditioned on belief state, dialog act, and database vector
+* Naive fusion
+  * Modules are trained independently, and during inference they use each other's outputs
+  * This propagates errors
+  * The modules can also be finetuned jointly for response generation
+* Mulktitask fusion
+  * Individual modules are learned simultaneously with end-to-end response generation task
+* Structured fusion networks
+  * Learn a higher-level model on top of pre-trained modules for end-to-end response generation
+  * The higher-level is achieved by extending the modules with further neural parts, and combining them into an end-to-end setup with cold fusion
+  * 3 variants: pre-trained modules are fixed, finetuned, or multitasked
+* The baseline is a seq2seq model concatenating context, belief state, and database vector
+* Wizard-of-Oz dataset which is annotated with belief states and dialog acts
+* RL is used to finetune a supervised model with success rate as reward
+* Outperforms seq2seq baseline, but it's worse than a current best BERT-based model
+* SFN with finetuned modules is the best out of all variants
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1907_2.png" align="top" height="300" ></a>
+## [Investigating Evaluation of Open-Domain Dialogue Systems With Human Generated Multiple References](https://arxiv.org/pdf/1907.10568.pdf) [chat]
+##### Prakhar Gupta, Shikib Mehri, Tiancheng Zhao, Amy Pavel, Maxine Eskenazi, and Jeffrey P. Bigham
+##### [Python (official)](https://github.com/prakharguptaz/multirefeval)
+##### 2019.07
+* Single-reference and multi-reference metrics explored (word-overlap, embedding-based)
+* In multi-reference the reference which provides the best score for the target is used
+* In multi-reference diversity setting recall is calculating, so the model should produce responses that cover a high percentage of the references
+* Dual-encoder (retrieval-based), Seq2seq, HRED and CVAE is used
+* 4 references collected for each test example in DailyDialog
+  * References are at least as good as the original targets
+* In single-reference setting most metrics show insignificant correlation with human judgment
+  * In multi-reference setting there is significant correlation, but still not that great
+    * Eg. Human responses are rated almost the same as model responses by multi-reference word-overlap metrics
+* Distinct and self-bleu correlate poorly with human diversity judgment, because they don't capture diversity in meaning
+  * Reference recall-based metrics show higher correlation
+* Correlation increases with human judgment as more references are added, but seems to plateau at 8
+## [Beyond BLEU: Training Neural Machine Translation with Semantic Similarity](https://www.aclweb.org/anthology/P19-1427) [chat]
+##### John Wieting, Taylor Berg-Kirkpatrick, Kevin Gimpel, Graham Neubig
+##### 2019.07
+* Bleu has several issues when used as a training reward
+  * No credit assignment
+  * Penalizes lexically different translations
+* Instead use semantic similarity score
+  * Average of subword embeddings and then cosine similarity
+  * Length penalty is added, because model learns to repeat words
+* First MLE training then finetuning with semantic similarity
+* Marginal improvements in bleu score over finetuning with bleu
+  * Also marginally better than MLE or bleu according to human evaluation
+* Bleu provides higher reward for more frequent words, while similer provides less
+  * Probably because low-frequency words contribute more to sentence embeddings
+* <a><img src="https://github.com/ricsinaruto/Seq2seqChatbots/blob/master/wiki_images/1907_3.png" align="top" height="300" ></a>
+## [Multi-Granularity Representations of Dialog](https://arxiv.org/pdf/1908.09890.pdf) [chat]
+##### Shikib Mehri, Maxine Eskenazi
+##### 2019.08
+* Dual encoder is the baseline model (and an ensemble of baseline dual encoders)
+* Idea is that observing different types of negative candidate response sets will result in different representations
+  * Negative examples close to the ground truth should produce fine-grained representation, careful for minute differences
+  * Negative examples distant should result in abstract representations
+* Semantic similarity measured by cosine sim.
+* L (=5) models are learned such that the negative examples are placed into L buckets based on distance from particular response
+  * Each model trained on different level of granularity
+  * Models ensembled
+* Baseline ensemble is better than single model, and multi-granular ensemble is a bit better than baseline ensemble
+  * Evaluated in retrieval setting, with two models and two datasets
+* Explicit representation modeling is tested with bag-of-words (granular) and dialog act (high-level) prediction
+  * Indeed the lowest granularity model achieves best performance on dialog act prediction and vica-versa
